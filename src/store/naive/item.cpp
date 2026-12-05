@@ -62,9 +62,9 @@ void Item::addReference() const
 #else
     simplestore::XmlTree* tree =
       static_cast<const simplestore::XmlNode*>(this)->lockTree();
-    ++tree->getRefCount();
+    tree->addRefCount(1);
     theRefCount.incrementUnshared();
-    tree->getRCLock()->release();
+    simplestore::XmlTree::lockOf(tree).release();
 #endif
     return;
   }
@@ -85,10 +85,10 @@ bool Item::addReferenceUnlessFreed() const
     bool const live = (tree->getRefCount() != 0);
     if (live)
     {
-      ++tree->getRefCount();
+      tree->addRefCount(1);
       theRefCount.incrementUnshared();
     }
-    tree->getRCLock()->release();
+    simplestore::XmlTree::lockOf(tree).release();
     return live;
   }
 
@@ -113,8 +113,8 @@ void Item::removeReference()
     simplestore::XmlTree* tree =
       static_cast<simplestore::XmlNode*>(this)->lockTree();
     theRefCount.decrementUnshared();
-    bool const last = (--tree->getRefCount() == 0);
-    tree->getRCLock()->release();
+    bool const last = (tree->addRefCount(-1) == 0);
+    simplestore::XmlTree::lockOf(tree).release();
     if (last)
       free();
 #endif
@@ -1484,13 +1484,24 @@ void Item::swap(Item* anotherItem)
     simplestore::XmlTree* tree1 = node1->getTree();
     simplestore::XmlTree* tree2 = node2->getTree();
 #else
-    simplestore::XmlTree* tree1 = node1->lockTree();
-    // While tree1 is locked, node2 can neither join nor leave it; its lock is
-    // not recursive, so it is taken once when both nodes are in it.
+    // As in XmlNode::lockTree(), for two nodes.
+    simplestore::XmlTree* tree1 =
+      reinterpret_cast<simplestore::XmlTree*>(loadUnion());
     simplestore::XmlTree* tree2 =
       reinterpret_cast<simplestore::XmlTree*>(anotherItem->loadUnion());
-    if (tree2 != tree1)
-      tree2 = node2->lockTree();
+    for (;;)
+    {
+      simplestore::XmlTree::lockPair(tree1, tree2);
+      simplestore::XmlTree* const now1 =
+        reinterpret_cast<simplestore::XmlTree*>(loadUnion());
+      simplestore::XmlTree* const now2 =
+        reinterpret_cast<simplestore::XmlTree*>(anotherItem->loadUnion());
+      if (now1 == tree1 && now2 == tree2)
+        break;
+      simplestore::XmlTree::unlockPair(tree1, tree2);
+      tree1 = now1;
+      tree2 = now2;
+    }
 #endif
     assert(tree1);
     assert(tree2);
@@ -1500,11 +1511,10 @@ void Item::swap(Item* anotherItem)
     node2->setTreeInternal(tree1);
     long const count1 = theRefCount.load();
     long const count2 = anotherItem->theRefCount.load();
-    tree2->getRefCount() += count1 - count2;
-    tree1->getRefCount() += count2 - count1;
+    tree2->addRefCount(count1 - count2);
+    tree1->addRefCount(count2 - count1);
 
-    SYNC_CODE(tree1->getRCLock()->release();)
-    SYNC_CODE(if (tree2 != tree1) tree2->getRCLock()->release();)
+    SYNC_CODE(simplestore::XmlTree::unlockPair(tree1, tree2);)
     return;
   }
 

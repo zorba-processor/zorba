@@ -993,7 +993,7 @@ void Archiver::finalize_input_serialization()
   {
     if ((*item_it)->isNode())
     {
-      assert(*(*item_it)->getSharedRefCounter() > 1);
+      assert((*item_it)->getSharedRefCount() > 1);
     }
     else
     {

@@ -125,7 +125,15 @@ public:
 
   long getRefCount() const;
 
-  long* getSharedRefCounter() const { return theUnion.treeRCPtr; }
+  // A node's tree count, which other threads change under the tree's lock.
+  long getSharedRefCount() const
+  {
+#ifdef ZORBA_FOR_ONE_THREAD_ONLY
+    return *theUnion.treeRCPtr;
+#else
+    return std::atomic_ref<long>(*loadUnion()).load(std::memory_order_relaxed);
+#endif
+  }
 
   void addReference() const;
 
