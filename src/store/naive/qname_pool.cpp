@@ -237,14 +237,40 @@ QNameItem* QNamePool::popFreeList()
 
 
 /*******************************************************************************
+  Whether qn is linked in the free list. The caller holds the lock, shared or
+  exclusive: the links change only under the exclusive lock.
+********************************************************************************/
+bool QNamePool::isInFreeList(const QNameItem* qn) const
+{
+  return qn->thePrevFree != 0 || qn->theNextFree != 0 ||
+         theFirstFree == qn->thePosition;
+}
+
+
+/*******************************************************************************
   Releases the last reference to qn (see QNameItem::free()). In the
-  multithreaded build the count goes from 1 to 0 here, under the exclusive lock,
-  while no lookup can add a reference: a name is removed once for each time its
-  count reaches 0, never while a lookup revives it.
+  multithreaded build, a cached name that is still in the free list (revived by
+  findShared()) changes no structure when released: its count goes down under
+  the shared lock. Otherwise the count goes from 1 to 0 under the exclusive
+  lock, while no lookup can add a reference: such a name is removed once for
+  each time its count reaches 0, never while a lookup revives it. The caller's
+  reference keeps it alive between the two locks.
 ********************************************************************************/
 void QNamePool::remove(QNameItem* qn)
 {
   QNameItem* normVictim = NULL;
+
+#ifndef ZORBA_FOR_ONE_THREAD_ONLY
+  {
+    unsigned const slot = theLock.lockShared();
+    bool const listed = qn->isInCache() && isInFreeList(qn);
+    if (listed)
+      qn->theRefCount.decrement();
+    theLock.unlockShared(slot);
+    if (listed)
+      return;
+  }
+#endif
 
   SYNC_CODE(theLock.lock();)
 
@@ -658,11 +684,17 @@ bool QNamePool::findShared(
 
 unsigned ShardedSharedLock::threadSlot()
 {
-  std::uint64_t const id =
-    std::hash<std::thread::id>()(std::this_thread::get_id());
-  // Fibonacci hashing: thread ids can share their low bits.
-  return static_cast<unsigned>(
-    (id * 0x9E3779B97F4A7C15ull) >> (64 - SLOT_BITS));
+  // NUM_SLOTS: not computed yet on this thread.
+  static thread_local unsigned slot = NUM_SLOTS;
+  if (slot == NUM_SLOTS)
+  {
+    std::uint64_t const id =
+      std::hash<std::thread::id>()(std::this_thread::get_id());
+    // Fibonacci hashing: thread ids can share their low bits.
+    slot = static_cast<unsigned>(
+      (id * 0x9E3779B97F4A7C15ull) >> (64 - SLOT_BITS));
+  }
+  return slot;
 }
 
 

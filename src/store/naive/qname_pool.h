@@ -123,8 +123,9 @@ public:
   Guards the hash set and the cache. In the multithreaded build a lookup takes
   it shared, and adds the reference to the name it finds even if the name had
   none: such a name stays in the free list, and popFreeList() skips it while it
-  has references. Everything else takes it exclusive, including remove(), where
-  a count goes from 1 to 0.
+  has references. remove() takes it shared to release a name that is still in
+  the free list, and exclusive otherwise (see remove()). Everything else takes
+  it exclusive.
 
 ********************************************************************************/
 class QNamePool
@@ -240,6 +241,8 @@ protected:
   void addInFreeList(QNameItem* qn);
 
   void removeFromFreeList(QNameItem* qn);
+
+  bool isInFreeList(const QNameItem* qn) const;
 
   QNameItem* popFreeList();
 };
