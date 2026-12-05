@@ -44,6 +44,7 @@ QNamePool::QNamePool(ulong size, StringPool* nspool)
   theCache(new QNameItem[size]),
   theCacheSize(size),
   theFirstFree(1),
+  theLastFree(size - 1),
   theNumFree(size - 1),
   theHashSet(2 * size),
   theNamespacePool(nspool)
@@ -128,20 +129,28 @@ void QNamePool::addInFreeList(QNameItem* qn)
   if (theFirstFree == qn->thePosition)
     return;
 
-  // add it in the list
+  // Append it: eviction takes the head, so the names released last are
+  // evicted last.
 
-  qn->theNextFree = (uint16_t)theFirstFree;
+  qn->thePrevFree = (uint16_t)theLastFree;
 
-  if (theFirstFree != 0)
+  if (theLastFree != 0)
   {
-    assert(theCache[theFirstFree].thePosition == theFirstFree);
+    assert(theCache[theLastFree].thePosition == theLastFree);
+    assert(theCache[theLastFree].theNextFree == 0);
 
-    theCache[theFirstFree].thePrevFree = qn->thePosition;
+    theCache[theLastFree].theNextFree = qn->thePosition;
+  }
+  else
+  {
+    assert(theFirstFree == 0);
+
+    theFirstFree = qn->thePosition;
   }
 
-  theFirstFree = qn->thePosition;
+  theLastFree = qn->thePosition;
 
-  assert(theFirstFree > 0 && theFirstFree < theCacheSize);
+  assert(theLastFree > 0 && theLastFree < theCacheSize);
 
   ++theNumFree;
 }
@@ -170,6 +179,14 @@ void QNamePool::removeFromFreeList(QNameItem* qn)
     assert(theCache[qn->thePrevFree].theNextFree == qn->thePosition);
     
     theCache[qn->thePrevFree].theNextFree = qn->theNextFree;
+
+    if (qn->theNextFree == 0)
+    {
+      // qn is the last slot in the free list
+      assert(theLastFree == qn->thePosition);
+
+      theLastFree = qn->thePrevFree;
+    }
   }
   else if (qn->theNextFree == 0)
   {
@@ -181,8 +198,10 @@ void QNamePool::removeFromFreeList(QNameItem* qn)
     assert(qn->getRefCount() == 0);
     assert(theFirstFree == qn->thePosition);
     assert(theNumFree == 1);
+    assert(theLastFree == qn->thePosition);
 
-    theFirstFree = qn->theNextFree;
+    theFirstFree = 0;
+    theLastFree = 0;
   }
   else
   {
@@ -216,6 +235,9 @@ QNameItem* QNamePool::popFreeList()
            theCache[theFirstFree].thePrevFree == qn->thePosition);
 
     theCache[theFirstFree].thePrevFree = 0;
+
+    if (theFirstFree == 0)
+      theLastFree = 0;
 
     qn->theNextFree = qn->thePrevFree = 0;
 

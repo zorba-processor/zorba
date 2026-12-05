@@ -96,8 +96,9 @@ public:
   ----------
   An array of QName slots that is managed as a cache. This means that slots that
   are not used are placed in a free list. When a new qname is inserted in the
-  cache, a slot is taken from the free list and the qname currently in that slot
-  is replaced with the new slot.
+  cache, a slot is taken from the head of the free list and the qname currently
+  in that slot is replaced with the new slot. A released qname is appended at
+  the tail, so the cache evicts the qname released longest ago.
 
   theCacheSize :
   --------------
@@ -109,6 +110,10 @@ public:
   The position in theCache of the 1st free slot. NOTE: the 1st slot of theCache
   (at position 0) is reserved (i.e., never used) so that position 0 can be used
   to indicate the end of the free list.
+
+  theLastFree :
+  -------------
+  The position in theCache of the last free slot, or 0 if the list is empty.
 
   theNumFree :
   ------------
@@ -173,6 +178,7 @@ protected:
   std::unique_ptr<QNameItem[]> theCache;
   ulong               theCacheSize;
 	ulong               theFirstFree;
+  ulong               theLastFree;
   ulong               theNumFree;
 
   QNamePoolHashSet    theHashSet;
