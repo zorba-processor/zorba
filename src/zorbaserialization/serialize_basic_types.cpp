@@ -21,6 +21,10 @@
 
 #include "zorbatypes/m_apm.h"
 #include "zorbatypes/float.h"
+#include "zorbatypes/collation_manager.h"
+
+#include "context/static_context.h"
+#include "system/globalenv.h"
 
 #include "diagnostics/xquery_diagnostics.h"
 #include "diagnostics/util_macros.h"
@@ -501,7 +505,30 @@ void operator&(Archiver& ar, std::string*& obj)
 ********************************************************************************/
 void operator&(Archiver& ar, XQPCollator*& obj)
 {
+  // A collator of the root static context is not saved with the plan, so it is
+  // referred to by its URI: a copy loaded with the plan would have no owner.
+  bool in_root = false;
   if (ar.is_serializing_out())
+  {
+    if (obj != NULL && GENV.isRootStaticContextInitialized())
+    {
+      const static_context& root = GENV_ROOT_STATIC_CONTEXT;
+      in_root = root.is_known_collation(obj->getURI()) &&
+                root.get_collator(obj->getURI(), QueryLoc::null) == obj;
+    }
+  }
+  ar & in_root;
+
+  if (in_root)
+  {
+    std::string uri;
+    if (ar.is_serializing_out())
+      uri = obj->getURI();
+    ar & uri;
+    if (!ar.is_serializing_out())
+      obj = GENV_ROOT_STATIC_CONTEXT.get_collator(uri, QueryLoc::null);
+  }
+  else if (ar.is_serializing_out())
   {
     if (obj == NULL)
     {
