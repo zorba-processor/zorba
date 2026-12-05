@@ -152,6 +152,64 @@ context_test_4(Zorba* aZorba)
 }
 
 
+// A global variable read only by the domain of the first for clause: getVariable
+// returns it after execution unless the query was compiled for serialization only.
+bool
+context_test_5(Zorba* aZorba, bool aForSerializationOnly)
+{
+  Zorba_CompilerHints lHints;
+  lHints.for_serialization_only = aForSerializationOnly;
+
+  XQuery_t lQuery = aZorba->createQuery();
+  std::istringstream lSource(
+    "declare variable $g := (1 to 5) ! (. * 2);\n"
+    "for $x in $g where $x gt 4 return $x");
+  lQuery->compile(lSource, lHints);
+
+  std::ostringstream lResult;
+  lQuery->execute(lResult);
+
+  if (lResult.str().find("6 8 10") == std::string::npos)
+  {
+    std::cerr << "unexpected result: " << lResult.str() << std::endl;
+    return false;
+  }
+
+  DynamicContext* lDCtx = lQuery->getDynamicContext();
+  Item lItem;
+  Iterator_t lIterator;
+
+  try
+  {
+    bool lFound = lDCtx->getVariable("", "g", lItem, lIterator);
+
+    if (aForSerializationOnly)
+    {
+      std::cerr << "getVariable returned a streamed global" << std::endl;
+      return false;
+    }
+
+    if (!lFound || lIterator == NULL)
+      return false;
+
+    int lCount = 0;
+    lIterator->open();
+    while (lIterator->next(lItem))
+      ++lCount;
+    lIterator->close();
+    return lCount == 5;
+  }
+  catch (ZorbaException& e)
+  {
+    if (aForSerializationOnly && e.diagnostic() == err::XQDY0054)
+      return true;
+
+    std::cerr << e << std::endl;
+    return false;
+  }
+}
+
+
 int
 test_dynamic_context(int argc, char* argv[])
 {
@@ -177,6 +235,16 @@ test_dynamic_context(int argc, char* argv[])
 
   std::cout << "executing Context Size test 4" << std::endl;
   res = context_test_4(lZorba);
+  if (!res) return 1;
+  std::cout << "Passed" << std::endl;
+
+  std::cout << "executing getVariable after execution test 5" << std::endl;
+  res = context_test_5(lZorba, false);
+  if (!res) return 1;
+  std::cout << "Passed" << std::endl;
+
+  std::cout << "executing getVariable after execution test 6" << std::endl;
+  res = context_test_5(lZorba, true);
   if (!res) return 1;
   std::cout << "Passed" << std::endl;
 

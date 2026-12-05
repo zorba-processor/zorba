@@ -1,8 +1,8 @@
 <iterator-tree description="main query">
-  <ElementIterator>
+  <ElementIterator copyInputNodes="false">
     <SingletonIterator value="xs:QName(,,karteikasten)"/>
     <EnclosedIterator attr_cont="false">
-      <ElementIterator>
+      <ElementIterator copyInputNodes="false">
         <SingletonIterator value="xs:QName(,,gruppe)"/>
         <AttributeIterator qname="xs:QName(,,anzahl)">
           <FnDataIterator>

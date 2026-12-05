@@ -22,7 +22,7 @@
         <SingletonIterator value="xs:string(person_events.xml)"/>
       </FnDocIterator>
     </CtxVarDeclareIterator>
-    <ElementIterator>
+    <ElementIterator copyInputNodes="false">
       <SingletonIterator value="xs:QName(,,result)"/>
       <EnclosedIterator attr_cont="false">
         <TupleStreamIterator>
@@ -114,7 +114,7 @@
               </FLWORIterator>
             </FnBooleanIterator>
           </WhereIterator>
-          <ElementIterator>
+          <ElementIterator copyInputNodes="false">
             <SingletonIterator value="xs:QName(,,alert)"/>
             <AttributeIterator qname="xs:QName(,,date)">
               <EnclosedIterator attr_cont="true">

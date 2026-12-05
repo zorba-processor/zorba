@@ -226,7 +226,7 @@
             <FnEmptyIterator>
               <CtxVarIterator varid="6" varname="c" varkind="local"/>
             </FnEmptyIterator>
-            <ElementIterator>
+            <ElementIterator copyInputNodes="false">
               <NameCastIterator>
                 <FnDataIterator>
                   <CtxVarIterator varid="3" varname="n" varkind="local"/>
@@ -243,7 +243,7 @@
                 </FnConcatIterator>
               </EnclosedIterator>
             </ElementIterator>
-            <ElementIterator>
+            <ElementIterator copyInputNodes="false">
               <NameCastIterator>
                 <FnDataIterator>
                   <CtxVarIterator varid="3" varname="n" varkind="local"/>

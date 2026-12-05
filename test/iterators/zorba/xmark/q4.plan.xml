@@ -99,7 +99,7 @@
         </FnExistsIterator>
       </WhereClause>
       <ReturnClause>
-        <ElementIterator>
+        <ElementIterator copyInputNodes="false">
           <SingletonIterator value="xs:QName(,,history)"/>
           <EnclosedIterator attr_cont="false">
             <ChildAxisIterator test-kind="match_text_test" qname="*" typename="*" nill-allowed="false">

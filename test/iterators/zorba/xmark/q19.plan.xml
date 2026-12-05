@@ -27,7 +27,7 @@
         </FnDataIterator>
       </OrderBySpec>
       <ReturnClause>
-        <ElementIterator>
+        <ElementIterator copyInputNodes="false">
           <SingletonIterator value="xs:QName(,,item)"/>
           <AttributeIterator qname="xs:QName(,,name)">
             <EnclosedIterator attr_cont="true">

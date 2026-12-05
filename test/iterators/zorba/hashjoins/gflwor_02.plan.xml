@@ -209,7 +209,7 @@
           </FnStringIterator>
         </TypedValueCompareIterator_STRING>
       </WhereIterator>
-      <ElementIterator>
+      <ElementIterator copyInputNodes="false">
         <SingletonIterator value="xs:QName(,,sale)"/>
         <FnConcatIterator>
           <AttributeIterator qname="xs:QName(,,prod)">

@@ -331,7 +331,7 @@ char const* get_help_msg() {
       "Serialize and then load the query execution plan.\n\n"
 
     HELP_OPT( "--serialize-only-query" )
-      "Serialize only query.\n\n"
+      "Compile the query for execution that only serializes its result (default true). With true, a global variable read only by the first for or window clause of the body is streamed at -O1 and -O2. Use false to compile a query whose results are also read through the API.\n\n"
 
     HELP_OPT( "--serialize-plan, s" )
       "Serialize and then load the query execution plan.\n\n"

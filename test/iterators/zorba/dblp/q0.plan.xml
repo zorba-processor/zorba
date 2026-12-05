@@ -40,13 +40,13 @@
         </HoistIterator>
       </LetVariable>
       <ReturnClause>
-        <ElementIterator>
+        <ElementIterator copyInputNodes="false">
           <SingletonIterator value="xs:QName(,,statistics)"/>
           <FnConcatIterator>
-            <ElementIterator>
+            <ElementIterator copyInputNodes="false">
               <SingletonIterator value="xs:QName(,,total)"/>
               <FnConcatIterator>
-                <ElementIterator>
+                <ElementIterator copyInputNodes="false">
                   <SingletonIterator value="xs:QName(,,paper)"/>
                   <EnclosedIterator attr_cont="false">
                     <FnCountIterator>
@@ -58,7 +58,7 @@
                     </FnCountIterator>
                   </EnclosedIterator>
                 </ElementIterator>
-                <ElementIterator>
+                <ElementIterator copyInputNodes="false">
                   <SingletonIterator value="xs:QName(,,author)"/>
                   <EnclosedIterator attr_cont="false">
                     <FnCountIterator>
@@ -74,7 +74,7 @@
                 </ElementIterator>
               </FnConcatIterator>
             </ElementIterator>
-            <ElementIterator>
+            <ElementIterator copyInputNodes="false">
               <SingletonIterator value="xs:QName(,,conferences)"/>
               <EnclosedIterator attr_cont="false">
                 <FLWORIterator>
@@ -89,16 +89,16 @@
                     </FnConcatIterator>
                   </ForVariable>
                   <ReturnClause>
-                    <ElementIterator>
+                    <ElementIterator copyInputNodes="false">
                       <SingletonIterator value="xs:QName(,,conference)"/>
                       <FnConcatIterator>
-                        <ElementIterator>
+                        <ElementIterator copyInputNodes="false">
                           <SingletonIterator value="xs:QName(,,name)"/>
                           <EnclosedIterator attr_cont="false">
                             <ForVarIterator varname="conference"/>
                           </EnclosedIterator>
                         </ElementIterator>
-                        <ElementIterator>
+                        <ElementIterator copyInputNodes="false">
                           <SingletonIterator value="xs:QName(,,paper)"/>
                           <EnclosedIterator attr_cont="false">
                             <FnCountIterator>
@@ -130,7 +130,7 @@
                             </FnCountIterator>
                           </EnclosedIterator>
                         </ElementIterator>
-                        <ElementIterator>
+                        <ElementIterator copyInputNodes="false">
                           <SingletonIterator value="xs:QName(,,author)"/>
                           <EnclosedIterator attr_cont="false">
                             <FnCountIterator>

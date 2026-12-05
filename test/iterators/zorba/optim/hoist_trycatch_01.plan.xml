@@ -94,10 +94,10 @@
       </ElementIterator>
     </CtxVarDeclareIterator>
     <CtxVarDeclareIterator varid="6" varname="locations">
-      <ElementIterator>
+      <ElementIterator copyInputNodes="false">
         <SingletonIterator value="xs:QName(,,locations)"/>
         <FnConcatIterator>
-          <ElementIterator>
+          <ElementIterator copyInputNodes="false">
             <SingletonIterator value="xs:QName(,,loc)"/>
             <FnConcatIterator>
               <AttributeIterator qname="xs:QName(,,id)">
@@ -108,7 +108,7 @@
               </AttributeIterator>
             </FnConcatIterator>
           </ElementIterator>
-          <ElementIterator>
+          <ElementIterator copyInputNodes="false">
             <SingletonIterator value="xs:QName(,,loc)"/>
             <FnConcatIterator>
               <AttributeIterator qname="xs:QName(,,id)">
@@ -119,7 +119,7 @@
               </AttributeIterator>
             </FnConcatIterator>
           </ElementIterator>
-          <ElementIterator>
+          <ElementIterator copyInputNodes="false">
             <SingletonIterator value="xs:QName(,,loc)"/>
             <FnConcatIterator>
               <AttributeIterator qname="xs:QName(,,id)">
@@ -194,7 +194,7 @@
               </FnBooleanIterator>
             </WhereClause>
             <ReturnClause>
-              <ElementIterator>
+              <ElementIterator copyInputNodes="false">
                 <SingletonIterator value="xs:QName(,,sale)"/>
                 <EnclosedIterator attr_cont="false">
                   <AttributeAxisIterator test-kind="match_name_test" qname="xs:QName(,,city)" typename="*" nill-allowed="false">

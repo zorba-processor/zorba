@@ -44,7 +44,7 @@ ZorbaCmdProperties::ZorbaCmdProperties() {
   save_plan_ = false;
   secure_ = false;
   serialize_html_ = false;
-  serialize_only_query_ = false;
+  serialize_only_query_ = true;
   serialize_plan_ = false;
   serialize_text_ = false;
   timeout_ = -1;

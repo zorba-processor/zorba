@@ -20,7 +20,7 @@
   </OrIterator>
 </iterator-tree>
 <iterator-tree description="main query">
-  <ElementIterator>
+  <ElementIterator copyInputNodes="false">
     <SingletonIterator value="xs:QName(,,institutions)"/>
     <EnclosedIterator attr_cont="false">
       <FLWORIterator>
@@ -137,7 +137,7 @@
           </HoistIterator>
         </LetVariable>
         <ReturnClause>
-          <ElementIterator>
+          <ElementIterator copyInputNodes="false">
             <SingletonIterator value="xs:QName(,,inst)"/>
             <AttributeIterator qname="xs:QName(,,unitid)">
               <EnclosedIterator attr_cont="true">
@@ -169,7 +169,7 @@
                   </HoistIterator>
                 </LetVariable>
                 <ReturnClause>
-                  <ElementIterator>
+                  <ElementIterator copyInputNodes="false">
                     <SingletonIterator value="xs:QName(,,year)"/>
                     <AttributeIterator qname="xs:QName(,,name)">
                       <EnclosedIterator attr_cont="true">
@@ -191,7 +191,7 @@
                           </AttributeAxisIterator>
                         </LetVariable>
                         <ReturnClause>
-                          <ElementIterator>
+                          <ElementIterator copyInputNodes="false">
                             <SingletonIterator value="xs:QName(,,file)"/>
                             <AttributeIterator qname="xs:QName(,,name)">
                               <EnclosedIterator attr_cont="true">

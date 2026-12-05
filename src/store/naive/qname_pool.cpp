@@ -474,7 +474,8 @@ retry:
 
   if (normVictim != NULL)
   {
-    assert(normVictim->getRefCount() > 0 && normVictim->getRefCount() < 10000);
+    assert(normVictim->isImmortal() ||
+           (normVictim->getRefCount() > 0 && normVictim->getRefCount() < 10000));
     normVictim->removeReference();
   }
 }
@@ -605,7 +606,8 @@ retry:
 
   if (normVictim != NULL)
   {
-    assert(normVictim->getRefCount() > 0 && normVictim->getRefCount() < 10000);
+    assert(normVictim->isImmortal() ||
+           (normVictim->getRefCount() > 0 && normVictim->getRefCount() < 10000));
     normVictim->removeReference();
   }
 }

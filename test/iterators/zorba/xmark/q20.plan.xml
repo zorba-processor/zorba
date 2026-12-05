@@ -33,10 +33,10 @@
         </FnDocIterator>
       </LetVariable>
       <ReturnClause>
-        <ElementIterator>
+        <ElementIterator copyInputNodes="false">
           <SingletonIterator value="xs:QName(,,result)"/>
           <FnConcatIterator>
-            <ElementIterator>
+            <ElementIterator copyInputNodes="false">
               <SingletonIterator value="xs:QName(,,preferred)"/>
               <EnclosedIterator attr_cont="false">
                 <FnCountIterator>
@@ -72,7 +72,7 @@
                 </FnCountIterator>
               </EnclosedIterator>
             </ElementIterator>
-            <ElementIterator>
+            <ElementIterator copyInputNodes="false">
               <SingletonIterator value="xs:QName(,,standard)"/>
               <EnclosedIterator attr_cont="false">
                 <FnCountIterator>
@@ -118,7 +118,7 @@
                 </FnCountIterator>
               </EnclosedIterator>
             </ElementIterator>
-            <ElementIterator>
+            <ElementIterator copyInputNodes="false">
               <SingletonIterator value="xs:QName(,,challenge)"/>
               <EnclosedIterator attr_cont="false">
                 <FnCountIterator>
@@ -154,7 +154,7 @@
                 </FnCountIterator>
               </EnclosedIterator>
             </ElementIterator>
-            <ElementIterator>
+            <ElementIterator copyInputNodes="false">
               <SingletonIterator value="xs:QName(,,na)"/>
               <EnclosedIterator attr_cont="false">
                 <FnCountIterator>
