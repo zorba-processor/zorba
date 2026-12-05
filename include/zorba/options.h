@@ -65,7 +65,10 @@ typedef struct Zorba_CompilerHints
   /**
    * \brief By default, this flag is set to false. Applications may set it to
    * true if they plan to execute the query only via one of the methods that 
-   * serialize the query result.
+   * serialize the query result. With it, a global variable that the body
+   * reads only as the domain of its first for or window clause (after let
+   * clauses only) is streamed at -O1 and -O2, so DynamicContext::getVariable
+   * cannot read it after execution (XQDY0054).
    */
   Zorba_opt_bool_t for_serialization_only;
 

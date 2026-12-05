@@ -2221,7 +2221,8 @@ expr* MergeFLWOR::apply(RewriterContext& rCtx, expr* node, bool& modified)
   When the only reference to the variable is the domain of the first for or
   window clause of a FLWOR that is the query body, after let clauses only, its
   initializer becomes that domain, which reads it once and to its end,
-  streaming. Only the order of an error of the initializer among those of the
+  streaming. The rule applies only when the caller declared that it only
+  serializes the result (for_serialization_only). Only the order of an error of the initializer among those of the
   globals declared after it and of that FLWOR changes, so no error is added or
   dropped.
 *******************************************************************************/
@@ -2229,9 +2230,13 @@ expr* StreamSingleUseGlobals::apply(RewriterContext& rCtx, expr* node, bool& mod
 {
   CompilerCB* ccb = rCtx.getCompilerCB();
 
+  // A streamed global cannot be read by getVariable after execution, and an
+  // early stop skips its errors: only a caller that serializes the whole
+  // result can do without both.
   // eval can read a global by name, and the globals of a load-prolog query are
   // read by the queries compiled with its static context.
   if (node->get_expr_kind() != block_expr_kind ||
+      !rCtx.theForSerializationOnly ||
       ccb->theHasEval ||
       ccb->isLoadPrologQuery())
     return NULL;

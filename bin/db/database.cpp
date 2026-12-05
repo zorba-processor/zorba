@@ -348,6 +348,8 @@ QueryResult Database::execute( std::string const &source,
       query->setFileName( file_name );
     std::istringstream qs( source );
     Zorba_CompilerHints_t hints;
+    // The result is only serialized, to the end.
+    hints.for_serialization_only = true;
     query->compile( qs, sctx, hints );
     // A query that can apply updates could modify cached documents.
     theCache.set_active( !query->isUpdating() && !query->isSequential() );
