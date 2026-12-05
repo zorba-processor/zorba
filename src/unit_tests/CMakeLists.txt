@@ -31,6 +31,7 @@ SET(UNIT_TEST_SRCS
   test_mem_sizeof.cpp
   test_mmap_file.cpp
   test_node_edit_iterator.cpp
+  test_node_handover.cpp
   test_node_packing.cpp
   test_node_swap.cpp
   test_float_equality.cpp

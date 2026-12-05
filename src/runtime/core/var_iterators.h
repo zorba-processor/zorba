@@ -366,6 +366,8 @@ public:
   zstring getNameAsString() const;
 
   void bind(store::Item* value, PlanState& planState);
+
+  void bind(store::Item_t&& value, PlanState& planState);
 };
 
 

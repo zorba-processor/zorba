@@ -712,6 +712,15 @@ void ForVarIterator::bind(store::Item* value, PlanState& planState)
 }
 
 
+void ForVarIterator::bind(store::Item_t&& value, PlanState& planState)
+{
+  ForVarState* state;
+  state = StateTraitsImpl<ForVarState>::getState(planState, theStateOffset);
+
+  state->theValue = std::move(value);
+}
+
+
 bool ForVarIterator::nextImpl(store::Item_t& result, PlanState& planState) const
 {
   ForVarState* state;
