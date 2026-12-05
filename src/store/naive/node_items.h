@@ -291,9 +291,11 @@ public:
 
   static RCLock& lockOf(const XmlTree* tree)
   {
-    std::uint64_t const address = reinterpret_cast<std::uintptr_t>(tree);
+    // Trees are larger than 64 bytes: trees next to each other get different
+    // locks.
+    std::uintptr_t const address = reinterpret_cast<std::uintptr_t>(tree);
     return theLocks.theStripes[
-        (address * 0x9E3779B97F4A7C15ull) >> (64 - theLockBits)].theLock;
+        (address >> 6) & ((1u << theLockBits) - 1)].theLock;
   }
 
   // Locks two trees in table order; a lock they share is taken once.
