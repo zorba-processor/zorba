@@ -26,7 +26,7 @@
             <SingletonIterator value="xs:integer(1)"/>
           </TypedValueCompareIterator_INTEGER>
         </WhereIterator>
-        <ElementIterator>
+        <ElementIterator copyInputNodes="false">
           <SingletonIterator value="xs:QName(,,result)"/>
           <EnclosedIterator attr_cont="false">
             <ForVarIterator varname="x"/>
@@ -49,7 +49,7 @@
             <SingletonIterator value="xs:integer(1)"/>
           </SubsequenceIntIterator>
         </OuterForIterator>
-        <ElementIterator>
+        <ElementIterator copyInputNodes="false">
           <SingletonIterator value="xs:QName(,,result)"/>
           <EnclosedIterator attr_cont="false">
             <FnConcatIterator>

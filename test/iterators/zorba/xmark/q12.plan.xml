@@ -62,7 +62,7 @@
         </CompareIterator>
       </WhereClause>
       <ReturnClause>
-        <ElementIterator>
+        <ElementIterator copyInputNodes="false">
           <SingletonIterator value="xs:QName(,,items)"/>
           <AttributeIterator qname="xs:QName(,,person)">
             <EnclosedIterator attr_cont="true">

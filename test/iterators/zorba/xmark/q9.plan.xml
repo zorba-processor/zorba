@@ -90,7 +90,7 @@
         </HoistIterator>
       </LetVariable>
       <ReturnClause>
-        <ElementIterator>
+        <ElementIterator copyInputNodes="false">
           <SingletonIterator value="xs:QName(,,person)"/>
           <AttributeIterator qname="xs:QName(,,name)">
             <EnclosedIterator attr_cont="true">
@@ -147,7 +147,7 @@
                 </CompareIterator>
               </WhereClause>
               <ReturnClause>
-                <ElementIterator>
+                <ElementIterator copyInputNodes="false">
                   <SingletonIterator value="xs:QName(,,item)"/>
                   <EnclosedIterator attr_cont="false">
                     <ChildAxisIterator test-kind="match_text_test" qname="*" typename="*" nill-allowed="false">

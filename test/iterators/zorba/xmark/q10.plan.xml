@@ -67,11 +67,11 @@
         </FnDistinctValuesIterator>
       </ForVariable>
       <ReturnClause>
-        <ElementIterator>
+        <ElementIterator copyInputNodes="false">
           <SingletonIterator value="xs:QName(,,categorie)"/>
           <EnclosedIterator attr_cont="false">
             <FnConcatIterator>
-              <ElementIterator>
+              <ElementIterator copyInputNodes="false">
                 <SingletonIterator value="xs:QName(,,id)"/>
                 <EnclosedIterator attr_cont="false">
                   <ForVarIterator varname="i"/>
@@ -109,13 +109,13 @@
                   </CompareIterator>
                 </WhereClause>
                 <ReturnClause>
-                  <ElementIterator>
+                  <ElementIterator copyInputNodes="false">
                     <SingletonIterator value="xs:QName(,,personne)"/>
                     <FnConcatIterator>
-                      <ElementIterator>
+                      <ElementIterator copyInputNodes="false">
                         <SingletonIterator value="xs:QName(,,statistiques)"/>
                         <FnConcatIterator>
-                          <ElementIterator>
+                          <ElementIterator copyInputNodes="false">
                             <SingletonIterator value="xs:QName(,,sexe)"/>
                             <EnclosedIterator attr_cont="false">
                               <ChildAxisIterator test-kind="match_text_test" qname="*" typename="*" nill-allowed="false">
@@ -127,7 +127,7 @@
                               </ChildAxisIterator>
                             </EnclosedIterator>
                           </ElementIterator>
-                          <ElementIterator>
+                          <ElementIterator copyInputNodes="false">
                             <SingletonIterator value="xs:QName(,,age)"/>
                             <EnclosedIterator attr_cont="false">
                               <ChildAxisIterator test-kind="match_text_test" qname="*" typename="*" nill-allowed="false">
@@ -139,7 +139,7 @@
                               </ChildAxisIterator>
                             </EnclosedIterator>
                           </ElementIterator>
-                          <ElementIterator>
+                          <ElementIterator copyInputNodes="false">
                             <SingletonIterator value="xs:QName(,,education)"/>
                             <EnclosedIterator attr_cont="false">
                               <ChildAxisIterator test-kind="match_text_test" qname="*" typename="*" nill-allowed="false">
@@ -151,7 +151,7 @@
                               </ChildAxisIterator>
                             </EnclosedIterator>
                           </ElementIterator>
-                          <ElementIterator>
+                          <ElementIterator copyInputNodes="false">
                             <SingletonIterator value="xs:QName(,,revenu)"/>
                             <EnclosedIterator attr_cont="false">
                               <FnDataIterator>
@@ -165,10 +165,10 @@
                           </ElementIterator>
                         </FnConcatIterator>
                       </ElementIterator>
-                      <ElementIterator>
+                      <ElementIterator copyInputNodes="false">
                         <SingletonIterator value="xs:QName(,,coordonnees)"/>
                         <FnConcatIterator>
-                          <ElementIterator>
+                          <ElementIterator copyInputNodes="false">
                             <SingletonIterator value="xs:QName(,,nom)"/>
                             <EnclosedIterator attr_cont="false">
                               <ChildAxisIterator test-kind="match_text_test" qname="*" typename="*" nill-allowed="false">
@@ -178,7 +178,7 @@
                               </ChildAxisIterator>
                             </EnclosedIterator>
                           </ElementIterator>
-                          <ElementIterator>
+                          <ElementIterator copyInputNodes="false">
                             <SingletonIterator value="xs:QName(,,rue)"/>
                             <EnclosedIterator attr_cont="false">
                               <ChildAxisIterator test-kind="match_text_test" qname="*" typename="*" nill-allowed="false">
@@ -190,7 +190,7 @@
                               </ChildAxisIterator>
                             </EnclosedIterator>
                           </ElementIterator>
-                          <ElementIterator>
+                          <ElementIterator copyInputNodes="false">
                             <SingletonIterator value="xs:QName(,,ville)"/>
                             <EnclosedIterator attr_cont="false">
                               <ChildAxisIterator test-kind="match_text_test" qname="*" typename="*" nill-allowed="false">
@@ -202,7 +202,7 @@
                               </ChildAxisIterator>
                             </EnclosedIterator>
                           </ElementIterator>
-                          <ElementIterator>
+                          <ElementIterator copyInputNodes="false">
                             <SingletonIterator value="xs:QName(,,pays)"/>
                             <EnclosedIterator attr_cont="false">
                               <ChildAxisIterator test-kind="match_text_test" qname="*" typename="*" nill-allowed="false">
@@ -214,10 +214,10 @@
                               </ChildAxisIterator>
                             </EnclosedIterator>
                           </ElementIterator>
-                          <ElementIterator>
+                          <ElementIterator copyInputNodes="false">
                             <SingletonIterator value="xs:QName(,,reseau)"/>
                             <FnConcatIterator>
-                              <ElementIterator>
+                              <ElementIterator copyInputNodes="false">
                                 <SingletonIterator value="xs:QName(,,courrier)"/>
                                 <EnclosedIterator attr_cont="false">
                                   <ChildAxisIterator test-kind="match_text_test" qname="*" typename="*" nill-allowed="false">
@@ -227,7 +227,7 @@
                                   </ChildAxisIterator>
                                 </EnclosedIterator>
                               </ElementIterator>
-                              <ElementIterator>
+                              <ElementIterator copyInputNodes="false">
                                 <SingletonIterator value="xs:QName(,,pagePerso)"/>
                                 <EnclosedIterator attr_cont="false">
                                   <ChildAxisIterator test-kind="match_text_test" qname="*" typename="*" nill-allowed="false">
@@ -241,7 +241,7 @@
                           </ElementIterator>
                         </FnConcatIterator>
                       </ElementIterator>
-                      <ElementIterator>
+                      <ElementIterator copyInputNodes="false">
                         <SingletonIterator value="xs:QName(,,cartePaiement)"/>
                         <EnclosedIterator attr_cont="false">
                           <ChildAxisIterator test-kind="match_text_test" qname="*" typename="*" nill-allowed="false">

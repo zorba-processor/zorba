@@ -156,7 +156,7 @@
           </FnStringIterator>
         </HoistIterator>
       </LetIterator>
-      <ElementIterator>
+      <ElementIterator copyInputNodes="false">
         <SingletonIterator value="xs:QName(,,sale)"/>
         <FnConcatIterator>
           <AttributeIterator qname="xs:QName(,,city)">

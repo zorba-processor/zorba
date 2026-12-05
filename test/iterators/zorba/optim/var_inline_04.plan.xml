@@ -35,7 +35,7 @@
         </OpToIterator>
       </LetIterator>
     </WindowIterator>
-    <ElementIterator>
+    <ElementIterator copyInputNodes="false">
       <SingletonIterator value="xs:QName(,,window)"/>
       <AttributeIterator qname="xs:QName(,,foo)">
         <EnclosedIterator attr_cont="true">

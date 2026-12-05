@@ -112,7 +112,7 @@
             <SingletonIterator value="xs:integer(1)"/>
           </TypedValueCompareIterator_INTEGER>
         </WhereIterator>
-        <ElementIterator>
+        <ElementIterator copyInputNodes="false">
           <SingletonIterator value="xs:QName(,,r)"/>
           <AttributeIterator qname="xs:QName(,,c)">
             <EnclosedIterator attr_cont="true">
