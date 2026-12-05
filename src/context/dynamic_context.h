@@ -17,6 +17,8 @@
 #ifndef ZORBA_DYNAMIC_CONTEXT_H
 #define ZORBA_DYNAMIC_CONTEXT_H
 
+#include <atomic>
+
 #include <zorba/external_function_parameter.h>
 #include <zorba/util/calendar.h>
 
@@ -150,10 +152,15 @@ protected:
   locale::iso3166_1::type      theCountry;
   time::calendar::type         theCalendar;
 
-  uint64_t                     theSnapshotID;
+  // Atomic: the calls of a function item on several threads can change the
+  // snapshot of the query that created it (see changeSnapshot()).
+  std::atomic<uint64_t>        theSnapshotID;
 
   // See track_writes().
   bool                         theTracksWrites;
+
+  // See lock_writes().
+  bool                         theLocksWrites;
 
 public:
   double                       theDocLoadingUserTime;
@@ -233,6 +240,14 @@ public:
   // QueryResources): the variables of this dctx are edges of the graph that
   // QueryResources::collectCycles() examines.
   void track_writes() { theTracksWrites = true; }
+
+  // From now on, the variables of this dctx are set, declared and released
+  // under the collector lock of QueryResources (nothing in builds for one
+  // thread): a function item of a query that writes variables refers to it,
+  // and the collections on other threads walk its variables (see
+  // FunctionItem::theCreatorThread). Called by the thread that writes them,
+  // before the item is passed to another thread.
+  void lock_writes() { theLocksWrites = true; }
 
   void add_variable(ulong varid, store::Item_t& value);
 

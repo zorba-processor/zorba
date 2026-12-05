@@ -36,7 +36,11 @@
 #include "store/api/temp_seq.h"
 #include "store/api/iterator.h"
 
+#include "zorbatypes/integer.h"
+
 #include "diagnostics/assert.h"
+#include "diagnostics/util_macros.h"
+#include "diagnostics/xquery_diagnostics.h"
 
 #include <exception>
 #include <map>
@@ -196,6 +200,9 @@ FunctionItem::FunctionItem(const FunctionItem& aFunctionItem)
   theClosureDctxOwned(false),
   theInternalRefs(0),
   theInternalRefsGeneration(0)
+#ifndef ZORBA_FOR_ONE_THREAD_ONLY
+  , theCreatorThread(aFunctionItem.theCreatorThread)
+#endif
 {
   theArgValues.insert(theArgValues.begin(), aFunctionItem.theArgValues.begin(), aFunctionItem.theArgValues.end());
 
@@ -254,6 +261,20 @@ FunctionItem::FunctionItem(
   if (theGlobalResources != NULL && !planState.theGlobalDynCtxIsTemporary)
     theGlobalDctx = planState.theGlobalDynCtx;
 
+#ifndef ZORBA_FOR_ONE_THREAD_ONLY
+  if ((ccb != NULL && ccb->theWritesVariables) ||
+      (udfCCB != NULL && udfCCB->theWritesVariables))
+  {
+    theCreatorThread = std::this_thread::get_id();
+
+    if (theClosureDctx != NULL)
+      theClosureDctx->lock_writes();
+
+    if (theGlobalDctx != NULL)
+      theGlobalDctx->lock_writes();
+  }
+#endif
+
 #if 0
   if (theFunctionItemInfo->theFunction->getName() != NULL)
     std::cerr << "Allocated FunctionItem " << this << " for function: "
@@ -298,22 +319,34 @@ FunctionItem::~FunctionItem()
   if (theClosureDctxOwned)
     delete theClosureDctx;
 
-  if (refersToDetached())
+  // See "Threads" in the class comment of QueryResources.
+  unsigned long const epoch = QueryResources::beginRelease();
+
+  bool const detached = refersToDetached();
+
+  // This item may have held the last reference from outside a cycle (see
+  // QueryResources::collectCycles()). Release everything else first: it may
+  // point into the state the QueryResources keep.
+  theArgValues.clear();
+  theFunctionItemInfo = NULL;
+  theClosureDctxOwner = NULL;
+
+  rchandle<QueryResources> held[3];
+  held[0].transfer(theResources);
+  held[1].transfer(theFunctionResources);
+  held[2].transfer(theGlobalResources);
+
+  if (detached)
   {
-    // This item may have held the last reference from outside a cycle (see
-    // QueryResources::collectCycles()). Release everything else first: it
-    // may point into the state the QueryResources keep.
-    theArgValues.clear();
-    theFunctionItemInfo = NULL;
-    theClosureDctxOwner = NULL;
-
-    rchandle<QueryResources> held[3];
-    held[0].transfer(theResources);
-    held[1].transfer(theFunctionResources);
-    held[2].transfer(theGlobalResources);
-
     QueryResources* heldPtrs[3] = { held[0].getp(), held[1].getp(), held[2].getp() };
     QueryResources::collectCycles(heldPtrs, 3);
+  }
+  else
+  {
+    for (csize i = 0; i < 3; ++i)
+      held[i] = NULL;
+
+    QueryResources::endRelease(epoch);
   }
 }
 
@@ -328,6 +361,21 @@ bool FunctionItem::refersToDetached() const
     (theFunctionResources != NULL && theFunctionResources->isDetached()) ||
     (theGlobalResources != NULL && theGlobalResources->isDetached());
 }
+
+
+#ifndef ZORBA_FOR_ONE_THREAD_ONLY
+/*******************************************************************************
+
+********************************************************************************/
+void FunctionItem::checkCallThread(const QueryLoc& loc) const
+{
+  if (theCreatorThread != std::thread::id() &&
+      theCreatorThread != std::this_thread::get_id())
+  {
+    RAISE_ERROR_NO_PARAMS(zerr::ZXQD0007_FUNCTION_ITEM_OTHER_THREAD, loc);
+  }
+}
+#endif
 
 
 /*******************************************************************************
@@ -468,6 +516,9 @@ public:
 
   enum Kind { RESOURCES, ITEM, JSON, SEQ };
 
+  // The result of run().
+  enum Verdict { LIVE, GARBAGE, CHANGED };
+
 private:
   struct Node
   {
@@ -579,12 +630,15 @@ public:
   }
 
   /*
-    Returns true if root is unreachable from outside its graph, after adding
-    to garbage the QueryResources objs of the graph whose dctx variables must
-    be released. Otherwise records in root the witnesses, and in the function
-    items of the graph how many references the graph has to them.
+    Returns GARBAGE if root is unreachable from outside its graph, after
+    adding to garbage the QueryResources objs of the graph whose dctx
+    variables must be released. Returns LIVE otherwise, after recording in
+    root the witnesses, and in the function items of the graph how many
+    references the graph has to them. Returns CHANGED if the reference count
+    of a node found unreachable changed during the walk: the caller walks
+    again (see "Threads" in the class comment of QueryResources).
   */
-  bool run(QueryResources* root, std::vector<QueryResources_t>& garbage)
+  Verdict run(QueryResources* root, std::vector<QueryResources_t>& garbage)
   {
     unsigned long generation = QueryResources::graphGeneration();
 
@@ -635,7 +689,12 @@ public:
 
     if (rootNode->theIsLive)
     {
-      recordWitnesses(root, rootNode, generation);
+      findNodesReachingRoot(rootNode);
+
+      if (!markJSONItems())
+        return CHANGED;
+
+      recordWitnesses(root, generation);
 
       for (ite = theNodes.begin(); ite != theNodes.end(); ++ite)
       {
@@ -655,20 +714,22 @@ public:
           item->theInternalRefsGeneration = generation;
         }
       }
-      return false;
+      return LIVE;
     }
 
     root->theWitnessGeneration = 0;
 
 #ifndef ZORBA_FOR_ONE_THREAD_ONLY
     // Other threads copy and release references to the nodes during the walk
-    // (see "Threads" in the class comment of QueryResources): the counts read
-    // one by one are a consistent picture only if none of them has changed.
+    // (see "Threads" in the class comment of QueryResources): the nodes found
+    // unreachable are garbage only if none of their counts has changed (an
+    // edge to or from one of them that changed changes a count too).
     for (ite = theNodes.begin(); ite != theNodes.end(); ++ite)
     {
       Node* node = ite->second;
-      if (refCount(node->theKind, node->thePtr, theHeld, theNumHeld) != node->theRefs)
-        return false;
+      if (!node->theIsLive &&
+          refCount(node->theKind, node->thePtr, theHeld, theNumHeld) != node->theRefs)
+        return CHANGED;
     }
 #endif
 
@@ -683,17 +744,14 @@ public:
           garbage.push_back(res);
       }
     }
-    return true;
+    return GARBAGE;
   }
 
 private:
   /*
-    Records in root up to MAX_WITNESSES nodes referenced from outside the
-    graph from which root is reachable, preferring other nodes to
-    QueryResources objs: the references to those come and go with every
-    function item created by the query.
+    Sets theReachesRoot of the nodes from which root is reachable.
   */
-  void recordWitnesses(QueryResources* root, Node* rootNode, unsigned long generation)
+  static void findNodesReachingRoot(Node* rootNode)
   {
     std::vector<Node*> work;
     rootNode->theReachesRoot = true;
@@ -714,7 +772,58 @@ private:
         }
       }
     }
+  }
 
+  /*
+    Marks the JSON items referenced from outside the graph from which root is
+    reachable (see "JSON items" in the class comment of QueryResources).
+    Returns false if one marked now is no longer referenced from outside: the
+    caller walks again (see "Threads" there).
+  */
+  bool markJSONItems()
+  {
+    std::vector<Node*> marked;
+
+    std::map<const void*, Node*>::iterator ite = theNodes.begin();
+    for (; ite != theNodes.end(); ++ite)
+    {
+      Node* node = ite->second;
+      if (node->theKind != JSON ||
+          !node->theReachesRoot ||
+          node->theRefs <= node->theInternalRefs)
+        continue;
+
+      const store::Item* item = static_cast<const store::Item*>(node->thePtr);
+      if (!item->mayHoldCycle())
+      {
+        item->setMayHoldCycle();
+        marked.push_back(node);
+      }
+    }
+
+    if (marked.empty())
+      return true;
+
+    QueryResources::itemsMarked();
+
+    std::vector<Node*>::iterator markedIte = marked.begin();
+    for (; markedIte != marked.end(); ++markedIte)
+    {
+      if (refCount(JSON, (*markedIte)->thePtr, theHeld, theNumHeld) <=
+          (*markedIte)->theInternalRefs)
+        return false;
+    }
+    return true;
+  }
+
+  /*
+    Records in root up to MAX_WITNESSES nodes referenced from outside the
+    graph from which root is reachable (after findNodesReachingRoot()),
+    preferring other nodes to QueryResources objs: the references to those
+    come and go with every function item created by the query.
+  */
+  void recordWitnesses(QueryResources* root, unsigned long generation)
+  {
     root->theNumWitnesses = 0;
 
     for (int pass = 0; pass < 2; ++pass)
@@ -907,6 +1016,16 @@ thread_local bool QueryResourcesCollector::theIsBuilding = false;
 thread_local std::vector<QueryResources_t>* QueryResourcesCollector::thePending = NULL;
 
 
+void QueryResources::markedReferenceDropped()
+{
+  if (QueryResourcesCollector::theIsBuilding ||
+      theNumDetached.load(std::memory_order_seq_cst) == 0)
+    return;
+
+  collectDetachedSince(0);
+}
+
+
 bool QueryResources::mayCollect(QueryResources* const* roots, csize numRoots)
 {
   if (QueryResourcesCollector::theIsBuilding)
@@ -974,8 +1093,15 @@ void QueryResources::collectCycles(QueryResources* const* held, csize numHeld)
     std::vector<QueryResources_t> garbage;
     try
     {
-      QueryResourcesCollector collector(held, numHeld);
-      if (!collector.run(root, garbage))
+      QueryResourcesCollector::Verdict verdict;
+      do
+      {
+        QueryResourcesCollector collector(held, numHeld);
+        verdict = collector.run(root, garbage);
+      }
+      while (verdict == QueryResourcesCollector::CHANGED);
+
+      if (verdict == QueryResourcesCollector::LIVE)
         continue;
     }
     catch (const std::exception&)
@@ -1057,6 +1183,35 @@ void FunctionItem::serialize(::zorba::serialization::Archiver& ar)
 const store::Item_t FunctionItem::getFunctionName() const
 {
   return theFunctionItemInfo->theQName;
+}
+
+
+/*******************************************************************************
+  The coerced function item is the value of the first outer variable of a
+  coercion (see translator::wrap_in_coercion).
+********************************************************************************/
+const FunctionItem* FunctionItem::getCoercedFunction() const
+{
+  if (!isCoercion() ||
+      theClosureDctx == NULL ||
+      theFunctionItemInfo->theInScopeVarIds.empty())
+    return NULL;
+
+  store::Item_t item;
+  store::TempSeq_t seq;
+  theClosureDctx->get_variable(theFunctionItemInfo->theInScopeVarIds[0],
+                               theFunctionItemInfo->theInScopeVarNames[0],
+                               theFunctionItemInfo->theLoc,
+                               item,
+                               seq);
+
+  if (seq != NULL && seq->containsItem(xs_integer(1)))
+    seq->getItem(xs_integer(1), item);
+
+  if (item == NULL || !item->isFunction())
+    return NULL;
+
+  return static_cast<const FunctionItem*>(item.getp());
 }
 
 

@@ -19,7 +19,7 @@
 SET(MTSchemaTests)
 IF (NOT ZORBA_NO_XMLSCHEMA)
   SET(MTSchemaTests mt_schema.cpp mt_lock_order.cpp mt_schema_import.cpp
-    mt_validate_shared.cpp)
+    mt_validate_shared.cpp mt_sctx_schema.cpp)
 ENDIF (NOT ZORBA_NO_XMLSCHEMA)
 
 CREATE_TEST_SOURCELIST(MTTests
@@ -43,6 +43,11 @@ CREATE_TEST_SOURCELIST(MTTests
   mt_query_sctx.cpp
   mt_module_instance.cpp
   mt_function_items.cpp
+  mt_function_item_thread.cpp
+  mt_eval_writes.cpp
+  mt_function_item_close.cpp
+  mt_function_item_walk.cpp
+  mt_json_item_close.cpp
   mt_first_compile.cpp
   mt_collation.cpp
   mt_shared_handles.cpp

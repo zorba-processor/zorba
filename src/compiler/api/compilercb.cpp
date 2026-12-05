@@ -27,6 +27,8 @@
 #include "diagnostics/xquery_diagnostics.h"
 #include "functions/udf.h"
 
+#include <algorithm>
+
 #include <zorba/properties.h>
 
 #include "store/api/store.h"
@@ -123,6 +125,7 @@ CompilerCB::CompilerCB(XQueryDiagnostics* errmgr, long timeout)
   theIsLoadProlog(false),
   theIsUpdating(false),
   theIsSequential(false),
+  theWritesVariables(false),
   theOuterMayRunSideEffects(false),
   theMayRunSideEffects(true),
   theMayRunSideEffectsOrUpdates(true),
@@ -158,6 +161,7 @@ CompilerCB::CompilerCB(const CompilerCB& cb)
   theIsLoadProlog(false),
   theIsUpdating(false),
   theIsSequential(false),
+  theWritesVariables(cb.theWritesVariables),
   theOuterMayRunSideEffects(cb.theMayRunSideEffects),
   theMayRunSideEffects(true),
   theMayRunSideEffectsOrUpdates(true),
@@ -189,6 +193,7 @@ CompilerCB::CompilerCB(::zorba::serialization::Archiver& ar)
   thePhase(RUNTIME),
   theHasEval(false),
   theIsEval(false),
+  theWritesVariables(false),
   theOuterMayRunSideEffects(true),
   theMayRunSideEffects(true),
   theMayRunSideEffectsOrUpdates(true),
@@ -226,12 +231,24 @@ void CompilerCB::addAnonymousUDF(user_function* udf)
 ********************************************************************************/
 std::atomic<unsigned long> QueryResources::theGraphGeneration(1);
 
-#ifndef ZORBA_FOR_ONE_THREAD_ONLY
 namespace
 {
+#ifndef ZORBA_FOR_ONE_THREAD_ONLY
 // See QueryResources::CollectorLock.
 std::recursive_mutex theCollectorMutex;
+#endif
+
+// The detached QueryResources objs alive, under the collector lock (see
+// "Threads" and "JSON items" in the class comment of QueryResources).
+std::vector<QueryResources*> theDetachedObjs;
 }
+
+std::atomic<unsigned long> QueryResources::theDetachEpoch(0);
+
+std::atomic<long> QueryResources::theNumDetached(0);
+
+#ifndef ZORBA_FOR_ONE_THREAD_ONLY
+std::atomic<unsigned long> QueryResources::theMarkEpoch(0);
 
 QueryResources::CollectorLock::CollectorLock()
   :
@@ -279,6 +296,7 @@ QueryResources::QueryResources()
   theDebuggerCommons(NULL),
 #endif
   theIsDetached(false),
+  theDetachedAt(0),
   theWitnessGeneration(0),
   theNumWitnesses(0)
 {
@@ -293,6 +311,14 @@ QueryResources::~QueryResources()
   // The parents may now be reachable only through cycles.
   release(theParent);
   release(theDctxParent);
+
+  if (theDetachedAt != 0)
+  {
+    CollectorLock lock;
+    theDetachedObjs.erase(
+        std::find(theDetachedObjs.begin(), theDetachedObjs.end(), this));
+    --theNumDetached;
+  }
 
   --theNumAlive;
 }
@@ -335,7 +361,7 @@ void QueryResources::dispose(
 
     // From here on the collections on other threads walk the state handed
     // over above.
-    theIsDetached.store(true, std::memory_order_release);
+    detach();
 
     // From now on the dctx variables are edges of a graph.
     if (theDctx)
@@ -362,6 +388,8 @@ void QueryResources::release(rchandle<QueryResources>& resources)
   if (resources == NULL)
     return;
 
+  unsigned long const epoch = beginRelease();
+
   if (resources->isDetached() && resources->getRefCount() > 1)
   {
     rchandle<QueryResources> hold;
@@ -372,7 +400,62 @@ void QueryResources::release(rchandle<QueryResources>& resources)
   else
   {
     resources = NULL;
+    endRelease(epoch);
   }
+}
+
+
+/*******************************************************************************
+  See "Threads" in the class comment. Under the lock, so that a release that
+  sees the new epoch finds this obj listed once it gets the lock.
+********************************************************************************/
+void QueryResources::detach()
+{
+  CollectorLock lock;
+
+  theIsDetached.store(true, std::memory_order_release);
+
+  // The collection that follows reads the reference counts after this.
+  theDetachedAt = theDetachEpoch.fetch_add(1, std::memory_order_seq_cst) + 1;
+  theDetachedObjs.push_back(this);
+  ++theNumDetached;
+}
+
+
+/*******************************************************************************
+  See "Threads" in the class comment: collects the cycles through the objs
+  detached after epoch. Runs in releases, so a failure (std::bad_alloc) must
+  not escape: the cycles are then kept, as when a walk fails.
+********************************************************************************/
+void QueryResources::collectDetachedSince(unsigned long epoch)
+{
+  CollectorLock lock;
+
+  std::vector<QueryResources_t> roots;
+  std::vector<QueryResources*> held;
+
+  try
+  {
+    for (QueryResources* res : theDetachedObjs)
+    {
+      // A count of 0: the obj is being destroyed and waits for the lock to
+      // leave the list.
+      if (res->theDetachedAt > epoch && res->theRefCount.incrementUnlessZero())
+      {
+        QueryResources_t root(res);
+        res->removeReference();
+        roots.push_back(root);
+        held.push_back(res);
+      }
+    }
+  }
+  catch (const std::exception&)
+  {
+    return;
+  }
+
+  if (!held.empty())
+    collectCycles(&held[0], held.size());
 }
 
 
@@ -408,6 +491,7 @@ void CompilerCB::serialize(::zorba::serialization::Archiver& ar)
   ar & theIsLoadProlog;
   ar & theIsUpdating;
   ar & theIsSequential;
+  ar & theWritesVariables;
   ar & theSctxMap;
   ar & theRootSctx;
 #ifdef ZORBA_WITH_DEBUGGER

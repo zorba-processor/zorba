@@ -122,11 +122,11 @@ ENDFOREACH ()
 # query that crashes or fails after printing its plan fails the test. Arguments
 # are separated by "|".
 ZORBA_TARGET_LOCATION (_zorbacmd zorbacmd)
-MACRO (ZORBA_PLAN_TEST NAME PATTERN ARGS)
+FUNCTION (ZORBA_PLAN_TEST NAME PATTERN ARGS)
   ADD_TEST ("${NAME}" "${CMAKE_COMMAND}" "-DZORBACMD=${_zorbacmd}" "-DARGS=${ARGS}"
     "-DPATTERN=${PATTERN}" -P "${_plandir}/plan_check.cmake")
   ZORBA_SET_TEST_DEFAULTS ("${NAME}")
-ENDMACRO (ZORBA_PLAN_TEST)
+ENDFUNCTION (ZORBA_PLAN_TEST)
 SET (_planfile "|-e|f:=${_plandir}/plan_members.json")
 # At O0 the argument of parse-json keeps the fn:data that the translator wraps
 # around it and that only the optimizer removes, so the call of file:read-text is
@@ -241,7 +241,7 @@ ZORBA_SET_TEST_PROPERTY(bin/zorba_jnse0012 PASS_REGULAR_EXPRESSION
 SET (_langdir "${CMAKE_CURRENT_SOURCE_DIR}/test/language")
 # Sets what the output of a test must match: jsoniq (the program ran),
 # xquery (it is a syntax error), or a regular expression.
-MACRO (ZORBA_LANGUAGE_EXPECT NAME EXPECT)
+FUNCTION (ZORBA_LANGUAGE_EXPECT NAME EXPECT)
   IF ("${EXPECT}" STREQUAL "jsoniq")
     ZORBA_SET_TEST_PROPERTY(bin/zorba_language_${NAME}
       PASS_REGULAR_EXPRESSION "1 2")
@@ -254,7 +254,7 @@ MACRO (ZORBA_LANGUAGE_EXPECT NAME EXPECT)
     ZORBA_SET_TEST_PROPERTY(bin/zorba_language_${NAME}
       PASS_REGULAR_EXPRESSION "${EXPECT}")
   ENDIF ()
-ENDMACRO (ZORBA_LANGUAGE_EXPECT)
+ENDFUNCTION (ZORBA_LANGUAGE_EXPECT)
 
 
 # No declaration: the extension.
@@ -346,16 +346,18 @@ SET (_secdir "${CMAKE_CURRENT_SOURCE_DIR}/test/security")
 SET (_secwrite "${CMAKE_CURRENT_BINARY_DIR}/security-write")
 FILE (MAKE_DIRECTORY "${_secwrite}")
 
-MACRO (ZORBA_SECURITY_TEST NAME PASS)
-  ZORBA_ADD_TEST(bin/zorba_security_${NAME} zorbacmd ${ARGN})
+FUNCTION (ZORBA_SECURITY_TEST NAME PASS)
+  CMAKE_PARSE_ARGUMENTS (PARSE_ARGV 2 SECURITY "" "" "")
+  ZORBA_ADD_TEST(bin/zorba_security_${NAME} zorbacmd ${SECURITY_UNPARSED_ARGUMENTS})
   ZORBA_SET_TEST_PROPERTY(bin/zorba_security_${NAME}
     PASS_REGULAR_EXPRESSION "${PASS}")
-ENDMACRO (ZORBA_SECURITY_TEST)
+ENDFUNCTION (ZORBA_SECURITY_TEST)
 
 # A denial: the error code and the message, in either order.
-MACRO (ZORBA_SECURITY_DENIED NAME CODE PHRASE)
-  ZORBA_SECURITY_TEST(${NAME} "${CODE}.*${PHRASE}|${PHRASE}.*${CODE}" ${ARGN})
-ENDMACRO (ZORBA_SECURITY_DENIED)
+FUNCTION (ZORBA_SECURITY_DENIED NAME CODE PHRASE)
+  CMAKE_PARSE_ARGUMENTS (PARSE_ARGV 3 DENIED "" "" "")
+  ZORBA_SECURITY_TEST(${NAME} "${CODE}.*${PHRASE}|${PHRASE}.*${CODE}" ${DENIED_UNPARSED_ARGUMENTS})
+ENDFUNCTION (ZORBA_SECURITY_DENIED)
 
 # file-read, --read-path
 ZORBA_SECURITY_TEST(read_default "cli-doc"
@@ -625,6 +627,7 @@ IF (ZORBA_WITH_FILE_ACCESS)
              exhaust_sweep_matcher exhaust_sweep_query_text exhaust_sweep_long_token
              exhaust_sweep_streamable_text exhaust_base64_stream
              exhaust_seekable_stream exhaust_json_loader exhaust_serializer
+             exhaust_hybrid_serializer
              exhaust_collection_puls
              exhaust_plan_wrapper
              exhaust_collection_insert_last
@@ -640,7 +643,7 @@ IF (ZORBA_WITH_FILE_ACCESS)
              exhaust_sweep_cache exhaust_json_array_growth
              exhaust_sweep_kept_malloc exhaust_cache_after_failure exhaust_user_error exhaust_long_line
              exhaust_optimize_after_failure
-             exhaust_typed_element
+             exhaust_typed_element exhaust_parentless_nodes
              exhaust_notification exhaust_request_id
              exhaust_stack_limit exhaust_generated exhaust_json exhaust_json_array exhaust_csv
              exhaust_xml exhaust_strings exhaust_numbers exhaust_try
@@ -776,6 +779,26 @@ ZORBA_SET_TEST_PROPERTY(bin/zorba_output_method FAIL_REGULAR_EXPRESSION "<a>|err
 # ... unless the command line sets it
 ZORBA_ADD_TEST(bin/zorba_output_method_cli zorbacmd -q "${CMAKE_CURRENT_SOURCE_DIR}/test/output_method.xq" -f -z method=xml)
 ZORBA_SET_TEST_PROPERTY(bin/zorba_output_method_cli PASS_REGULAR_EXPRESSION "<a>x</a>")
+# JSON Lines: method=json with a newline item separator and a trailing newline
+# writes each item on its own line; a newline inside a string stays escaped.
+ZORBA_ADD_TEST(bin/zorba_json_lines zorbacmd -f -q "${CMAKE_CURRENT_SOURCE_DIR}/test/json_lines.jq"
+  -z method=json -z "item-separator=\n" --trailing-nl)
+# SET_TESTS_PROPERTIES, not the ZORBA_SET_TEST_PROPERTY macro: before policy
+# CMP0219 (CMake 4.4), a macro unescapes backslashes in its arguments again.
+SET_TESTS_PROPERTIES(bin/zorba_json_lines PROPERTIES PASS_REGULAR_EXPRESSION
+  "^[{] \"a\" : 1 [}]\n[{] \"a\" : \\[ 1, 2 \\] [}]\n\"x\\\\ny\"\n$")
+ZORBA_ADD_TEST(bin/zorba_json_lines_help zorbacmd --help)
+SET_TESTS_PROPERTIES(bin/zorba_json_lines_help PROPERTIES PASS_REGULAR_EXPRESSION
+  "A parameter given here overrides the same parameter declared in the query prolog [(]declare option output:[.][.][.][)]; --indent, --serialize-html and --serialize-text override the parameters given here[.] JSON Lines [(]one JSON item per line, each line ending with a newline[)]: -z method=json -z item-separator=<newline> --trailing-nl, where <newline> is a newline character, written [$]'[\\]n' in bash and zsh; each item stays on one line unless indentation is on [(]--indent or indent=yes[)][.] An empty result prints only the trailing newline[.]\n")
+
+# An import after a declaration of the prolog is XPST0003 with a message that
+# says so, located at the import, in XQuery and in JSONiq.
+FOREACH (_ext xq jq)
+  ZORBA_ADD_TEST(bin/zorba_import_after_declaration_${_ext} zorbacmd -f -q
+    "${CMAKE_CURRENT_SOURCE_DIR}/test/language/import_after_declaration.${_ext}")
+  SET_TESTS_PROPERTIES(bin/zorba_import_after_declaration_${_ext} PROPERTIES PASS_REGULAR_EXPRESSION
+    "import_after_declaration[.]${_ext}>:2,1: static error \\[err:XPST0003\\]: invalid expression: syntax error, imports must come before variable, function, option and other declarations")
+ENDFOREACH ()
 
 # test the --uri-path, --lib-path, and --module-path args.
 # Use the versioning tests as they utilize test modules already.
