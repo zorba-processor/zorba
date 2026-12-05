@@ -226,14 +226,13 @@ void XmlNode::attach(InternalNode* parent, csize pos, AttachRecord& record)
   // The nodes and their references move together, under the locks of both
   // trees (see XmlNode::lockTree()). The old tree keeps its type entries, for
   // undoAttach().
-  SYNC_CODE(oldTree->getRCLock()->acquire());
-  SYNC_CODE(newTree->getRCLock()->acquire());
+  SYNC_CODE(XmlTree::lockPair(oldTree, newTree));
   for (csize i = 0; i < moved.size(); ++i)
     moved[i]->setTreeInternal(newTree);
-  newTree->getRefCount() += oldTree->getRefCount();
-  oldTree->getRefCount() = 0;
-  SYNC_CODE(newTree->getRCLock()->release());
-  SYNC_CODE(oldTree->getRCLock()->release());
+  long const refcount = oldTree->getRefCount();
+  newTree->addRefCount(refcount);
+  oldTree->addRefCount(-refcount);
+  SYNC_CODE(XmlTree::unlockPair(oldTree, newTree));
 
   theParent = parent;
 
@@ -305,8 +304,7 @@ void XmlNode::undoAttach(AttachRecord& record)
   XmlTree* newTree = getTree();
   XmlTree* oldTree = record.theOldTree;
 
-  SYNC_CODE(oldTree->getRCLock()->acquire());
-  SYNC_CODE(newTree->getRCLock()->acquire());
+  SYNC_CODE(XmlTree::lockPair(oldTree, newTree));
 
   long refcount = 0;
 
@@ -346,10 +344,9 @@ void XmlNode::undoAttach(AttachRecord& record)
   oldTree->setRoot(this);
   record.theOldTree = NULL;
 
-  newTree->getRefCount() -= refcount;
-  oldTree->getRefCount() += refcount;
-  SYNC_CODE(newTree->getRCLock()->release());
-  SYNC_CODE(oldTree->getRCLock()->release());
+  newTree->addRefCount(-refcount);
+  oldTree->addRefCount(refcount);
+  SYNC_CODE(XmlTree::unlockPair(oldTree, newTree));
 }
 
 
@@ -520,8 +517,7 @@ void XmlNode::detachText(XmlTree* tree)
 
   XmlTree* oldTree = getTree();
 
-  SYNC_CODE(oldTree->getRCLock()->acquire());
-  SYNC_CODE(tree->getRCLock()->acquire());
+  SYNC_CODE(XmlTree::lockPair(oldTree, tree));
 
   setTreeInternal(tree);
   tree->setRoot(this);
@@ -530,11 +526,9 @@ void XmlNode::detachText(XmlTree* tree)
   theParent = NULL;
 
   long const refcount = theRefCount.load();
-  oldTree->getRefCount() -= refcount;
-  tree->getRefCount() += refcount;
-  bool const unused = (tree->getRefCount() == 0);
-  SYNC_CODE(tree->getRCLock()->release());
-  SYNC_CODE(oldTree->getRCLock()->release());
+  oldTree->addRefCount(-refcount);
+  bool const unused = (tree->addRefCount(refcount) == 0);
+  SYNC_CODE(XmlTree::unlockPair(oldTree, tree));
 
   if (unused)
     tree->free();
@@ -665,8 +659,7 @@ void XmlNode::finishDetach(DetachRecord& record)
   XmlTree* newTree = record.theNewTree;
   record.theNewTree = NULL;
 
-  SYNC_CODE(oldTree->getRCLock()->acquire());
-  SYNC_CODE(newTree->getRCLock()->acquire());
+  SYNC_CODE(XmlTree::lockPair(oldTree, newTree));
 
   newTree->setRoot(this);
   if (oldTree->getRoot() == this)
@@ -733,12 +726,9 @@ void XmlNode::finishDetach(DetachRecord& record)
     theParent->removeChild(this);
   theParent = NULL;
 
-  newTree->getRefCount() += refcount;
-  oldTree->getRefCount() -= refcount;
-  bool const newUnused = (newTree->getRefCount() == 0);
-  bool const oldUnused = (oldTree->getRefCount() == 0);
-  SYNC_CODE(newTree->getRCLock()->release());
-  SYNC_CODE(oldTree->getRCLock()->release());
+  bool const newUnused = (newTree->addRefCount(refcount) == 0);
+  bool const oldUnused = (oldTree->addRefCount(-refcount) == 0);
+  SYNC_CODE(XmlTree::unlockPair(oldTree, newTree));
 
   // Freed with no tree lock held: a tree's destruction takes the store's
   // references mutex, which is taken before a tree lock (getNodeByReference).
@@ -1551,9 +1541,9 @@ void ElementNode::replaceChildrenWithText(UpdReplaceElemContent& upd)
     
     delete oldTree;
     
-    SYNC_CODE(newTree->getRCLock()->acquire());
-    newTree->getRefCount() += 1;
-    SYNC_CODE(newTree->getRCLock()->release());
+    SYNC_CODE(XmlTree::lockOf(newTree).acquire());
+    newTree->addRefCount(1);
+    SYNC_CODE(XmlTree::lockOf(newTree).release());
     
     newChild->setTree(newTree);
 #ifdef TEXT_ORDPATH

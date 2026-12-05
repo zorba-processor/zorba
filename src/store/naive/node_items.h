@@ -19,6 +19,7 @@
 
 #include <atomic>
 #include <cassert>
+#include <cstdint>
 #include <deque>
 #include <memory>
 #include <stack>
@@ -139,11 +140,14 @@ class XmlNodeTokenizerCallback;
   the tree goes to 0 (i.e. when there are no refs to any of the nodes in the
   tree).
 
-  theRCLock:
-  ----------
-  Protects theRefCount and the counts of the tree's nodes. A node moves to
-  another tree under the locks of both trees, old tree first (see
-  XmlNode::lockTree()).
+  Tree locks:
+  -----------
+  The lock of a tree protects theRefCount and the counts of the tree's nodes.
+  Locks live in a table indexed by the tree's address, which is never freed, so
+  that a thread that read a node's tree before the node moved and the tree was
+  freed still locks valid memory (see XmlNode::lockTree()). Trees may share a
+  lock. A node moves to another tree under the locks of both trees, taken with
+  lockPair().
 
   theTreeId:
   ----------
@@ -205,7 +209,6 @@ class XmlTree
 
 protected:
   mutable long              theRefCount;
-  SYNC_CODE(mutable RCLock  theRCLock;)
 
   CollectionTreeInfo      * theCollectionInfo;
 
@@ -234,6 +237,26 @@ protected:
   FTTokenStore              theTokens;
 #endif
 
+#ifndef ZORBA_FOR_ONE_THREAD_ONLY
+  static constexpr unsigned theLockBits = 10;
+
+  struct alignas(64) LockStripe
+  {
+    RCLock theLock;
+  };
+
+  // Never destroyed: a node may be released during static destruction.
+  union LockTable
+  {
+    LockStripe theStripes[1u << theLockBits];
+
+    LockTable() : theStripes() {}
+    ~LockTable() {}
+  };
+
+  static LockTable theLocks;
+#endif
+
 protected:
   XmlTree(XmlNode* root, const TreeId& id);
 
@@ -246,11 +269,54 @@ public:
 
   void destroy() throw();
 
+#ifdef ZORBA_FOR_ONE_THREAD_ONLY
   long getRefCount() const { return theRefCount; }
 
-  long& getRefCount()      { return theRefCount; }
+  long addRefCount(long delta) const { return theRefCount += delta; }
+#else
+  // Read without the tree's lock by ZDDY0015 and assertions.
+  long getRefCount() const
+  {
+    return std::atomic_ref<long>(theRefCount).load(std::memory_order_relaxed);
+  }
 
-  SYNC_CODE(RCLock* getRCLock() const { return &theRCLock; })
+  // Under the tree's lock.
+  long addRefCount(long delta) const
+  {
+    std::atomic_ref<long> count(theRefCount);
+    long const after = count.load(std::memory_order_relaxed) + delta;
+    count.store(after, std::memory_order_relaxed);
+    return after;
+  }
+
+  static RCLock& lockOf(const XmlTree* tree)
+  {
+    std::uint64_t const address = reinterpret_cast<std::uintptr_t>(tree);
+    return theLocks.theStripes[
+        (address * 0x9E3779B97F4A7C15ull) >> (64 - theLockBits)].theLock;
+  }
+
+  // Locks two trees in table order; a lock they share is taken once.
+  static void lockPair(const XmlTree* first, const XmlTree* second)
+  {
+    RCLock* a = &lockOf(first);
+    RCLock* b = &lockOf(second);
+    if (b < a)
+      std::swap(a, b);
+    a->acquire();
+    if (b != a)
+      b->acquire();
+  }
+
+  static void unlockPair(const XmlTree* first, const XmlTree* second)
+  {
+    RCLock* const a = &lockOf(first);
+    RCLock* const b = &lockOf(second);
+    a->release();
+    if (b != a)
+      b->release();
+  }
+#endif
   
   const TreeId& getTreeId() const { return theTreeId; }
 
@@ -648,17 +714,18 @@ public:
 #ifndef ZORBA_FOR_ONE_THREAD_ONLY
   // Locks the tree this node belongs to and returns it. The node moves to
   // another tree only under the locks of both trees, so the tree locked is
-  // the node's tree once the node is seen in it under its lock.
+  // the node's tree once the node is seen in it under its lock. The tree read
+  // first may have been freed meanwhile: its lock is not in its memory.
   XmlTree* lockTree() const
   {
     XmlTree* tree = reinterpret_cast<XmlTree*>(loadUnion());
     for (;;)
     {
-      tree->getRCLock()->acquire();
+      XmlTree::lockOf(tree).acquire();
       XmlTree* const now = reinterpret_cast<XmlTree*>(loadUnion());
       if (now == tree)
         return tree;
-      tree->getRCLock()->release();
+      XmlTree::lockOf(tree).release();
       tree = now;
     }
   }

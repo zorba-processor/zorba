@@ -34,6 +34,7 @@ CREATE_TEST_SOURCELIST(MTTests
   mt_lifecycle.cpp
   mt_node_reference.cpp
   mt_node_dereference.cpp
+  mt_node_move_release.cpp
   mt_lock_upgrade.cpp
   mt_prolog_program.cpp
   mt_function_coercion.cpp
