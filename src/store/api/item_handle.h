@@ -209,6 +209,20 @@ public:
 		return *this;
   }
 
+  // A transfer with a downcast; rhs must point to a T (or be null) and is
+  // left null, also when it points to the item this handle holds.
+  template <class otherT>
+  ItemHandle& transferCast(ItemHandle<otherT>& rhs)
+  {
+    T* q = static_cast<T*>(rhs.release());
+
+    if (p)
+      p->removeReference();
+
+    p = q;
+    return *this;
+  }
+
   T* release()
   {
     T* tmp = p;

@@ -37,6 +37,33 @@ namespace zorba { namespace simplestore {
 
 
 /*******************************************************************************
+  The checks of a dynamic_cast to InternalNode or ElementNode, without its cost
+  on every axis step. A connector carries the kind of the node it stands for.
+********************************************************************************/
+inline store::StoreConsts::NodeKind checkedNodeKind(const store::Item* item)
+{
+  ZORBA_ASSERT(item != NULL && item->isNode());
+  const XmlNode* node = static_cast<const XmlNode*>(item);
+  ZORBA_ASSERT(!node->isConnectorNode());
+  return node->getNodeKind();
+}
+
+
+inline void assertInternalNode(const store::Item* item)
+{
+  store::StoreConsts::NodeKind kind = checkedNodeKind(item);
+  ZORBA_ASSERT(kind == store::StoreConsts::elementNode ||
+               kind == store::StoreConsts::documentNode);
+}
+
+
+inline void assertElementNode(const store::Item* item)
+{
+  ZORBA_ASSERT(checkedNodeKind(item) == store::StoreConsts::elementNode);
+}
+
+
+/*******************************************************************************
   The copy that an iterator over the children or the attributes of a node
   takes when the node is about to change (see ContentReader): the nodes, in
   the order of the node's storage, with each connector replaced by the node
@@ -180,17 +207,16 @@ public:
   void init(store::Item_t& parent, const store::Item* child = NULL)
   {
     stop();
-    theParentNode = dynamic_cast<InternalNode*>(parent.getp());
-    ZORBA_ASSERT(theParentNode != NULL);
-    parent = NULL;
+    assertInternalNode(parent.getp());
+    theParentNode.transferCast(parent);
     setRange(child);
   }
 
   void init(const store::Item* parent, const store::Item* child = NULL)
   {
     stop();
-    theParentNode = dynamic_cast<const InternalNode*>(parent);
-    ZORBA_ASSERT(theParentNode != NULL);
+    assertInternalNode(parent);
+    theParentNode = static_cast<const InternalNode*>(parent);
     setRange(child);
   }
 
@@ -309,17 +335,16 @@ public:
   void init(store::Item_t& parent, const store::Item* child = NULL)
   {
     stop();
-    theParentNode = dynamic_cast<InternalNode*>(parent.getp());
-    ZORBA_ASSERT(theParentNode != NULL);
-    parent = NULL;
+    assertInternalNode(parent.getp());
+    theParentNode.transferCast(parent);
     setRange(child);
   }
 
   void init(const store::Item* parent, const store::Item* child = NULL)
   {
     stop();
-    theParentNode = dynamic_cast<const InternalNode*>(parent);
-    ZORBA_ASSERT(theParentNode != NULL);
+    assertInternalNode(parent);
+    theParentNode = static_cast<const InternalNode*>(parent);
     setRange(child);
   }
 
@@ -408,17 +433,16 @@ public:
   void init(store::Item_t& parent)
   {
     stop();
-    theParentNode = dynamic_cast<ElementNode*>(parent.getp());
-    ZORBA_ASSERT(theParentNode != NULL);
-    parent = NULL;
+    assertElementNode(parent.getp());
+    theParentNode.transferCast(parent);
     setRange();
   }
 
   void init(const store::Item* parent)
   {
     stop();
-    theParentNode = dynamic_cast<const ElementNode*>(parent);
-    ZORBA_ASSERT(theParentNode != NULL);
+    assertElementNode(parent);
+    theParentNode = static_cast<const ElementNode*>(parent);
     setRange();
   }
 

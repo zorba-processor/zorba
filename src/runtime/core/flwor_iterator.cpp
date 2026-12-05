@@ -1200,6 +1200,29 @@ bool FLWORIterator::nextImpl(store::Item_t& result, PlanState& planState) const
 }
 
 
+/*******************************************************************************
+  Binds item to every reference of a FOR variable. The last reference takes
+  over the caller's reference to the item.
+********************************************************************************/
+static void bindForVarRefs(
+    const std::vector<PlanIter_t>& varRefs,
+    store::Item_t& item,
+    PlanState& planState)
+{
+  if (varRefs.empty())
+    return;
+
+  std::vector<PlanIter_t>::const_iterator last = varRefs.end() - 1;
+  for (std::vector<PlanIter_t>::const_iterator ite = varRefs.begin();
+       ite != last;
+       ++ite)
+  {
+    static_cast<ForVarIterator*>((*ite).getp())->bind(item.getp(), planState);
+  }
+
+  static_cast<ForVarIterator*>(last->getp())->bind(std::move(item), planState);
+}
+
 
 /***************************************************************************//**
   Compute the next value, if any, for the given var, and bind that value to all
@@ -1236,24 +1259,13 @@ bool FLWORIterator::bindVariable(
     // We increase the position counter
     ++bindingState;
 
-    std::vector<PlanIter_t>::const_iterator ite = flc.theVarRefs.begin();
-    std::vector<PlanIter_t>::const_iterator end = flc.theVarRefs.end();
-    for (; ite != end; ++ite)
-    {
-      static_cast<ForVarIterator*>((*ite).getp())->bind(item.getp(), planState);
-    }
+    bindForVarRefs(flc.theVarRefs, item, planState);
 
     if (!flc.thePosVarRefs.empty())
     {
       store::Item_t posItem;
       GENV_ITEMFACTORY->createInteger(posItem, xs_integer(bindingState));
-
-      std::vector<PlanIter_t>::const_iterator ite = flc.thePosVarRefs.begin();
-      std::vector<PlanIter_t>::const_iterator end = flc.thePosVarRefs.end();
-      for (; ite != end; ++ite)
-      {
-        static_cast<ForVarIterator*>((*ite).getp())->bind(posItem.getp(), planState);
-      }
+      bindForVarRefs(flc.thePosVarRefs, posItem, planState);
     }
 
     return true;

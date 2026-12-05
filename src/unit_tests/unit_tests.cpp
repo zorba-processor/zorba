@@ -63,6 +63,7 @@ void initializeTestList()
   libunittests["memory_manager"] = test_memory_manager;
   libunittests["mmap_file"] = test_mmap_file;
   libunittests["node_edit_iterator"] = test_node_edit_iterator;
+  libunittests["node_handover"] = test_node_handover;
   libunittests["node_packing"] = test_node_packing;
   libunittests["node_swap"] = test_node_swap;
   libunittests["float_equality"] = test_float_equality;
