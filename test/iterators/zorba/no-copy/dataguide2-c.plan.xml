@@ -71,7 +71,7 @@
           <InstanceOfIterator>
             <CtxVarIterator varid="1" varname="f" varkind="local"/>
           </InstanceOfIterator>
-          <ElementIterator>
+          <ElementIterator copyInputNodes="false">
             <NameCastIterator>
               <FnDataIterator>
                 <CtxVarIterator varid="2" varname="n" varkind="local"/>

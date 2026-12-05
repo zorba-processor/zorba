@@ -45,7 +45,7 @@
         </FnBooleanIterator>
       </WhereClause>
       <ReturnClause>
-        <ElementIterator>
+        <ElementIterator copyInputNodes="false">
           <SingletonIterator value="xs:QName(,,person)"/>
           <AttributeIterator qname="xs:QName(,,id)">
             <EnclosedIterator attr_cont="true">

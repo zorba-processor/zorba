@@ -57,7 +57,7 @@
         <SingletonIterator value="xs:integer(1)"/>
       </CompareIterator>
     </WhereIterator>
-    <ElementIterator>
+    <ElementIterator copyInputNodes="false">
       <SingletonIterator value="xs:QName(,,grp)"/>
       <EnclosedIterator attr_cont="false">
         <FLWORIterator>

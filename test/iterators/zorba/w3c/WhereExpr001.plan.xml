@@ -49,10 +49,10 @@
           </NodeDistinctIterator>
         </FnCountIterator>
       </TypedValueCompareIterator_INTEGER>
-      <ElementIterator>
+      <ElementIterator copyInputNodes="false">
         <SingletonIterator value="xs:QName(,,Same)"/>
       </ElementIterator>
-      <ElementIterator>
+      <ElementIterator copyInputNodes="false">
         <SingletonIterator value="xs:QName(,,notSame)"/>
       </ElementIterator>
     </IfThenElseIterator>

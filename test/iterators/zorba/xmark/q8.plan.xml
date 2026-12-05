@@ -64,7 +64,7 @@
         </HoistIterator>
       </LetVariable>
       <ReturnClause>
-        <ElementIterator>
+        <ElementIterator copyInputNodes="false">
           <SingletonIterator value="xs:QName(,,item)"/>
           <AttributeIterator qname="xs:QName(,,person)">
             <EnclosedIterator attr_cont="true">

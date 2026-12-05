@@ -49,7 +49,7 @@
           <SingletonIterator value="xs:integer(4)"/>
         </TypedValueCompareIterator_INTEGER>
       </WhereIterator>
-      <ElementIterator>
+      <ElementIterator copyInputNodes="false">
         <SingletonIterator value="xs:QName(,,res)"/>
         <EnclosedIterator attr_cont="false">
           <FnConcatIterator>
@@ -60,7 +60,7 @@
       </ElementIterator>
     </TupleStreamIterator>
     <SingletonIterator value="xs:string(&#xA;&#xA;)"/>
-    <ElementIterator>
+    <ElementIterator copyInputNodes="false">
       <SingletonIterator value="xs:QName(,,res)"/>
       <EnclosedIterator attr_cont="false">
         <FnConcatIterator>

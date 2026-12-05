@@ -63,7 +63,7 @@
         </CompareIterator>
       </WhereClause>
       <ReturnClause>
-        <ElementIterator>
+        <ElementIterator copyInputNodes="false">
           <SingletonIterator value="xs:QName(,,increase)"/>
           <FnConcatIterator>
             <AttributeIterator qname="xs:QName(,,first)">

@@ -50,19 +50,19 @@
               </CreateInternalIndexIterator>
             </LetIterator>
             <FnConcatIterator>
-              <ElementIterator>
+              <ElementIterator copyInputNodes="false">
                 <SingletonIterator value="xs:QName(,,a)"/>
                 <TextIterator>
                   <SingletonIterator value="xs:string(1)"/>
                 </TextIterator>
               </ElementIterator>
-              <ElementIterator>
+              <ElementIterator copyInputNodes="false">
                 <SingletonIterator value="xs:QName(,,a)"/>
                 <TextIterator>
                   <SingletonIterator value="xs:string(2)"/>
                 </TextIterator>
               </ElementIterator>
-              <ElementIterator>
+              <ElementIterator copyInputNodes="false">
                 <SingletonIterator value="xs:QName(,,a)"/>
                 <TextIterator>
                   <SingletonIterator value="xs:string(3)"/>
@@ -112,7 +112,7 @@
       </FLWORIterator>
     </LetIterator>
     <FnConcatIterator>
-      <ElementIterator>
+      <ElementIterator copyInputNodes="false">
         <SingletonIterator value="xs:QName(,,res)"/>
         <EnclosedIterator attr_cont="false">
           <FnConcatIterator>

@@ -257,7 +257,7 @@
           </HoistIterator>
         </LetIterator>
       </WindowIterator>
-      <ElementIterator>
+      <ElementIterator copyInputNodes="false">
         <SingletonIterator value="xs:QName(,,yearly-sales)"/>
         <FnConcatIterator>
           <AttributeIterator qname="xs:QName(,,year)">

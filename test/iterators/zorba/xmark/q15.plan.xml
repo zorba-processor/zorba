@@ -38,7 +38,7 @@
         </ChildAxisIterator>
       </ForVariable>
       <ReturnClause>
-        <ElementIterator>
+        <ElementIterator copyInputNodes="false">
           <SingletonIterator value="xs:QName(,,text)"/>
           <EnclosedIterator attr_cont="false">
             <ForVarIterator varname="a"/>

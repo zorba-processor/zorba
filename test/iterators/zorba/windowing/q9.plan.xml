@@ -5,7 +5,7 @@
         <SingletonIterator value="xs:string(person_events.xml)"/>
       </FnDocIterator>
     </CtxVarDeclareIterator>
-    <ElementIterator>
+    <ElementIterator copyInputNodes="false">
       <SingletonIterator value="xs:QName(,,result)"/>
       <EnclosedIterator attr_cont="false">
         <TupleStreamIterator>
@@ -102,13 +102,13 @@
               <NonGroupVariable/>
             </Spec>
           </GroupByIterator>
-          <ElementIterator>
+          <ElementIterator copyInputNodes="false">
             <SingletonIterator value="xs:QName(,,working-time)"/>
             <FnConcatIterator>
               <EnclosedIterator attr_cont="false">
                 <LetVarIterator varname="person" targetPos="1"/>
               </EnclosedIterator>
-              <ElementIterator>
+              <ElementIterator copyInputNodes="false">
                 <SingletonIterator value="xs:QName(,,time)"/>
                 <EnclosedIterator attr_cont="false">
                   <FnSumIterator>

@@ -21,7 +21,7 @@
       </FnZorbaParseXmlFragmentIterator>
     </LetVariable>
     <ReturnClause>
-      <ElementIterator>
+      <ElementIterator copyInputNodes="false">
         <SingletonIterator value="xs:QName(,,a)"/>
       </ElementIterator>
     </ReturnClause>

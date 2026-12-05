@@ -1,5 +1,5 @@
 <iterator-tree description="main query">
-  <ElementIterator>
+  <ElementIterator copyInputNodes="false">
     <SingletonIterator value="xs:QName(,,karteikasten)"/>
     <EnclosedIterator attr_cont="false">
       <FLWORIterator>
@@ -69,7 +69,7 @@
           </TypedValueCompareIterator_INTEGER>
         </WhereClause>
         <ReturnClause>
-          <ElementIterator>
+          <ElementIterator copyInputNodes="false">
             <SingletonIterator value="xs:QName(,,gruppe)"/>
             <AttributeIterator qname="xs:QName(,,anzahl)">
               <EnclosedIterator attr_cont="true">

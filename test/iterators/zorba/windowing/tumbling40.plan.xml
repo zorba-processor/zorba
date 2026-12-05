@@ -338,7 +338,7 @@
         </Spec>
       </GroupByIterator>
     </WindowIterator>
-    <ElementIterator>
+    <ElementIterator copyInputNodes="false">
       <SingletonIterator value="xs:QName(,,run-up)"/>
       <AttributeIterator qname="xs:QName(,,symbol)">
         <EnclosedIterator attr_cont="true">
@@ -346,7 +346,7 @@
         </EnclosedIterator>
       </AttributeIterator>
       <FnConcatIterator>
-        <ElementIterator>
+        <ElementIterator copyInputNodes="false">
           <SingletonIterator value="xs:QName(,,start-date)"/>
           <EnclosedIterator attr_cont="false">
             <FnDataIterator>
@@ -356,7 +356,7 @@
             </FnDataIterator>
           </EnclosedIterator>
         </ElementIterator>
-        <ElementIterator>
+        <ElementIterator copyInputNodes="false">
           <SingletonIterator value="xs:QName(,,start-price)"/>
           <EnclosedIterator attr_cont="false">
             <FnDataIterator>
@@ -366,7 +366,7 @@
             </FnDataIterator>
           </EnclosedIterator>
         </ElementIterator>
-        <ElementIterator>
+        <ElementIterator copyInputNodes="false">
           <SingletonIterator value="xs:QName(,,end-date)"/>
           <EnclosedIterator attr_cont="false">
             <FnDataIterator>
@@ -376,7 +376,7 @@
             </FnDataIterator>
           </EnclosedIterator>
         </ElementIterator>
-        <ElementIterator>
+        <ElementIterator copyInputNodes="false">
           <SingletonIterator value="xs:QName(,,end-price)"/>
           <EnclosedIterator attr_cont="false">
             <FnDataIterator>
