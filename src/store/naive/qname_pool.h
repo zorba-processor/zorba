@@ -27,9 +27,68 @@
 
 #include "atomic_items.h"
 
+#ifndef ZORBA_FOR_ONE_THREAD_ONLY
+#include <atomic>
+#include <mutex>
+#endif
+
 namespace zorba { namespace simplestore {
 
 class StringPool;
+
+#ifndef ZORBA_FOR_ONE_THREAD_ONLY
+/*******************************************************************************
+  A reader/writer lock whose readers count in one of several cache lines,
+  chosen by thread, so that readers on different threads mostly write to
+  different lines. Not recursive. A reader that finds a writer waits until it
+  is done; a writer waits for the readers that came before it.
+********************************************************************************/
+class ShardedSharedLock
+{
+  static constexpr unsigned SLOT_BITS = 4;
+  static constexpr unsigned NUM_SLOTS = 1u << SLOT_BITS;
+
+  struct alignas(64) Slot
+  {
+    std::atomic<unsigned long> theReaders{0};
+  };
+
+  Slot               theSlots[NUM_SLOTS];
+  std::atomic<bool>  theWriter{false};
+  std::mutex         theWriterMutex;
+
+  static unsigned threadSlot();
+
+  void waitForWriter() const;
+
+public:
+  unsigned lockShared()
+  {
+    unsigned const slot = threadSlot();
+    for (;;)
+    {
+      theSlots[slot].theReaders.fetch_add(1, std::memory_order_seq_cst);
+      if (!theWriter.load(std::memory_order_seq_cst))
+        return slot;
+      theSlots[slot].theReaders.fetch_sub(1, std::memory_order_release);
+      waitForWriter();
+    }
+  }
+
+  void unlockShared(unsigned slot)
+  {
+    theSlots[slot].theReaders.fetch_sub(1, std::memory_order_release);
+  }
+
+  void lock();
+
+  void unlock()
+  {
+    theWriter.store(false, std::memory_order_release);
+    theWriterMutex.unlock();
+  }
+};
+#endif
 
 /*******************************************************************************
 
@@ -37,8 +96,9 @@ class StringPool;
   ----------
   An array of QName slots that is managed as a cache. This means that slots that
   are not used are placed in a free list. When a new qname is inserted in the
-  cache, a slot is taken from the free list and the qname currently in that slot
-  is replaced with the new slot.
+  cache, a slot is taken from the head of the free list and the qname currently
+  in that slot is replaced with the new slot. A released qname is appended at
+  the tail, so the cache evicts the qname released longest ago.
 
   theCacheSize :
   --------------
@@ -51,6 +111,10 @@ class StringPool;
   (at position 0) is reserved (i.e., never used) so that position 0 can be used
   to indicate the end of the free list.
 
+  theLastFree :
+  -------------
+  The position in theCache of the last free slot, or 0 if the list is empty.
+
   theNumFree :
   ------------
   Number of free slots in theCache.
@@ -58,6 +122,15 @@ class StringPool;
   theHashSet :
   ------------
   A hash set mapping qnames (i.e. triplets of strings) to QName slots.
+
+  theLock :
+  ---------
+  Guards the hash set and the cache. In the multithreaded build a lookup takes
+  it shared, and adds the reference to the name it finds even if the name had
+  none: such a name stays in the free list, and popFreeList() skips it while it
+  has references. remove() takes it shared to release a name that is still in
+  the free list, and exclusive otherwise (see remove()). Everything else takes
+  it exclusive.
 
 ********************************************************************************/
 class QNamePool
@@ -90,7 +163,7 @@ protected:
   public:
     QNamePoolHashSet(ulong size) 
       :
-      HashSet<QNameItem*, CompareFunction>(size, true)
+      HashSet<QNameItem*, CompareFunction>(size, false)
     {
     }
   };
@@ -105,11 +178,14 @@ protected:
   std::unique_ptr<QNameItem[]> theCache;
   ulong               theCacheSize;
 	ulong               theFirstFree;
+  ulong               theLastFree;
   ulong               theNumFree;
 
   QNamePoolHashSet    theHashSet;
 
   StringPool        * theNamespacePool;
+
+  SYNC_CODE(ShardedSharedLock theLock;)
 
 public:
   QNamePool(ulong size, StringPool* nspool);
@@ -147,6 +223,18 @@ protected:
 
   void cachePin(QNameItem* qn);
 
+#ifndef ZORBA_FOR_ONE_THREAD_ONLY
+  bool findShared(
+      store::Item_t& res,
+      const char* ns,
+      const char* pre,
+      const char* ln,
+      csize       nslen,
+      csize       prelen,
+      csize       lnlen,
+      csize       hval);
+#endif
+
   QNHashEntry* hashFind(
       const char* ns,
       const char* pre,
@@ -159,6 +247,8 @@ protected:
   void addInFreeList(QNameItem* qn);
 
   void removeFromFreeList(QNameItem* qn);
+
+  bool isInFreeList(const QNameItem* qn) const;
 
   QNameItem* popFreeList();
 };
