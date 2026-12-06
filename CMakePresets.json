@@ -104,6 +104,15 @@
       }
     },
     {
+      "name": "asan-mt",
+      "displayName": "Full, multithreaded engine (ZORBA_FOR_ONE_THREAD_ONLY=OFF), AddressSanitizer + LeakSanitizer + UBSan (Linux)",
+      "inherits": "asan",
+      "cacheVariables": {
+        "ZORBA_FOR_ONE_THREAD_ONLY": "OFF",
+        "ZORBA_XQUERYX": "ON"
+      }
+    },
+    {
       "name": "embedded",
       "displayName": "Embedded (no Full-Text, no XML Schema, no debugger, no thesaurus, no network, no unit tests), Release",
       "inherits": "base",
@@ -185,6 +194,10 @@
     {
       "name": "tsan-mt",
       "configurePreset": "tsan-mt"
+    },
+    {
+      "name": "asan-mt",
+      "configurePreset": "asan-mt"
     },
     {
       "name": "glibcxx-debug",
@@ -348,6 +361,27 @@
       },
       "environment": {
         "TSAN_OPTIONS": "halt_on_error=1:exitcode=66:second_deadlock_stack=1:history_size=7:print_suppressions=1:suppressions=${sourceDir}/test/sanitizers/tsan-mt.supp:log_path=${sourceDir}/build/tsan-mt/sanitizer-logs/tsan-mt"
+      }
+    },
+    {
+      "name": "asan-mt",
+      "displayName": "Multithreaded API tests (label mt) under AddressSanitizer, LeakSanitizer and UBSan",
+      "configurePreset": "asan-mt",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "timeout": 300
+      },
+      "filter": {
+        "include": {
+          "label": "^mt$"
+        }
+      },
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=1:log_path=${sourceDir}/build/asan-mt/sanitizer-logs/asan",
+        "LSAN_OPTIONS": "suppressions=${sourceDir}/test/sanitizers/lsan.supp",
+        "UBSAN_OPTIONS": "print_stacktrace=1:log_path=${sourceDir}/build/asan-mt/sanitizer-logs/ubsan"
       }
     },
     {

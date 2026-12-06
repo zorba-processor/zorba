@@ -47,8 +47,8 @@ the truncated output of failed tests; the artifact `quick-check-log` has the
 full log. The final push of a pull request still needs the full CI.
 
 **Sanitizer baselines.** `sanitizers.yml` fails a job only on a failure that
-`test/baselines/sanitizers-<job>.txt` does not list (`asan`, `tsan`,
-`tsan-bigint`, `glibcxx-debug`), so a job with known failures still catches
+`test/baselines/sanitizers-<job>.txt` does not list (`asan`, `asan-mt`,
+`tsan`, `tsan-bigint`, `glibcxx-debug`), so a job with known failures still catches
 new ones. QT3 works the same way in the other direction:
 `test/fots/qt3-baseline-pass.txt` lists the cases that must pass. Each line is
 `test name | kind | reason`: the ctest name, the failure kind ctest prints
