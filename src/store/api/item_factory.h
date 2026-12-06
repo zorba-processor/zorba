@@ -826,6 +826,14 @@ public:
       const std::vector<Item_t>& items) = 0;
 
   /**
+   * As above, but takes over the items' references: on return each handle in
+   * items is null.
+   */
+  virtual bool createJSONArray(
+      Item_t& result,
+      std::vector<Item_t>&& items) = 0;
+
+  /**
    *
    */
   virtual bool createJSONObject(
@@ -841,6 +849,16 @@ public:
       Item_t& result,
       const std::vector<Item_t>& names,
       const std::vector<Item_t>& values) = 0;
+
+  /**
+   * As above, but takes over the references of the names and values it adds:
+   * their handles are null on return. When it raises JNDY0003, the pair with
+   * the duplicate name and those after it keep theirs.
+   */
+  virtual bool createJSONObject(
+      Item_t& result,
+      std::vector<Item_t>&& names,
+      std::vector<Item_t>&& values) = 0;
 };
 
 } // namespace store

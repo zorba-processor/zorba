@@ -347,6 +347,8 @@ private:
 
   size_type findKey(store::Item const *aName, zstring const &aNameStr) const;
   void      buildKeyIndex();
+  void      appendPair(store::Item* aName, zstring const &aNameStr,
+                       store::Item* aValue);
 
 public:
   SimpleJSONObject() : JSONObject() {}
@@ -386,6 +388,11 @@ public:
       const store::Item_t& aName,
       const store::Item_t& aValue,
       bool accumulate);
+
+  // Adds the pair and takes over both references (the handles are left null),
+  // unless the key is already in the object: then it returns false and leaves
+  // the handles as they were.
+  bool addTakingOver(store::Item_t& aName, store::Item_t& aValue);
 
   virtual store::Item_t remove(const store::Item_t& aName);
 
@@ -554,6 +561,9 @@ public:
 
   virtual void
   push_back(const std::vector<store::Item_t>& members);
+
+  // Takes over the members' references: the handles are left null.
+  void push_back(std::vector<store::Item_t>&& members);
 
   virtual void
   push_front(const std::vector<store::Item_t>& members);

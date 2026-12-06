@@ -2283,6 +2283,18 @@ bool BasicItemFactory::createJSONArray(
 }
 
 
+bool BasicItemFactory::createJSONArray(
+    store::Item_t& result,
+    std::vector<store::Item_t>&& items)
+{
+  result = new json::SimpleJSONArray();
+
+  static_cast<json::SimpleJSONArray*>(result.getp())->push_back(std::move(items));
+
+  return true;
+}
+
+
 /*******************************************************************************
 
 ********************************************************************************/
@@ -2360,6 +2372,29 @@ bool BasicItemFactory::createJSONObject(
     if ( !obj->add( *n_i, *v_i, false ) )
       throw XQUERY_EXCEPTION(
         jerr::JNDY0003, ERROR_PARAMS( (*n_i)->getStringValue() )
+      );
+  }
+
+  return true;
+}
+
+
+bool BasicItemFactory::createJSONObject(
+    store::Item_t& result,
+    std::vector<store::Item_t>&& names,
+    std::vector<store::Item_t>&& values)
+{
+  assert( names.size() == values.size() );
+
+  result = new json::SimpleJSONObject();
+  json::SimpleJSONObject *const obj =
+    static_cast<json::SimpleJSONObject*>( result.getp() );
+  obj->reserve( names.size() );
+
+  for ( csize i = 0; i < names.size(); ++i ) {
+    if ( !obj->addTakingOver( names[i], values[i] ) )
+      throw XQUERY_EXCEPTION(
+        jerr::JNDY0003, ERROR_PARAMS( names[i]->getStringValue() )
       );
   }
 
