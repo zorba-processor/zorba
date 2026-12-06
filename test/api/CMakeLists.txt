@@ -58,6 +58,7 @@ CREATE_TEST_SOURCELIST(APITests
   host_date_time.cpp
   environment_variables.cpp
   sequential_profile.cpp
+  index_maintenance_queries.cpp
   ${SchemaTests}
 )
 

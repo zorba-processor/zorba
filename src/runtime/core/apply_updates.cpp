@@ -178,12 +178,10 @@ void apply_updates(
 
     if (indexDecl->getMaintenanceMode() == IndexDecl::DOC_MAP)
     {
-      DocIndexer* docIndexer = indexDecl->getDocIndexer(loc);
+      DocIndexer_t docIndexer = indexDecl->createDocIndexer(ccb, loc);
       assert(docIndexer != NULL);
 
-      docIndexer->setup(ccb);
-
-      pul->addIndexEntryCreator(indexDecl->getSourceName(0), indexes[i], docIndexer);
+      pul->addIndexEntryCreator(indexDecl->getSourceName(0), indexes[i], docIndexer.getp());
     }
 
     zorbaIndexes[i] = indexDecl;

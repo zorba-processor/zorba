@@ -50,11 +50,10 @@ public:
       bool general,
       csize numColumns,
       PlanIterator* plan,
-      store::Item* varName);
+      store::Item* varName,
+      CompilerCB* ccb);
 
   ~DocIndexer();
-
-  void setup(CompilerCB* ccb);
 
   void createIndexEntries(store::Item* docNode, store::IndexDelta& delta);
 };
