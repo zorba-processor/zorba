@@ -55,9 +55,10 @@ Zorba Version 2.0
   Releasing a schema allocates nothing; stock Xerces-C throws
   OutOfMemoryException from ~SchemaGrammar when memory runs out there, which
   ends the process. Validating a list type or a type with a pattern facet
-  writes nothing into the grammar; with stock Xerces-C, builds with
-  ZORBA_FOR_ONE_THREAD_ONLY=OFF race when several threads validate such
-  values against one schema. The fork defines ZORBA_XERCES_FORK_PATCHLEVEL
+  writes nothing into the grammar; stock Xerces-C does, so threads
+  validating such values against one schema race. Configuring with
+  ZORBA_FOR_ONE_THREAD_ONLY=OFF therefore fails unless Xerces-C is the fork
+  at tag v3.3.0-zorba.6 or later, which defines ZORBA_XERCES_FORK_PATCHLEVEL
   in xercesc/util/XercesVersion.hpp.
 
 * When an allocation fails while it compiles a regular expression, stock ICU

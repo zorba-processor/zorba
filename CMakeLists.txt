@@ -354,6 +354,21 @@ IF (NOT ZORBA_NO_XMLSCHEMA)
       INCLUDE_DIRECTORIES(${XERCESC_INCLUDE})
       SET(requiredlibs ${requiredlibs} ${XERCESC_LIBRARY})
     ENDIF (result LESS 0)
+
+    # Stock Xerces-C writes into shared grammar validators while it validates
+    # list and pattern values, so threads sharing a schema race.
+    IF(NOT ZORBA_FOR_ONE_THREAD_ONLY)
+      SET(ZORBA_XERCES_FORK_PATCHLEVEL 0)
+      FILE(STRINGS "${XERCESC_INCLUDE}/xercesc/util/XercesVersion.hpp"
+           fork_define REGEX "^#define ZORBA_XERCES_FORK_PATCHLEVEL +[0-9]+")
+      IF(fork_define)
+        STRING(REGEX REPLACE ".* ([0-9]+)$" "\\1" ZORBA_XERCES_FORK_PATCHLEVEL
+               "${fork_define}")
+      ENDIF(fork_define)
+      IF(ZORBA_XERCES_FORK_PATCHLEVEL LESS 6)
+        MESSAGE(FATAL_ERROR "ZORBA_FOR_ONE_THREAD_ONLY=OFF requires the Xerces-C fork https://github.com/zorba-processor/xerces-c (tag v3.3.0-zorba.6 or later): with ${XERCESC_INCLUDE}, threads validating one schema race. Build that fork, or configure with -DZORBA_FOR_ONE_THREAD_ONLY=ON.")
+      ENDIF(ZORBA_XERCES_FORK_PATCHLEVEL LESS 6)
+    ENDIF(NOT ZORBA_FOR_ONE_THREAD_ONLY)
   ELSE  (XERCESC_FOUND)
     MESSAGE(FATAL_ERROR "Xerces-C not found.
 	Make sure you have Xerces-C 2.8.0 or 3.0.1+ installed
