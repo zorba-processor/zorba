@@ -18,7 +18,9 @@
 #define ZORBA_STORE_JSON_ITEMS_H
 
 #include <atomic>
+#include <cstdint>
 #include <memory>
+#include <span>
 #include <vector>
 
 #include <zorba/config.h>
@@ -291,13 +293,15 @@ public:
 
 *******************************************************************************/
 
-class SimpleJSONObject : public JSONObject
+// Created only by create() and destroyed only by JSONItem::destroy(): the
+// object and the room for its first pairs are one allocation.
+class SimpleJSONObject final : public JSONObject
 {
 protected:
-  typedef std::vector<std::pair<store::Item*, store::Item*> > Pairs;
-  typedef Pairs::size_type size_type;
+  typedef std::pair<store::Item*, store::Item*> Pair;
+  typedef std::size_t size_type;
 
-  // Index from key string to position in thePairs. The map owns its keys: a
+  // Index from key string to position in pairs(). The map owns its keys: a
   // zstring copy shares the key item's representation when that one is
   // sharable and is a deep clone otherwise, so a key never refers to memory
   // the object does not hold.
@@ -305,7 +309,7 @@ protected:
 
 public:
   // Objects of at most this many pairs have no Keys index: a key is found by
-  // a linear search over thePairs. The index is built when an object grows
+  // a linear search over the pairs. The index is built when an object grows
   // past it and dropped when it shrinks back to it. 16 is the largest object
   // size measured where the linear search is not slower to build than the
   // index (bench/store/RESULTS.md).
@@ -342,18 +346,67 @@ protected:
   };
 
 private:
-  Pairs                 thePairs;
-  std::unique_ptr<Keys> theKeys;  // null while thePairs is small
+  // The pairs, in order, are in the room that follows the object in its
+  // allocation until one more does not fit there. Then they all move once to
+  // theSpilled, which holds them from then on.
+  std::vector<Pair>     theSpilled;   // no capacity until the pairs move
+  std::unique_ptr<Keys> theKeys;      // null while the object is small
+  uint32_t              theRoom;      // pairs the room holds
+  uint32_t              theRoomUsed;  // pairs in the room until they move
+
+  explicit SimpleJSONObject(uint32_t aRoom) noexcept;
+
+  virtual ~SimpleJSONObject();
+
+  SimpleJSONObject(const SimpleJSONObject&) = delete;
+  SimpleJSONObject& operator=(const SimpleJSONObject&) = delete;
+
+  // create() constructs with global placement new. The deleting destructor
+  // frees the whole block: the global sized delete would be given
+  // sizeof(SimpleJSONObject) only.
+  static void* operator new(std::size_t) = delete;
+  static void operator delete(void* aBlock) noexcept;
+
+  // The bytes of an object with room for aRoom pairs; throws if too many.
+  static std::size_t blockSize(size_type aRoom);
+
+  bool spilled() const { return theSpilled.capacity() != 0; }
+
+  Pair* room() { return reinterpret_cast<Pair*>(this + 1); }
+  const Pair* room() const { return reinterpret_cast<const Pair*>(this + 1); }
+
+  std::span<Pair> pairs()
+  {
+    return spilled() ? std::span<Pair>(theSpilled)
+                     : std::span<Pair>(room(), theRoomUsed);
+  }
+
+  std::span<const Pair> pairs() const
+  {
+    return spilled() ? std::span<const Pair>(theSpilled)
+                     : std::span<const Pair>(room(), theRoomUsed);
+  }
+
+  // Throws, changing nothing, when the pairs must move and cannot.
+  void appendPair(const Pair& aPair);
+  void erasePair(size_type aPosition) noexcept;
+  void popPair() noexcept;
+
+  // Moves the pairs out of the room into theSpilled of aCapacity pairs.
+  void spillPairs(size_type aCapacity);
+
+  // Throws, changing no pairs, when either object's pairs must move out of
+  // its room and cannot. Two objects whose pairs moved exchange them without
+  // allocating, as the undo of a swap does.
+  void swapPairs(SimpleJSONObject& aOther);
 
   size_type findKey(store::Item const *aName, zstring const &aNameStr) const;
   void      buildKeyIndex();
 
 public:
-  SimpleJSONObject() : JSONObject() {}
-
-  virtual ~SimpleJSONObject();
-
-  void reserve(size_type aPairs) { thePairs.reserve(aPairs); }
+  // An empty object with room for aRoom pairs: adding that many allocates
+  // nothing more.
+  static SimpleJSONObject_t create(size_type aRoom);
 
   // store API
 
