@@ -75,14 +75,12 @@ public:
     {
       assert(item1 != NULL);
       assert(item2 != NULL);
-      store::Item_t t1(item1);
-      store::Item_t t2(item2);
 
       try
       {
         return CompareIterator::valueEqual(theCompareParam->theLocation,
-                                           t1,
-                                           t2,
+                                           item1,
+                                           item2,
                                            theCompareParam->theTypeManager,
                                            theCompareParam->theTimezone,
                                            theCompareParam->theCollator,

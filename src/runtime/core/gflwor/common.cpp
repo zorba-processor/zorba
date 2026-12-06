@@ -265,12 +265,9 @@ bool GroupTupleCmp::equal(const GroupTuple* t1, const GroupTuple* t2) const
         }
         else
         {
-          store::Item_t tmp1 = (*iter1);
-          store::Item_t tmp2 = (*iter2);
-
           if (!CompareIterator::valueEqual(theLocation,
-                                           tmp1,
-                                           tmp2,
+                                           item1,
+                                           item2,
                                            theTypeManager,
                                            theTimezone,
                                            (*iter3).theCollator,
