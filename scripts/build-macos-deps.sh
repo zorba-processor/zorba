@@ -36,8 +36,8 @@ PKG_CONFIG_PATH="$prefix/lib/pkgconfig" meson setup "$src/libxml2/build" "$src/l
   -Dicu=enabled -Dlegacy=enabled
 meson install -C "$src/libxml2/build"
 
-clone https://github.com/zorba-processor/xerces-c.git v3.3.0-zorba.5 \
-  c35c28f192a28d9ae1ddde635294f43536dccffd "$src/xerces"
+clone https://github.com/zorba-processor/xerces-c.git v3.3.0-zorba.6 \
+  fed9e132e9f2e7e801043fbd5d1596d743361d35 "$src/xerces"
 cmake -S "$src/xerces" -B "$src/xerces/build" -G Ninja -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_INSTALL_PREFIX="$prefix" -DCMAKE_INSTALL_LIBDIR=lib \
   -DCMAKE_PREFIX_PATH="$prefix" -DICU_ROOT="$prefix" \

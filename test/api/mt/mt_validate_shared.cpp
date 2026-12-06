@@ -18,10 +18,10 @@
 // loaded prolog of a shared static context: the threads validate with one
 // Xerces grammar pool. Even and odd threads validate different values of the
 // same list type with an enumeration, valid and invalid ones, in elements,
-// attributes and a union, values of a type with a pattern, and documents that
-// break the content model. While
-// they validate, each thread's first query imports a schema of its own into
-// the same context, which adds a grammar to the pool the others validate with.
+// attributes, a list restricted from it and a union, values of a type with a
+// pattern, and documents that break the content model. While they validate,
+// each thread's first query imports a schema of its own into the same
+// context, which adds a grammar to the pool the others validate with.
 
 #include <memory>
 #include <sstream>
@@ -65,6 +65,11 @@ std::string shared_schema()
     "      <xs:pattern value='[A-Z]{3}-[0-9]+'/>\n"
     "    </xs:restriction>\n"
     "  </xs:simpleType>\n"
+    "  <xs:simpleType name='LengthPair'>\n"
+    "    <xs:restriction base='Pair'>\n"
+    "      <xs:length value='2'/>\n"
+    "    </xs:restriction>\n"
+    "  </xs:simpleType>\n"
     "  <xs:simpleType name='NumberOrPair'>\n"
     "    <xs:union memberTypes='xs:integer Pair'/>\n"
     "  </xs:simpleType>\n"
@@ -73,6 +78,7 @@ std::string shared_schema()
     "      <xs:sequence>\n"
     "        <xs:element name='pair' type='Pair'/>\n"
     "        <xs:element name='n' type='NumberOrPair' maxOccurs='unbounded'/>\n"
+    "        <xs:element name='lp' type='LengthPair' minOccurs='0'/>\n"
     "      </xs:sequence>\n"
     "      <xs:attribute name='p' type='Pair'/>\n"
     "      <xs:attribute name='c' type='Code'/>\n"
@@ -150,11 +156,12 @@ std::string query(unsigned aThread)
     "let $d := validate { <s:doc p='" + lValid + "' c='ABC-" + lMax +
     "'><s:pair>" + lValid +
     "</s:pair><s:n>" + std::to_string(aThread) + "</s:n><s:n>" + lValid +
-    "</s:n></s:doc> }\n"
+    "</s:n><s:lp>" + lValid + "</s:lp></s:doc> }\n"
     "return string-join((\n"
     "  string-join(data($d/s:pair), '-'),\n"
     "  string-join(data($d/@p), '-'),\n"
     "  string-join(for $n in data($d/s:n) return string($n), '-'),\n"
+    "  string-join(data($d/s:lp), '-'),\n"
     "  try { validate { <s:doc><s:pair>" + lInvalid +
     "</s:pair><s:n>1</s:n></s:doc> }, 'valid' }\n"
     "  catch err:XQDY0027 { 'invalid' },\n"
@@ -163,6 +170,9 @@ std::string query(unsigned aThread)
     "  catch err:XQDY0027 { 'invalid' },\n"
     "  try { validate { <s:doc><s:pair>" + lValid + "</s:pair><s:n>" + lInvalid +
     "</s:n></s:doc> }, 'valid' }\n"
+    "  catch err:XQDY0027 { 'invalid' },\n"
+    "  try { validate { <s:doc><s:pair>" + lValid + "</s:pair><s:n>1</s:n><s:lp>" +
+    lInvalid + "</s:lp></s:doc> }, 'valid' }\n"
     "  catch err:XQDY0027 { 'invalid' },\n"
     "  try { validate { <s:doc><s:n>1</s:n></s:doc> }, 'valid' }\n"
     "  catch err:XQDY0027 { 'invalid' },\n"
@@ -178,7 +188,8 @@ std::string expected(unsigned aThread)
   std::string lTokens = valid(aThread);
   lTokens[1] = '-';
   return lTokens + " " + lTokens + " " + std::to_string(aThread) + "-" +
-         lTokens + " invalid invalid invalid invalid invalid true";
+         lTokens + " " + lTokens +
+         " invalid invalid invalid invalid invalid invalid true";
 }
 
 } // namespace
