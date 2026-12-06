@@ -98,8 +98,10 @@ Rules this code depends on:
   turn. What is left, each of them listed in those tests:
   - Whatever else leaves a `noexcept` function: status 3 and a message
     (`on_terminate()`, `--help`).
-  - Xerces-C throws from a destructor releasing a schema, at the end of a query that
-    imports one, as the directory and xml modules do: abort.
+  - A stock Xerces-C throws from a destructor releasing a schema, at the end of a
+    query that imports one, as the directory and xml modules do: abort. The Docker
+    images carry the Xerces-C of the zorba-processor fork, which releases a schema
+    without allocating; the sweeps allow no such abort.
   - A stock ICU crashes in `RegexPattern::zap()` or `utext_openConstUnicodeString()`
     (SIGSEGV) if an allocation fails while it compiles a regular expression. The
     directory module uses some on each call. The Docker images carry the patched

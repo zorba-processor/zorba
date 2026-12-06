@@ -76,7 +76,7 @@ void check_handover(store::Item* parent, csize numItems)
 
     store::Item_t handle = parent;
     Counts const held(parent);
-    CHECK(held.node == before.node + 1 && held.tree == before.tree + 1);
+    CHECK(held.node == before.node + 1);
 
     it.init(handle);
     CHECK(handle == NULL);

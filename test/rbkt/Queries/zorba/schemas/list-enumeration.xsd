@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:zorba:test:list-enumeration"
+           xmlns="urn:zorba:test:list-enumeration"
+           elementFormDefault="qualified">
+  <xs:simpleType name="baseList">
+    <xs:restriction>
+      <xs:simpleType>
+        <xs:list itemType="xs:decimal"/>
+      </xs:simpleType>
+      <xs:enumeration value="1 2"/>
+      <xs:enumeration value="3 4"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Its own enumeration replaces the base one. -->
+  <xs:simpleType name="narrowList">
+    <xs:restriction base="baseList">
+      <xs:enumeration value="3 4"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Inherits the base enumeration. -->
+  <xs:simpleType name="lengthList">
+    <xs:restriction base="baseList">
+      <xs:length value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="listOrDate">
+    <xs:union memberTypes="narrowList xs:date"/>
+  </xs:simpleType>
+
+  <xs:element name="base" type="baseList"/>
+  <xs:element name="narrow" type="narrowList"/>
+  <xs:element name="length" type="lengthList"/>
+  <xs:element name="union" type="listOrDate"/>
+  <xs:element name="att">
+    <xs:complexType>
+      <xs:attribute name="v" type="narrowList"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

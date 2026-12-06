@@ -3329,14 +3329,10 @@ void test_sweep_xml_dtd( Fixture const &f ) {
   s.before.push_back( sweep_dtd_query( "warm" ) );
   s.after_compile = true;
   s.expected = "4";
-  // Known limits, not of the loader's tree: reading the file under a failing
-  // allocation, Xerces-C releasing a schema. Caps: about 1.5 times the most seen
-  // in the 8 test jobs of CI run 42450607400 (runs of 1 / of 8: 41 file; 2 / 69
-  // Xerces-C).
-  // Xerces-C throws OutOfMemoryException from ~XMLGrammarPoolImpl (~SchemaGrammar).
-  s.known = { starting( "\"caught err:FODC0002 \\\"/tmp/mcp-tree", 62, 1 ),
-              starting( "terminate N11xercesc_", 4, 1, "OutOfMemoryExceptionE" ),
-              starting( "terminate N11xercesc_", 105, 8, "OutOfMemoryExceptionE" ) };
+  // Known limit, not of the loader's tree: reading the file under a failing
+  // allocation. Cap: about 1.5 times the most seen in the 8 test jobs of CI run
+  // 42450607400 (41 in runs of 1).
+  s.known = { starting( "\"caught err:FODC0002 \\\"/tmp/mcp-tree", 62, 1 ) };
   // libxml2 before 2.13 does not report every allocation of its own that failed
   // (see test_sweep_xml_dtd_nodes): the load then fails as a document that
   // libxml2 could not parse, or with the parse or validity error libxml2
@@ -3390,14 +3386,9 @@ void test_sweep_xml_dtd_nodes( Fixture const &f ) {
   // 4 * 8 + 5 * 9 + 0 + 0 = 147. A number,
   // as a string built by the query is cut short when its buffer cannot grow.
   s.expected = "18000120000147";
-  // The known limits of test_sweep_xml_dtd from libxml2 2.13. Caps: about 1.5
-  // times the most seen in CI run 42487120094 (runs of 1 / of 8: 41 file; 2 / 143
-  // Xerces-C; the 143 is from its bigint profile, which makes the most
-  // allocations).
-  // Xerces-C throws OutOfMemoryException from ~XMLGrammarPoolImpl (~SchemaGrammar).
-  s.known = { starting( "\"caught err:FODC0002 \\\"/tmp/mcp-tree", 62, 1 ),
-              starting( "terminate N11xercesc_", 4, 1, "OutOfMemoryExceptionE" ),
-              starting( "terminate N11xercesc_", 215, 8, "OutOfMemoryExceptionE" ) };
+  // The known limit of test_sweep_xml_dtd from libxml2 2.13. Cap: about 1.5
+  // times the most seen in CI run 42487120094 (41 in runs of 1).
+  s.known = { starting( "\"caught err:FODC0002 \\\"/tmp/mcp-tree", 62, 1 ) };
   exhaust_sweep( f, "parse-xml with DTD validation, every kind of node", s );
 #else
   (void)f;
@@ -3610,11 +3601,6 @@ void test_sweep_revalidate( Fixture const &f ) {
   s.before.push_back( query( "warm" ) );
   s.after_compile = true;
   s.expected = "\"15 true true true\"";
-  // Xerces-C releasing the imported schema. Caps: about 1.5 times the most seen
-  // locally (1 alone, 195 in runs of 8): it throws OutOfMemoryException from
-  // ~XMLGrammarPoolImpl (~SchemaGrammar).
-  s.known = { starting( "terminate N11xercesc_", 4, 1, "OutOfMemoryExceptionE" ),
-              starting( "terminate N11xercesc_", 300, 8, "OutOfMemoryExceptionE" ) };
   exhaust_sweep( f, "revalidate", s );
 #else
   (void)f;
@@ -3683,11 +3669,8 @@ void test_sweep_schema_import( Fixture const &f ) {
   s.points = 200;
   // Xerces-C's OutOfMemoryException from ComplexTypeInfo::makeContentModel()
   // ends the process (7 in runs of 8, quick-check run 43500984356); cap from
-  // quick-check run 42693936525. Alone, it throws OutOfMemoryException from
-  // ~XMLGrammarPoolImpl (~SchemaGrammar), as in the sweep of the HTML module
-  // (bigint, CI run 43530408382).
-  s.known = { starting( "terminate N11xercesc_", 4, 1, "OutOfMemoryExceptionE" ),
-              starting( "terminate N11xercesc_", 26, 8, "OutOfMemoryExceptionE" ) };
+  // quick-check run 42693936525.
+  s.known = { starting( "terminate N11xercesc_", 26, 8, "OutOfMemoryExceptionE" ) };
   s.compiles = true;
   exhaust_sweep( f, "schema import", s );
 #else
@@ -3705,11 +3688,6 @@ void test_sweep_html( Fixture const &f ) {
     caught( "count(x:parse-html(\"" + html + "</body></html>\")//*:span)" );
   s.before.push_back( s.query );
   s.expected = "40";
-  // Xerces-C releasing a schema. Caps: about 1.5 times the most seen in CI
-  // (2 alone, 167 in runs of 8): it throws OutOfMemoryException from
-  // ~XMLGrammarPoolImpl (~SchemaGrammar).
-  s.known = { starting( "terminate N11xercesc_", 4, 1, "OutOfMemoryExceptionE" ),
-              starting( "terminate N11xercesc_", 250, 8, "OutOfMemoryExceptionE" ) };
   s.needs_module = true;
   exhaust_sweep( f, "x:parse-html", s );
 #else
@@ -3862,10 +3840,7 @@ void test_sweep_streamable_text( Fixture const &f ) {
   s.after_compile = true;
   s.expected = std::to_string( 2 * text.size() );
   // The checks of a path, as in the sweep of the document cache.
-  // Xerces-C throws OutOfMemoryException from ~XMLGrammarPoolImpl (~SchemaGrammar).
-  s.known = { starting( "error: file:FOFL9999: ", 6 ),
-              starting( "terminate N11xercesc_", 4, 1, "OutOfMemoryExceptionE" ),
-              starting( "terminate N11xercesc_", 250, 8, "OutOfMemoryExceptionE" ) };
+  s.known = { starting( "error: file:FOFL9999: ", 6 ) };
   exhaust_sweep( f, "string read from a file", s );
 #else
   (void)f;
@@ -5611,12 +5586,8 @@ void test_sweep_cache( Fixture const &f ) {
   s.after_compile = true;
   // A query over dir:open: what is left of a failure in the checks of a path, and
   // in libraries. See the limits of --max-memory in bin/mcp/README.md.
-  // Caps: about 1.5 times the most seen in CI (Xerces-C 2 alone and 608 in runs
-  // of 8 of 1990; the others at most 5).
+  // Caps: about 1.5 times the most seen in CI (at most 5 of 1990).
   s.known = {
-    // Xerces-C throws OutOfMemoryException from ~XMLGrammarPoolImpl.
-    starting( "terminate N11xercesc_", 4, 1, "OutOfMemoryExceptionE" ),
-    starting( "terminate N11xercesc_", 900, 8, "OutOfMemoryExceptionE" ),
     starting( "error: file:FOFL9999: ", 10 ),
     starting( "error: dir:INVALID_PATH: ", 6 ),
     starting( "error: err:FOCH0002: ", 3 ) };

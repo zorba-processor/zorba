@@ -461,10 +461,10 @@ public:
   index maintenance. The method computes [domain_node, associated-key] pairs for
   a given node that has some relationship to the domain expression.
 
-  Instances of IndexEntryCreator are created by the ApplyIterator for each
-  incrementally-maintenable index that needs maintenance. Such an instance is
-  stored inside the IndexDecl of the associated index, so that it can be
-  reused every time the index needs maintenance.
+  Instances of IndexEntryCreator are created by apply_updates for each
+  incrementally-maintenable index that needs maintenance, and live as long as
+  the PUL they are added to: they run a plan in a plan state of the query that
+  applies the updates.
 
   A concrete implementation of this class is provided in 
   runtime/index/doc_indexer.h

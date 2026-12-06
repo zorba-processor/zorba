@@ -1,7 +1,8 @@
 name: Sanitizers
 
 # Full test suite under AddressSanitizer, LeakSanitizer and UBSan (GCC, Arch
-# latest-toolchain builder), the thread-safety tests under ThreadSanitizer
+# latest-toolchain builder), and the multithreaded API tests under the same
+# sanitizers on the multithreaded engine (asan-mt), the thread-safety tests under ThreadSanitizer
 # (TSan cannot be combined with ASan, so it is a separate build), and the full
 # test suite under libstdc++'s debug mode with the store's checked iterators
 # (glibcxx-debug: a use of an invalidated iterator fails its test).
@@ -17,7 +18,7 @@ on:
       jobs:
         description: "Which sanitizer jobs to run"
         type: choice
-        options: [all, asan, tsan, glibcxx-debug]
+        options: [all, asan, asan-mt, tsan, glibcxx-debug]
         default: all
   schedule:
     - cron: '0 6 * * 1'
@@ -212,6 +213,96 @@ jobs:
           python3 scripts/summarize_sanitizer_logs.py \
             --baseline test/baselines/sanitizers-asan.txt \
             --ctest-log build/asan/ctest.log --ctest-exit-code build/asan/ctest.rc \
+            --summary "$GITHUB_STEP_SUMMARY"
+
+  # The multithreaded API tests (test/api/mt, label "mt") under AddressSanitizer,
+  # LeakSanitizer and UBSan, on the engine built for several threads
+  # (ZORBA_FOR_ONE_THREAD_ONLY=OFF, preset asan-mt). The asan job builds the
+  # single-thread engine, where these tests are not built. Only the MTTests
+  # target is built.
+  asan-mt:
+    if: github.event_name != 'workflow_dispatch' || inputs.jobs == 'all' || inputs.jobs == 'asan-mt'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Builder image
+        uses: ./.github/actions/builder-image
+        with:
+          context: docker/builder-latest
+          cache-scope: linux-amd64-latest
+
+      - uses: actions/cache@v6
+        with:
+          path: .ccache
+          key: ccache-v2-asan-mt-${{ github.sha }}
+          restore-keys: ccache-v2-asan-mt-
+
+      # LeakSanitizer needs ptrace, which Docker's default seccomp profile blocks.
+      - name: Build and test under sanitizers
+        id: test
+        run: |
+          docker run --rm \
+            --cap-add SYS_PTRACE --security-opt seccomp=unconfined \
+            -e CCACHE_DIR=/src/.ccache \
+            -e CCACHE_SLOPPINESS=pch_defines,time_macros -e CCACHE_DEPEND=1 \
+            -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
+            -v "$PWD":/src -w /src zorba-builder:ci sh -c '
+              set -e
+              cmake --preset asan-mt -DZORBA_WERROR=ON
+              cmake --build --preset asan-mt --target MTTests
+              mkdir -p build/asan-mt/sanitizer-logs
+              rc=0
+              ctest --preset asan-mt --output-junit junit.xml \
+                > build/asan-mt/ctest.log 2>&1 || rc=$?
+              sed -n "/tests passed/,\$p" build/asan-mt/ctest.log
+              echo "$rc" > build/asan-mt/ctest.rc
+              chown -R "$HOST_UID:$HOST_GID" build/asan-mt/sanitizer-logs \
+                build/asan-mt/ctest.log build/asan-mt/ctest.rc build/asan-mt/junit.xml .ccache || true
+              # The compare step judges the ctest result and exit code.
+              exit 0'
+
+      - name: Summarize
+        if: always()
+        run: |
+          python3 scripts/summarize_sanitizer_logs.py \
+            build/asan-mt/sanitizer-logs /src 60 --junit build/asan-mt/junit.xml \
+            > "$RUNNER_TEMP/asan-mt-summary.md"
+          tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/asan-mt-summary.md"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: sanitizer-logs-asan-mt
+          path: |
+            build/asan-mt/sanitizer-logs
+            build/asan-mt/ctest.log
+            build/asan-mt/ctest.rc
+            build/asan-mt/junit.xml
+
+      # UBSan runs in recover mode (see the asan job).
+      - name: Fail on undefined behavior
+        if: always()
+        run: |
+          ub=$(sed -n 's/.* \([0-9][0-9]*\) UB sites .*/\1/p' "$RUNNER_TEMP/asan-mt-summary.md" | head -n 1)
+          outputs=$(sed -n 's/.* \([0-9][0-9]*\) test outputs;.*/\1/p' "$RUNNER_TEMP/asan-mt-summary.md" | head -n 1)
+          if [ -z "$ub" ] || [ -z "$outputs" ] || [ "$outputs" -eq 0 ]; then
+            echo "::error::The sanitizer summary has no UB site count or read no test outputs"
+            exit 1
+          fi
+          if [ "$ub" -ne 0 ]; then
+            echo "::error::UBSan reported undefined behavior at $ub site(s); see the Summarize step"
+            exit 1
+          fi
+          echo "UBSan: 0 UB sites"
+
+      - name: Compare with the baseline
+        if: always() && steps.test.outcome == 'success'
+        run: |
+          python3 scripts/summarize_sanitizer_logs.py \
+            --baseline test/baselines/sanitizers-asan-mt.txt \
+            --ctest-log build/asan-mt/ctest.log --ctest-exit-code build/asan-mt/ctest.rc \
             --summary "$GITHUB_STEP_SUMMARY"
 
   # ThreadSanitizer on the multithreaded tests (test/libunit/mapm_threads runs
