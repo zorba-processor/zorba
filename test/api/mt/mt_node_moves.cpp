@@ -39,7 +39,13 @@ using namespace zorba::mt_test;
 
 namespace {
 
+// ThreadSanitizer runs it about 30 times slower; it looks for races, which
+// fewer rounds show as well.
+#ifdef __SANITIZE_THREAD__
+const unsigned ROUNDS = 40;
+#else
 const unsigned ROUNDS = 200;
+#endif
 
 // The longest delay before a copying thread drops its nodes, in microseconds.
 const unsigned MAX_DELAY = 400;

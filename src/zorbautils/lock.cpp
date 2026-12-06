@@ -215,6 +215,10 @@ retry:
   theMutex.unlock();
 
   tsanLocked(&theTsanId, READ, lAcquisition);
+#ifndef NDEBUG
+  if (theTracksHolders)
+    ++tTrackedHolds;
+#endif
 }
 
 
@@ -318,6 +322,10 @@ retry:
   theMutex.unlock();
 
   tsanLocked(&theTsanId, WRITE, lAcquisition);
+#ifndef NDEBUG
+  if (theTracksHolders)
+    ++tTrackedHolds;
+#endif
 }
 
 
@@ -326,6 +334,14 @@ retry:
 ********************************************************************************/
 void Lock::unlock()
 {
+#ifndef NDEBUG
+  if (theTracksHolders)
+  {
+    assert(tTrackedHolds > 0);
+    --tTrackedHolds;
+  }
+#endif
+
   theMutex.lock();
 
   ThreadId thisThread = Runnable::self();
@@ -402,6 +418,11 @@ void Lock::unlock()
 /*******************************************************************************
 
 ********************************************************************************/
+#ifndef NDEBUG
+thread_local unsigned Lock::tTrackedHolds = 0;
+#endif
+
+
 bool Lock::heldForWrite()
 {
   AutoMutex lGuard(&theMutex);

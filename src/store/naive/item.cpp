@@ -84,7 +84,13 @@ bool Item::addReferenceUnlessFreed() const
       reinterpret_cast<simplestore::XmlTree*>(word);
     if (!tree->pinTreeUnlessFreed())
       return false;
+#ifndef NDEBUG
+    ++simplestore::XmlNode::unlessFreedDepth();
+#endif
     static_cast<const simplestore::XmlNode*>(this)->addNodeReference();
+#ifndef NDEBUG
+    --simplestore::XmlNode::unlessFreedDepth();
+#endif
     tree->unpinTree();
     return true;
   }

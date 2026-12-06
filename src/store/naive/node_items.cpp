@@ -724,6 +724,22 @@ bool XmlNode::addReferenceOnSlot(XmlTree* tree, long& w) const
 }
 
 
+#ifndef NDEBUG
+bool XmlNode::mayAddFirstReference(const XmlTree* tree)
+{
+  return Lock::trackedHeldByThisThread() || unlessFreedDepth() != 0 ||
+         tree->createdByThisThread();
+}
+
+
+bool NodeMove::isAllowed() const
+{
+  return GET_STORE().getGlobalLock().heldForWrite() ||
+         (theFrom->createdByThisThread() && theTo->createdByThisThread());
+}
+#endif
+
+
 /*******************************************************************************
   See the class comment and "Reference counts" at XmlTree. The gen bump of the
   pin makes every 1-to-0 that read the node's word before fail and read it

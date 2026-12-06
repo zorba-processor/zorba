@@ -116,6 +116,10 @@ Store::Store()
   , theTokenizerProvider( nullptr )
 #endif /* ZORBA_NO_FULL_TEXT */
 {
+#if !defined(ZORBA_FOR_ONE_THREAD_ONLY) && !defined(NDEBUG)
+  // For the assertions on node reference counts (see XmlNode).
+  theGlobalLock.trackHolders();
+#endif
 }
 
 

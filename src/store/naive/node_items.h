@@ -24,6 +24,7 @@
 #include <limits>
 #include <memory>
 #include <stack>
+#include <thread>
 #include <utility>
 #include <vector>
 
@@ -276,6 +277,11 @@ private:
   std::atomic<Slot*>        theSlots{nullptr};
   std::atomic<unsigned>     theLastThread{0};
   std::atomic<unsigned>     theSwitches{0};
+
+#ifndef NDEBUG
+  // For the assertions on 0-to-1 changes and moves (see XmlNode).
+  std::thread::id           theCreator = std::this_thread::get_id();
+#endif
 #endif
 
 protected:
@@ -376,6 +382,12 @@ private:
   void noteSwitch(unsigned thread);
 
 public:
+#ifndef NDEBUG
+  bool createdByThisThread() const
+  {
+    return theCreator == std::this_thread::get_id();
+  }
+#endif
 #endif
 
   const TreeId& getTreeId() const { return theTreeId; }
@@ -610,6 +622,7 @@ class NodeMove
 public:
   NodeMove(XmlTree* from, XmlTree* to) : theFrom(from), theTo(to)
   {
+    assert(isAllowed());
     theFrom->pinTree();
     theTo->pinTree();
   }
@@ -624,6 +637,17 @@ public:
   }
 
   void move(XmlNode* node);
+
+private:
+#if !defined(ZORBA_FOR_ONE_THREAD_ONLY) && !defined(NDEBUG)
+  // Debug builds: the store lock held for WRITE, or both trees created by
+  // the calling thread (the copies of a transform, the trees a PUL makes).
+  // Checked as creation, not reachability: a tree this thread created and
+  // published to another thread is not caught.
+  bool isAllowed() const;
+#else
+  bool isAllowed() const { return true; }
+#endif
 };
 
 
@@ -829,6 +853,7 @@ public:
       if ((w & XmlTree::COUNT_MASK) == 0)
       {
         XmlTree* const tree = loadTree();
+        assert(mayAddFirstReference(tree));
         if (tree->slots() != nullptr)
         {
           if (addReferenceOnSlot(tree, w))
@@ -841,7 +866,10 @@ public:
       // a node of a tree that something it holds keeps alive.
       long const prev = word.fetch_add(1, std::memory_order_relaxed);
       if ((prev & XmlTree::COUNT_MASK) == 0)
+      {
+        assert(mayAddFirstReference(loadTree()));
         loadTree()->countOnTree();
+      }
       return;
     }
   }
@@ -877,6 +905,23 @@ public:
       }
     }
   }
+
+#ifndef NDEBUG
+  // Debug builds. A 0-to-1 needs the store lock (any mode), or runs inside
+  // store::Item::addReferenceUnlessFreed(), whose caller holds the references
+  // mutex (unlessFreedDepth(); the mutex itself is not checked), or on a tree
+  // that no other thread reaches.
+  // That last condition is checked only as "a tree this thread created": a
+  // tree published to another thread and then given a first reference on
+  // its creator thread without the store lock is not caught.
+  static bool mayAddFirstReference(const XmlTree* tree);
+
+  static unsigned& unlessFreedDepth()
+  {
+    thread_local unsigned tDepth = 0;
+    return tDepth;
+  }
+#endif
 
 private:
   bool addReferenceOnSlot(XmlTree* tree, long& w) const;
