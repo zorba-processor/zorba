@@ -1,0 +1,4 @@
+# Known ctest failures of the asan-mt job of .github/workflows/sanitizers.yml
+# (multithreaded API tests under AddressSanitizer, LeakSanitizer and UBSan).
+# One line per test: test name | failure kind (as ctest prints it, or "flaky")
+# | reason. Empty on purpose: no known failure.

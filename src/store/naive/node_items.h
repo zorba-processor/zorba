@@ -21,8 +21,10 @@
 #include <cassert>
 #include <cstdint>
 #include <deque>
+#include <limits>
 #include <memory>
 #include <stack>
+#include <thread>
 #include <utility>
 #include <vector>
 
@@ -134,20 +136,34 @@ class XmlNodeTokenizerCallback;
 
   theRefCount:
   ------------
-  It is the sum of theRefCounts of all the nodes belonging to this tree. 
-  Individual nodes are not destroyed when their refCount goes to 0. Instead,
-  nodes belonging to a tree are all destroyed together when theRefCount of
-  the tree goes to 0 (i.e. when there are no refs to any of the nodes in the
-  tree).
+  The tree's count. Nodes are not destroyed one by one: all the nodes of a
+  tree are destroyed together when this count goes to 0 (i.e. when there are
+  no refs to any of the nodes in the tree). With ZORBA_FOR_ONE_THREAD_ONLY it
+  is the sum of the counts of the tree's nodes.
 
-  Tree locks:
-  -----------
-  The lock of a tree protects theRefCount and the counts of the tree's nodes.
-  Locks live in a table indexed by the tree's address, which is never freed, so
-  that a thread that read a node's tree before the node moved and the tree was
-  freed still locks valid memory (see XmlNode::lockTree()). Trees may share a
-  lock. A node moves to another tree under the locks of both trees, taken with
-  lockPair().
+  Reference counts (multithreaded build):
+  ---------------------------------------
+  A node's Item::theRefCount is a word:
+
+    count (bits 0-39) | slot (bits 40-44) | gen (bits 45-62)
+
+  theRefCount does not add up the nodes' counts: it counts each node with a
+  nonzero count once, either itself (slot 0) or through theSlots (slots 1 to
+  NUM_SLOTS), padded counters of the nonzero nodes with that slot, each of
+  which counts once in theRefCount while it is not 0. It also counts the pins
+  of the tree (NodeMove, AttachRecord, Item::addReferenceUnlessFreed()).
+
+  So a copy or release changes only the node's word, with one atomic
+  operation, unless it takes the count from 0 to 1 or from 1 to 0. A 0-to-1
+  counts on slot 0, or, once the tree has slots, on the calling thread's
+  slot, so that threads holding nodes of one shared tree do not all write
+  theRefCount; a tree gets slots when its 0-to-1 changes keep coming from
+  different threads (theSwitches). A count of 0 has slot 0.
+
+  A 1-to-0 decrements the tree it read before its compare-and-swap, which
+  fails if the node moved in between: a move pins each node it moves that
+  has references (count + 1) and bumps its gen first (NodeMove::move()).
+  There is no lock; each operation says which ordering it relies on.
 
   theTreeId:
   ----------
@@ -238,23 +254,34 @@ protected:
 #endif
 
 #ifndef ZORBA_FOR_ONE_THREAD_ONLY
-  static constexpr unsigned theLockBits = 10;
+public:
+  static constexpr long COUNT_MASK = (1L << 40) - 1;
+  static constexpr int SLOT_SHIFT = 40;
+  static constexpr long SLOT_MASK = 31L << SLOT_SHIFT;
+  static constexpr long GEN_ONE = 1L << 45;
+  static constexpr long GEN_MASK =
+      std::numeric_limits<long>::max() & ~(GEN_ONE - 1);
 
-  struct alignas(64) LockStripe
+  static constexpr unsigned NUM_SLOTS = 16;
+
+  // 0-to-1 changes by a thread other than the previous one before the tree
+  // gets slots.
+  static constexpr unsigned SWITCHES_FOR_SLOTS = 64;
+
+  struct alignas(64) Slot
   {
-    RCLock theLock;
+    std::atomic<long> theCount{0};
   };
 
-  // Never destroyed: a node may be released during static destruction.
-  union LockTable
-  {
-    LockStripe theStripes[1u << theLockBits];
+private:
+  std::atomic<Slot*>        theSlots{nullptr};
+  std::atomic<unsigned>     theLastThread{0};
+  std::atomic<unsigned>     theSwitches{0};
 
-    LockTable() : theStripes() {}
-    ~LockTable() {}
-  };
-
-  static LockTable theLocks;
+#ifndef NDEBUG
+  // For the assertions on 0-to-1 changes and moves (see XmlNode).
+  std::thread::id           theCreator = std::this_thread::get_id();
+#endif
 #endif
 
 protected:
@@ -263,7 +290,7 @@ protected:
 public:
   XmlTree();
 
-  ~XmlTree() { theRootNode = 0; }
+  ~XmlTree();
 
   void free();
 
@@ -273,53 +300,96 @@ public:
   long getRefCount() const { return theRefCount; }
 
   long addRefCount(long delta) const { return theRefCount += delta; }
+
+  void pinTree() { ++theRefCount; }
+
+  void unpinTree()
+  {
+    if (--theRefCount == 0)
+      free();
+  }
 #else
-  // Read without the tree's lock by ZDDY0015 and assertions.
-  long getRefCount() const
+  long getRefCount() const { return counter().load(std::memory_order_relaxed); }
+
+  std::atomic_ref<long> counter() const
   {
-    return std::atomic_ref<long>(theRefCount).load(std::memory_order_relaxed);
+    return std::atomic_ref<long>(theRefCount);
   }
 
-  // Under the tree's lock.
-  long addRefCount(long delta) const
+  // The caller reaches the tree through a counted reference or owns it.
+  void pinTree() { counter().fetch_add(1, std::memory_order_relaxed); }
+
+  // For a holder of a raw pointer to one of the tree's nodes that the tree's
+  // destruction clears under a lock the caller holds: 0 means being freed.
+  bool pinTreeUnlessFreed();
+
+  void unpinTree()
   {
-    std::atomic_ref<long> count(theRefCount);
-    long const after = count.load(std::memory_order_relaxed) + delta;
-    count.store(after, std::memory_order_relaxed);
-    return after;
+    if (counter().fetch_sub(1, std::memory_order_acq_rel) == 1)
+      free();
   }
 
-  static RCLock& lockOf(const XmlTree* tree)
+  Slot* slots() const { return theSlots.load(std::memory_order_acquire); }
+
+  // A node of the tree went from 0 to 1 on slot 0.
+  void countOnTree()
   {
-    // Trees are larger than 64 bytes: trees next to each other get different
-    // locks.
-    std::uintptr_t const address = reinterpret_cast<std::uintptr_t>(tree);
-    return theLocks.theStripes[
-        (address >> 6) & ((1u << theLockBits) - 1)].theLock;
+    counter().fetch_add(1, std::memory_order_relaxed);
+    unsigned const thread = threadSlot();
+    if (theLastThread.load(std::memory_order_relaxed) != thread)
+      noteSwitch(thread);
   }
 
-  // Locks two trees in table order; a lock they share is taken once.
-  static void lockPair(const XmlTree* first, const XmlTree* second)
+  // A node of the tree is about to go from 0 to 1 on slot s (see
+  // XmlNode::addReferenceOnSlot()).
+  void countOnSlot(unsigned s)
   {
-    RCLock* a = &lockOf(first);
-    RCLock* b = &lockOf(second);
-    if (b < a)
-      std::swap(a, b);
-    a->acquire();
-    if (b != a)
-      b->acquire();
+    if (theSlots.load(std::memory_order_relaxed)[s - 1].theCount.fetch_add(
+            1, std::memory_order_relaxed) == 0)
+      counter().fetch_add(1, std::memory_order_relaxed);
   }
 
-  static void unlockPair(const XmlTree* first, const XmlTree* second)
+  // A node of the tree that counted on slot s went from 1 to 0, or a move took
+  // it away. Returns true when the tree has no references left; the caller
+  // then frees it.
+  bool uncount(long s)
   {
-    RCLock* const a = &lockOf(first);
-    RCLock* const b = &lockOf(second);
-    a->release();
-    if (b != a)
-      b->release();
+    // acq_rel: the thread that takes the tree to 0 sees what every releaser
+    // did before its release.
+    if (s != 0 &&
+        theSlots.load(std::memory_order_relaxed)[s - 1].theCount.fetch_sub(
+            1, std::memory_order_acq_rel) != 1)
+      return false;
+    return counter().fetch_sub(1, std::memory_order_acq_rel) == 1;
+  }
+
+  // At least 1 while the tree has references, greater than 1 when it has
+  // more than one (see Item::getSharedRefCount()).
+  long countReferencedNodes() const;
+
+  // The slot of the calling thread, 1 to NUM_SLOTS.
+  static unsigned threadSlot()
+  {
+    thread_local unsigned tSlot = 0;
+    if (tSlot == 0)
+      tSlot = newThreadSlot();
+    return tSlot;
+  }
+
+private:
+  static unsigned newThreadSlot();
+
+  void noteSwitch(unsigned thread);
+
+public:
+#ifndef NDEBUG
+  bool createdByThisThread() const
+  {
+    return theCreator == std::this_thread::get_id();
   }
 #endif
-  
+#endif
+
   const TreeId& getTreeId() const { return theTreeId; }
 
   CollectionTreeInfo* getCollectionTreeInfo() const { return theCollectionInfo; }
@@ -531,6 +601,56 @@ public:
 #endif
 
 
+/*******************************************************************************
+  Moves nodes from one tree to another with their references: every update
+  that changes a node's tree (attach, undoAttach, finishDetach, detachText,
+  replaceChildrenWithText, Item::swap) moves each node with move(). Copies and
+  releases of references to the nodes may run on other threads meanwhile; a
+  0-to-1 of a moved node may not (it needs the store lock, which the update
+  holds for writing, or a tree no other thread reaches).
+
+  A NodeMove pins both trees for its lifetime (the caller reaches them
+  through counted references or owns them), so that neither is freed while
+  it moves nodes; the destructor releases the pins and frees a tree left with
+  no references. It allocates nothing.
+********************************************************************************/
+class NodeMove
+{
+  XmlTree* const theFrom;
+  XmlTree* const theTo;
+
+public:
+  NodeMove(XmlTree* from, XmlTree* to) : theFrom(from), theTo(to)
+  {
+    assert(isAllowed());
+    theFrom->pinTree();
+    theTo->pinTree();
+  }
+
+  NodeMove(const NodeMove&) = delete;
+  NodeMove& operator=(const NodeMove&) = delete;
+
+  ~NodeMove()
+  {
+    theFrom->unpinTree();
+    theTo->unpinTree();
+  }
+
+  void move(XmlNode* node);
+
+private:
+#if !defined(ZORBA_FOR_ONE_THREAD_ONLY) && !defined(NDEBUG)
+  // Debug builds: the store lock held for WRITE, or both trees created by
+  // the calling thread (the copies of a transform, the trees a PUL makes).
+  // Checked as creation, not reachability: a tree this thread created and
+  // published to another thread is not caught.
+  bool isAllowed() const;
+#else
+  bool isAllowed() const { return true; }
+#endif
+};
+
+
 /******************************************************************************
 
   Node identification: A node is uniquely and globally identified by a
@@ -545,6 +665,7 @@ class XmlNode : public StructuredItem
   friend class AttachRecord;
   friend class DetachRecord;
   friend class XmlTree;
+  friend class NodeMove;
   friend class NodeFactory;
   friend class InternalNode;
   friend class DocumentNode;
@@ -714,23 +835,98 @@ public:
   virtual ~XmlNode();
 
 #ifndef ZORBA_FOR_ONE_THREAD_ONLY
-  // Locks the tree this node belongs to and returns it. The node moves to
-  // another tree only under the locks of both trees, so the tree locked is
-  // the node's tree once the node is seen in it under its lock. The tree read
-  // first may have been freed meanwhile: its lock is not in its memory.
-  XmlTree* lockTree() const
+  // The node's tree, read while an update on another thread may move the
+  // node.
+  XmlTree* loadTree() const { return reinterpret_cast<XmlTree*>(loadUnion()); }
+
+  std::atomic<long>& refWord() const { return theRefCount.word(); }
+
+  // See "Reference counts" at XmlTree.
+  void addNodeReference() const
   {
-    XmlTree* tree = reinterpret_cast<XmlTree*>(loadUnion());
+    std::atomic<long>& word = refWord();
+    long w = word.load(std::memory_order_relaxed);
     for (;;)
     {
-      XmlTree::lockOf(tree).acquire();
-      XmlTree* const now = reinterpret_cast<XmlTree*>(loadUnion());
-      if (now == tree)
-        return tree;
-      XmlTree::lockOf(tree).release();
-      tree = now;
+      // A 0-to-1 runs under the store lock or the references mutex, never
+      // during a move, so the tree and its slots read here are stable.
+      if ((w & XmlTree::COUNT_MASK) == 0)
+      {
+        XmlTree* const tree = loadTree();
+        assert(mayAddFirstReference(tree));
+        if (tree->slots() != nullptr)
+        {
+          if (addReferenceOnSlot(tree, w))
+            return;
+          continue;
+        }
+      }
+
+      // Relaxed: a thread copies a reference it holds, or makes the 0-to-1 of
+      // a node of a tree that something it holds keeps alive.
+      long const prev = word.fetch_add(1, std::memory_order_relaxed);
+      if ((prev & XmlTree::COUNT_MASK) == 0)
+      {
+        assert(mayAddFirstReference(loadTree()));
+        loadTree()->countOnTree();
+      }
+      return;
     }
   }
+
+  void removeNodeReference()
+  {
+    std::atomic<long>& word = refWord();
+    long w = word.load(std::memory_order_acquire);
+    for (;;)
+    {
+      assert((w & XmlTree::COUNT_MASK) > 0);
+      if ((w & XmlTree::COUNT_MASK) > 1)
+      {
+        // A compare-and-swap, not a fetch_sub, which could make a 1-to-0
+        // without reading the tree first.
+        if (word.compare_exchange_weak(w, w - 1, std::memory_order_release,
+                                       std::memory_order_acquire))
+          return;
+        continue;
+      }
+
+      // The tree is read before the compare-and-swap, which fails if a move
+      // changed the gen since w was loaded; once it succeeds, tree holds this
+      // node's contribution until uncount().
+      XmlTree* const tree = loadTree();
+      if (word.compare_exchange_weak(w, w & XmlTree::GEN_MASK,
+                                     std::memory_order_acq_rel,
+                                     std::memory_order_acquire))
+      {
+        if (tree->uncount((w & XmlTree::SLOT_MASK) >> XmlTree::SLOT_SHIFT))
+          tree->free();
+        return;
+      }
+    }
+  }
+
+#ifndef NDEBUG
+  // Debug builds. A 0-to-1 needs the store lock (any mode), or runs inside
+  // store::Item::addReferenceUnlessFreed(), whose caller holds the references
+  // mutex (unlessFreedDepth(); the mutex itself is not checked), or on a tree
+  // that no other thread reaches.
+  // That last condition is checked only as "a tree this thread created": a
+  // tree published to another thread and then given a first reference on
+  // its creator thread without the store lock is not caught.
+  static bool mayAddFirstReference(const XmlTree* tree);
+
+  static unsigned& unlessFreedDepth()
+  {
+    thread_local unsigned tDepth = 0;
+    return tDepth;
+  }
+#endif
+
+private:
+  bool addReferenceOnSlot(XmlTree* tree, long& w) const;
+
+public:
 #endif
 
   void free();

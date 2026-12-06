@@ -36,14 +36,21 @@ DocIndexer::DocIndexer(
     bool general,
     csize numColumns,
     PlanIterator* plan,
-    store::Item* varName)
+    store::Item* varName,
+    CompilerCB* ccb)
   :
   theIsGeneral(general),
   theNumColumns(numColumns),
   theIndexerPlan(plan),
   theNodeVarName(varName),
-  theNodeVarId(1)
+  theNodeVarId(1),
+  thePlanWrapper(new PlanWrapper(theIndexerPlan, ccb, NULL, NULL))
 {
+  theDctx = static_cast<PlanWrapper*>(thePlanWrapper.getp())->dctx();
+
+  theDctx->declare_variable(theNodeVarId, false);
+
+  thePlanWrapper->open();
 }
 
 
@@ -52,26 +59,7 @@ DocIndexer::DocIndexer(
 ********************************************************************************/
 DocIndexer::~DocIndexer()
 {
-  if (thePlanWrapper)
-    thePlanWrapper->close();
-}
-
-
-/*******************************************************************************
-
-********************************************************************************/
-void DocIndexer::setup(CompilerCB* ccb)
-{
-  if (thePlanWrapper == NULL)
-  {
-    thePlanWrapper = new PlanWrapper(theIndexerPlan, ccb, NULL, NULL);
-
-    theDctx = static_cast<PlanWrapper*>(thePlanWrapper.getp())->dctx();
-
-    theDctx->declare_variable(theNodeVarId, false);
-
-    thePlanWrapper->open();
-  }
+  thePlanWrapper->close();
 }
 
 

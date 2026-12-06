@@ -225,14 +225,14 @@ typedef rchandle<DocIndexer> DocIndexer_t;
   -----------------
   The external var appearing in theDocIndexerExpr.
 
-  theDocIndexer:
-  --------------
-  If the index domain expr is a map over a collection C, then theDocIndexer obj
-  is not NULL and it provides a method that takes as input a document D in C
-  and produces all the index entries for D. theDocIndexer obj is passed to the
-  store during an apply-updates, so that the store can obtain the index entries
-  corresponding to a document that is being updated within collection C, and
-  using these entries, maintain the index appropriately.
+  theDocIndexerPlan:
+  ------------------
+  If the index domain expr is a map over a collection C, the runtime plan
+  corresponding to theDocIndexerExpr; NULL otherwise. For each apply-updates,
+  createDocIndexer() wraps it in a DocIndexer bound to the updating query. The
+  DocIndexer is passed to the store, which uses it to obtain the index entries
+  of a document that is being updated within collection C, and using these
+  entries, maintain the index appropriately.
 ********************************************************************************/
 class IndexDecl : public SimpleRCObject
 {
@@ -290,7 +290,6 @@ private:
 
   expr                          * theDocIndexerExpr;
   PlanIter_t                      theDocIndexerPlan;
-  DocIndexer_t                    theDocIndexer;
 
 public:
   SERIALIZABLE_CLASS(IndexDecl)
@@ -374,7 +373,9 @@ public:
 
   PlanIterator* getBuildPlan(const QueryLoc& loc);
 
-  DocIndexer* getDocIndexer(const QueryLoc& loc);
+  PlanIterator* getDocIndexerPlan(const QueryLoc& loc);
+
+  DocIndexer_t createDocIndexer(CompilerCB* ccb, const QueryLoc& loc);
 
   std::string toString();
 

@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include <algorithm>
 #include <typeinfo>
 
 #include <zorba/error.h>
@@ -60,11 +61,7 @@ void Item::addReference() const
     ++(*word);
     theRefCount.incrementUnshared();
 #else
-    simplestore::XmlTree* tree =
-      static_cast<const simplestore::XmlNode*>(this)->lockTree();
-    tree->addRefCount(1);
-    theRefCount.incrementUnshared();
-    simplestore::XmlTree::lockOf(tree).release();
+    static_cast<const simplestore::XmlNode*>(this)->addNodeReference();
 #endif
     return;
   }
@@ -80,16 +77,22 @@ bool Item::addReferenceUnlessFreed() const
 
   if ((reinterpret_cast<uintptr_t>(word) & 0x1) == 0)
   {
-    simplestore::XmlTree* tree =
-      static_cast<const simplestore::XmlNode*>(this)->lockTree();
-    bool const live = (tree->getRefCount() != 0);
-    if (live)
-    {
-      tree->addRefCount(1);
-      theRefCount.incrementUnshared();
-    }
-    simplestore::XmlTree::lockOf(tree).release();
-    return live;
+    // The tree is valid memory while the caller holds the lock under which
+    // its destruction clears the caller's pointer; the pin keeps it from
+    // being freed until the node counts on it.
+    simplestore::XmlTree* const tree =
+      reinterpret_cast<simplestore::XmlTree*>(word);
+    if (!tree->pinTreeUnlessFreed())
+      return false;
+#ifndef NDEBUG
+    ++simplestore::XmlNode::unlessFreedDepth();
+#endif
+    static_cast<const simplestore::XmlNode*>(this)->addNodeReference();
+#ifndef NDEBUG
+    --simplestore::XmlNode::unlessFreedDepth();
+#endif
+    tree->unpinTree();
+    return true;
   }
 
   // An ATOMIC item's last reference is released without a decrement.
@@ -110,13 +113,7 @@ void Item::removeReference()
     if (--(*word) == 0)
       free();
 #else
-    simplestore::XmlTree* tree =
-      static_cast<simplestore::XmlNode*>(this)->lockTree();
-    theRefCount.decrementUnshared();
-    bool const last = (tree->addRefCount(-1) == 0);
-    simplestore::XmlTree::lockOf(tree).release();
-    if (last)
-      free();
+    static_cast<simplestore::XmlNode*>(this)->removeNodeReference();
 #endif
     return;
   }
@@ -217,8 +214,23 @@ bool Item::mayHoldCycle() const
 
 long Item::getRefCount() const
 {
+#ifndef ZORBA_FOR_ONE_THREAD_ONLY
+  long* const word = loadUnion();
+  if ((reinterpret_cast<uintptr_t>(word) & 0x1) == 0 && word != NULL)
+    return theRefCount.load() & simplestore::XmlTree::COUNT_MASK;
+#endif
   return theRefCount.load();
 }
+
+
+#ifndef ZORBA_FOR_ONE_THREAD_ONLY
+long Item::getSharedRefCount() const
+{
+  return std::max(getRefCount(),
+                  reinterpret_cast<simplestore::XmlTree*>(loadUnion())
+                    ->countReferencedNodes());
+}
+#endif
 
 
 size_t Item::alloc_size() const
@@ -1480,41 +1492,19 @@ void Item::swap(Item* anotherItem)
     assert(anotherItem->isNode());
     simplestore::XmlNode* node1 = static_cast<simplestore::XmlNode*>(this);
     simplestore::XmlNode* node2 = static_cast<simplestore::XmlNode*>(anotherItem);
-#ifdef ZORBA_FOR_ONE_THREAD_ONLY
     simplestore::XmlTree* tree1 = node1->getTree();
     simplestore::XmlTree* tree2 = node2->getTree();
-#else
-    // As in XmlNode::lockTree(), for two nodes.
-    simplestore::XmlTree* tree1 =
-      reinterpret_cast<simplestore::XmlTree*>(loadUnion());
-    simplestore::XmlTree* tree2 =
-      reinterpret_cast<simplestore::XmlTree*>(anotherItem->loadUnion());
-    for (;;)
-    {
-      simplestore::XmlTree::lockPair(tree1, tree2);
-      simplestore::XmlTree* const now1 =
-        reinterpret_cast<simplestore::XmlTree*>(loadUnion());
-      simplestore::XmlTree* const now2 =
-        reinterpret_cast<simplestore::XmlTree*>(anotherItem->loadUnion());
-      if (now1 == tree1 && now2 == tree2)
-        break;
-      simplestore::XmlTree::unlockPair(tree1, tree2);
-      tree1 = now1;
-      tree2 = now2;
-    }
-#endif
     assert(tree1);
     assert(tree2);
 
     // Swap trees; each node's references move with it.
-    node1->setTreeInternal(tree2);
-    node2->setTreeInternal(tree1);
-    long const count1 = theRefCount.load();
-    long const count2 = anotherItem->theRefCount.load();
-    tree2->addRefCount(count1 - count2);
-    tree1->addRefCount(count2 - count1);
-
-    SYNC_CODE(simplestore::XmlTree::unlockPair(tree1, tree2);)
+    if (tree1 != tree2)
+    {
+      simplestore::NodeMove toSecond(tree1, tree2);
+      simplestore::NodeMove toFirst(tree2, tree1);
+      toSecond.move(node1);
+      toFirst.move(node2);
+    }
     return;
   }
 

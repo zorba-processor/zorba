@@ -359,7 +359,7 @@ void IndexDecl::analyze()
   {
     // Have to do this here (rather than during runtime) so that we don't have to
     // serialize the index exprs.
-    (void)getDocIndexer(theLocation);
+    (void)getDocIndexerPlan(theLocation);
   }
 
   // Have to do this here (rather than during runtime) so that we don't have to
@@ -737,29 +737,47 @@ PlanIterator* IndexDecl::getBuildPlan(const QueryLoc& loc)
 
 
 /*******************************************************************************
-  Called from ApplyIterator::nextImpl before it actually starts applying the
-  updates.
+  The name of the external variable of theDocIndexerPlan, bound to the
+  document being indexed.
 ********************************************************************************/
-DocIndexer* IndexDecl::getDocIndexer(const QueryLoc& loc)
+static store::Item_t docIndexerVarName()
 {
-  if (theDocIndexer != NULL)
-    return theDocIndexer.getp();
+  store::Item_t name;
+  GENV_ITEMFACTORY->createQName(name, "", "", "$$idx_doc_var");
+  return name;
+}
+
+
+/*******************************************************************************
+  Called by apply_updates before it applies the updates. The DocIndexer runs
+  theDocIndexerPlan in a plan state of the given query, so it must not outlive
+  that query; theDocIndexerPlan itself is shared by all queries.
+********************************************************************************/
+DocIndexer_t IndexDecl::createDocIndexer(CompilerCB* ccb, const QueryLoc& loc)
+{
+  PlanIterator* plan = getDocIndexerPlan(loc);
+
+  if (plan == NULL)
+    return NULL;
+
+  return new DocIndexer(isGeneral(), theNumKeyExprs, plan, docIndexerVarName(), ccb);
+}
+
+
+/*******************************************************************************
+
+********************************************************************************/
+PlanIterator* IndexDecl::getDocIndexerPlan(const QueryLoc& loc)
+{
+  if (theDocIndexerPlan != NULL)
+    return theDocIndexerPlan.getp();
 
   if (theMaintenanceMode != DOC_MAP)
     return NULL;
 
-  std::string varname = "$$idx_doc_var";
-  store::Item_t docVarName;
-  GENV_ITEMFACTORY->createQName(docVarName, "", "", varname.c_str());
+  store::Item_t docVarName = docIndexerVarName();
 
   csize numKeys = theNumKeyExprs;
-
-  if (theDocIndexerPlan != NULL)
-  {
-    theDocIndexer = new DocIndexer(isGeneral(), numKeys, theDocIndexerPlan, docVarName);
-
-    return theDocIndexer.getp();
-  }
 
   expr* domainExpr = getDomainExpr();
   var_expr* dot = getDomainVariable();
@@ -870,12 +888,7 @@ DocIndexer* IndexDecl::getDocIndexer(const QueryLoc& loc)
   //
   theDocIndexerPlan = codegen("doc indexer", flworExpr, theCCB, nextVarId);
 
-  //
-  // Create theDocIndexer obj
-  //
-  theDocIndexer = new DocIndexer(isGeneral(), numKeys, theDocIndexerPlan, docVarName);
-
-  return theDocIndexer.getp();
+  return theDocIndexerPlan.getp();
 }
 
 
