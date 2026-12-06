@@ -83,6 +83,20 @@ public:
   // Whether the calling thread holds the lock in WRITE mode.
   bool heldForWrite();
 
+#ifndef NDEBUG
+  // Debug builds: the lock counts, per thread, the holds of the calling
+  // thread (any mode), so that trackedHeldByThisThread() is a thread-local
+  // read that adds no synchronization. Only the store's lock tracks them.
+  void trackHolders() { theTracksHolders = true; }
+
+  static bool trackedHeldByThisThread() { return tTrackedHolds != 0; }
+
+ private:
+  bool theTracksHolders = false;
+
+  static thread_local unsigned tTrackedHolds;
+#endif
+
  private:
   Lock(const Lock &);
   void operator=(const Lock &);

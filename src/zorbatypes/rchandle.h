@@ -213,6 +213,10 @@ public:
 
   long deadLink() const { return theValue.load(std::memory_order_relaxed); }
 
+  // For a node, whose count shares the word with other fields (see
+  // "Reference counts" at XmlTree in store/naive/node_items.h).
+  std::atomic<long>& word() { return theValue; }
+
   // For a count that only one thread changes: no read-modify-write.
   void incrementUnshared()
   {
