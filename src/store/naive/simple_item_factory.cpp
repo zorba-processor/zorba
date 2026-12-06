@@ -2304,9 +2304,8 @@ bool BasicItemFactory::createJSONObject(
     const std::vector<store::CopyMode>& copyModes,
     bool accumulate)
 {
-  result = new json::SimpleJSONObject();
-
-  json::JSONObject* obj = static_cast<json::JSONObject*>(result.getp());
+  json::SimpleJSONObject_t const obj = json::SimpleJSONObject::create(0);
+  result = obj;
 
   store::Item_t objItem;
   store::Item_t keyItem;
@@ -2359,10 +2358,9 @@ bool BasicItemFactory::createJSONObject(
 {
   assert( names.size() == values.size() );
 
-  result = new json::SimpleJSONObject();
-  json::SimpleJSONObject *const obj =
-    static_cast<json::SimpleJSONObject*>( result.getp() );
-  obj->reserve( names.size() );
+  json::SimpleJSONObject_t const obj =
+    json::SimpleJSONObject::create( names.size() );
+  result = obj;
 
   std::vector<store::Item_t>::const_iterator n_i( names.begin() );
   std::vector<store::Item_t>::const_iterator v_i( values.begin() );
@@ -2386,10 +2384,9 @@ bool BasicItemFactory::createJSONObject(
 {
   assert( names.size() == values.size() );
 
-  result = new json::SimpleJSONObject();
-  json::SimpleJSONObject *const obj =
-    static_cast<json::SimpleJSONObject*>( result.getp() );
-  obj->reserve( names.size() );
+  json::SimpleJSONObject_t const obj =
+    json::SimpleJSONObject::create( names.size() );
+  result = obj;
 
   for ( csize i = 0; i < names.size(); ++i ) {
     if ( !obj->addTakingOver( names[i], values[i] ) )

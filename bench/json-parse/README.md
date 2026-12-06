@@ -340,3 +340,34 @@ limited to 5 CPUs with the host busy with other builds, built with
 The forms without a global variable are not changed (noise). Every query writes
 the same output on both builds. A global variable that is referenced more than
 once, or anywhere else, is still materialized (`unmatched_global.jq`).
+
+### One allocation per object
+
+An object built from a known number of pairs (the loader's objects among them) stores
+its pairs in its own allocation instead of a separate vector. Master `f4ce2d95b0`
+against the head, in a container limited to 5 CPUs (host load average under 8);
+allocations from the `malloc_count.c` part of `tools/profile.sh` (perf is not
+available in the container), times the best of 4 runs alternating master and head run
+by run, peak RSS the largest of the 4.
+
+| query | level | master allocations / event | head | master bytes / event | head |
+|---|---|---:|---:|---:|---:|
+| count | -O0 | 72.5 | 65.0 | 3,847 | 3,907 |
+| count | -O1 | 6.5 | 6.5 | 606 | 614 |
+| latency | -O0 | 83.4 | 75.9 | 4,441 | 4,501 |
+| latency | -O1 | 25.5 | 23.5 | 1,535 | 1,551 |
+
+Each object built by the parse takes one allocation instead of two. The bytes requested
+grow by 8 per object: the object is 80 bytes instead of 72 (the room's capacity and
+count). Peak RSS does not change.
+
+| query | level | master s | head s | master MiB | head MiB |
+|---|---|---:|---:|---:|---:|
+| count | -O0 | 2.06 | 2.06 | 37 | 37 |
+| flatten | -O0 | 3.84 | 3.78 (-2%) | 37 | 37 |
+| latency | -O0 | 4.35 | 4.26 (-2%) | 870 | 870 |
+| clean_users | -O0 | 4.46 | 4.35 (-3%) | 924 | 924 |
+| count | -O1 | 1.51 | 1.48 (-2%) | 38 | 38 |
+| latency | -O1 | 2.45 | 2.39 (-2%) | 151 | 152 |
+
+Every query writes the same output on both builds.

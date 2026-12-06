@@ -42,8 +42,7 @@ struct Item_value_equal : zorba::internal::ztd::binary_function<store::Item*,sto
   }
 
   bool operator()( store::Item *i, store::Item *j ) const {
-    store::Item_t it( i ), jt( j );
-    return CompareIterator::valueEqual( loc_, it, jt, tm_, tz_, coll_, true );
+    return CompareIterator::valueEqual( loc_, i, j, tm_, tz_, coll_, true );
   }
 
 private:
