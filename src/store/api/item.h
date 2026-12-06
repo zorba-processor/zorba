@@ -60,10 +60,11 @@ typedef StoreConsts::NodeKind NodeKind;
 
   theRefCount:
   ------------
-  Atomic unless Zorba is built for one thread only. A node's count changes
-  under the lock of its tree, together with the tree's count (see XmlTree in
-  store/naive/node_items.h). An item shared process-wide is made immortal
-  before it is published: its count never changes and no release frees it.
+  Atomic unless Zorba is built for one thread only. A node's count is part
+  of a word that also tells how its tree counts it (see "Reference counts" at
+  XmlTree in store/naive/node_items.h). An item shared process-wide is made
+  immortal before it is published: its count never changes and no release
+  frees it.
 ********************************************************************************/
 class Item
 {
@@ -125,15 +126,15 @@ public:
 
   long getRefCount() const;
 
-  // A node's tree count, which other threads change under the tree's lock.
-  long getSharedRefCount() const
-  {
 #ifdef ZORBA_FOR_ONE_THREAD_ONLY
-    return *theUnion.treeRCPtr;
+  // The references to a node's tree.
+  long getSharedRefCount() const { return *theUnion.treeRCPtr; }
 #else
-    return std::atomic_ref<long>(*loadUnion()).load(std::memory_order_relaxed);
+  // For a node: at least 1 while the node's tree is referenced, and greater
+  // than 1 exactly when the tree has more than one reference. Exact under the
+  // store lock while no update moves nodes of the tree.
+  long getSharedRefCount() const;
 #endif
-  }
 
   void addReference() const;
 

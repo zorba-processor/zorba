@@ -67,11 +67,6 @@ namespace zorba { namespace simplestore {
 ////////////////////////////////////////////////////////////////////////////////
 
 
-#ifndef ZORBA_FOR_ONE_THREAD_ONLY
-XmlTree::LockTable XmlTree::theLocks;
-#endif
-
-
 /*******************************************************************************
 
 ********************************************************************************/
@@ -105,6 +100,78 @@ XmlTree::XmlTree(XmlNode* root, const TreeId& id)
   theIsRecursive(false)
 {
 }
+
+
+/*******************************************************************************
+
+********************************************************************************/
+XmlTree::~XmlTree()
+{
+  theRootNode = 0;
+#ifndef ZORBA_FOR_ONE_THREAD_ONLY
+  std::unique_ptr<Slot[]> slots(theSlots.load(std::memory_order_relaxed));
+#endif
+}
+
+
+#ifndef ZORBA_FOR_ONE_THREAD_ONLY
+
+bool XmlTree::pinTreeUnlessFreed()
+{
+  std::atomic_ref<long> count = counter();
+  long value = count.load(std::memory_order_relaxed);
+  do
+  {
+    if (value == 0)
+      return false;
+  }
+  while (!count.compare_exchange_weak(value, value + 1,
+                                      std::memory_order_relaxed));
+  return true;
+}
+
+
+long XmlTree::countReferencedNodes() const
+{
+  long nodes = getRefCount();
+  if (Slot* const slots = theSlots.load(std::memory_order_acquire))
+  {
+    for (unsigned i = 0; i < NUM_SLOTS; ++i)
+    {
+      long const onSlot = slots[i].theCount.load(std::memory_order_relaxed);
+      if (onSlot != 0)
+        nodes += onSlot - 1;
+    }
+  }
+  return nodes;
+}
+
+
+unsigned XmlTree::newThreadSlot()
+{
+  static std::atomic<unsigned> theThreads{0};
+  return 1 + theThreads.fetch_add(1, std::memory_order_relaxed) % NUM_SLOTS;
+}
+
+
+void XmlTree::noteSwitch(unsigned thread)
+{
+  theLastThread.store(thread, std::memory_order_relaxed);
+  if (theSwitches.fetch_add(1, std::memory_order_relaxed) + 1 !=
+      SWITCHES_FOR_SLOTS)
+    return;
+
+  // Only the thread that reaches the threshold gets here. Release: a thread
+  // that sees the slots sees them zeroed.
+  auto slots = std::make_unique<Slot[]>(NUM_SLOTS);
+  Slot* expected = nullptr;
+  if (theSlots.compare_exchange_strong(expected, slots.get(),
+                                       std::memory_order_release,
+                                       std::memory_order_relaxed))
+    slots.release();
+}
+
+#endif
 
 
 /*******************************************************************************
@@ -624,12 +691,106 @@ void XmlNode::setTreeInternal(const XmlTree* newTree)
 #ifdef ZORBA_FOR_ONE_THREAD_ONLY
   theUnion.treeRCPtr = (long*)newTree;
 #else
-  // A node with references moves under the locks of both trees (see
-  // lockTree()).
+  // Copies and releases on other threads read it (see NodeMove::move()).
   std::atomic_ref<long*>(theUnion.treeRCPtr).store(
       (long*)newTree, std::memory_order_relaxed);
 #endif
 }
+
+
+#ifndef ZORBA_FOR_ONE_THREAD_ONLY
+/*******************************************************************************
+  The 0-to-1 of a node of a tree with slots: the node counts on the calling
+  thread's slot. The slot (and the tree) are incremented before the
+  compare-and-swap that publishes the count, with release, so a 1-to-0 on any
+  thread, which reads from it, decrements them after. Returns false, with w
+  reloaded, if another thread changed the node's word first.
+********************************************************************************/
+bool XmlNode::addReferenceOnSlot(XmlTree* tree, long& w) const
+{
+  unsigned const s = XmlTree::threadSlot();
+  tree->countOnSlot(s);
+  if (refWord().compare_exchange_strong(
+          w, w + 1 + (static_cast<long>(s) << XmlTree::SLOT_SHIFT),
+          std::memory_order_release, std::memory_order_relaxed))
+    return true;
+
+  // Cannot free the tree: the caller keeps it alive (see
+  // XmlNode::addNodeReference()).
+  bool const unused = tree->uncount(s);
+  assert(!unused);
+  (void)unused;
+  return false;
+}
+
+
+/*******************************************************************************
+  See the class comment and "Reference counts" at XmlTree. The gen bump of the
+  pin makes every 1-to-0 that read the node's word before fail and read it
+  again; while the pin holds, only the mover can take the node to 0. The pin
+  is acquire so that, for a node found at 0, a releaser's read of the old
+  tree happens before the union changes.
+********************************************************************************/
+void NodeMove::move(XmlNode* node)
+{
+  std::atomic<long>& word = node->refWord();
+  long w = word.load(std::memory_order_acquire);
+  long pinned;
+  do
+  {
+    // A node with no references cannot get one before the move ends.
+    if ((w & XmlTree::COUNT_MASK) == 0)
+    {
+      node->setTreeInternal(theTo);
+      return;
+    }
+    pinned = ((w & ~XmlTree::GEN_MASK) + 1) |
+             (((w & XmlTree::GEN_MASK) + XmlTree::GEN_ONE) & XmlTree::GEN_MASK);
+  }
+  while (!word.compare_exchange_weak(w, pinned, std::memory_order_acq_rel,
+                                     std::memory_order_acquire));
+
+  // The node will count on slot 0 of theTo; this increment is before the
+  // unpin (release) that any later 1-to-0 reads from.
+  theTo->counter().fetch_add(1, std::memory_order_relaxed);
+  node->setTreeInternal(theTo);
+
+  // The slot does not change while the node is pinned. The mover's pin keeps
+  // theFrom from reaching 0.
+  bool unused = theFrom->uncount(
+      (pinned & XmlTree::SLOT_MASK) >> XmlTree::SLOT_SHIFT);
+  assert(!unused);
+
+  // Unpin, on slot 0. If every other holder released meanwhile, this is the
+  // node's 1-to-0, on theTo, which the mover's pin keeps from reaching 0.
+  w = pinned;
+  long unpinned;
+  do
+  {
+    unpinned = ((w & XmlTree::COUNT_MASK) - 1) | (w & XmlTree::GEN_MASK);
+  }
+  while (!word.compare_exchange_weak(w, unpinned, std::memory_order_acq_rel,
+                                     std::memory_order_acquire));
+
+  if ((unpinned & XmlTree::COUNT_MASK) == 0)
+  {
+    unused = theTo->uncount(0);
+    assert(!unused);
+  }
+  (void)unused;
+}
+
+#else
+
+void NodeMove::move(XmlNode* node)
+{
+  long const count = node->theRefCount.load();
+  theFrom->addRefCount(-count);
+  theTo->addRefCount(count);
+  node->setTreeInternal(theTo);
+}
+
+#endif
 
 
 /*******************************************************************************
@@ -1168,7 +1329,7 @@ void XmlNode::setCollectionTreeInfo(CollectionTreeInfo* treeInfo)
 ********************************************************************************/
 long XmlNode::getCollectionTreeRefCount() const
 {
-  return getTree()->getRefCount();
+  return getSharedRefCount();
 }
 
 
