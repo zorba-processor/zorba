@@ -73,8 +73,8 @@ RUN export CCACHE_DISABLE=1 \
       | xargs sha256sum > /usr/local/share/zorba-patched-libs.sha256
 
 ARG XERCES_REPO=https://github.com/zorba-processor/xerces-c.git
-ARG XERCES_TAG=v3.3.0-zorba.5
-ARG XERCES_COMMIT=c35c28f192a28d9ae1ddde635294f43536dccffd
+ARG XERCES_TAG=v3.3.0-zorba.6
+ARG XERCES_COMMIT=fed9e132e9f2e7e801043fbd5d1596d743361d35
 RUN git clone --depth 1 --branch "${XERCES_TAG}" "${XERCES_REPO}" /tmp/xerces \
  && test "$(git -C /tmp/xerces rev-parse HEAD)" = "${XERCES_COMMIT}" \
  && cmake -S /tmp/xerces -B /tmp/xerces/build -G Ninja -DCMAKE_BUILD_TYPE=Release \

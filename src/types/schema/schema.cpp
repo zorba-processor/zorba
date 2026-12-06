@@ -61,7 +61,6 @@
 # include <xercesc/util/Janitor.hpp>
 # include <xercesc/framework/XMLSchemaDescription.hpp>
 # include <zorbatypes/xerces_xmlcharray.h>
-# include "types/schema/XercSchemaValidator.h"
 #endif /* ZORBA_NO_XMLSCHEMA */
 
 
@@ -2028,7 +2027,6 @@ bool Schema::parseUserAtomicTypes(
         {
           //std::cout << "parseUAT: uri:'" << uri << "'  local:'" << local << "'\n"; std::cout.flush();
           XMLChArray xchTextValue(uri.append(":").append(local).str());
-          SYNC_CODE(AutoMutex validatorLock(sharedValidatorMutex(xsiTypeDV));)
           xsiTypeDV->validate(xchTextValue.get());
         }
         else
@@ -2044,7 +2042,6 @@ bool Schema::parseUserAtomicTypes(
       else
       {
         XMLChArray xchTextValue(textValue.str());
-        SYNC_CODE(AutoMutex validatorLock(sharedValidatorMutex(xsiTypeDV));)
         if (isCasting)
         {
           /*
