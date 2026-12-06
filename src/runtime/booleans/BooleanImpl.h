@@ -232,6 +232,25 @@ public:
       long timezone,
       XQPCollator* aCollation);
 
+  // For items the caller keeps alive for the call: references are taken only
+  // when the items must be cast.
+  static bool valueEqual(
+      const QueryLoc& loc,
+      const store::Item* aItem0,
+      const store::Item* aItem1,
+      const TypeManager* typemgr,
+      long timezone,
+      XQPCollator* aCollation,
+      bool raiseError);
+
+  static long valueCompare(
+      const QueryLoc& loc,
+      const store::Item* aItem0,
+      const store::Item* aItem1,
+      const TypeManager* typemgr,
+      long timezone,
+      XQPCollator* aCollation);
+
   static bool generalComparison(
       const QueryLoc& loc,
       store::Item_t& aItem0,
@@ -259,8 +278,8 @@ public:
 
   static bool equal(
       const QueryLoc& loc,
-      const store::Item_t& aItem0,
-      const store::Item_t& aItem1,
+      const store::Item* aItem0,
+      const store::Item* aItem1,
       const TypeManager* typemgr,
       long timezone,
       XQPCollator* aCollation,
@@ -268,8 +287,8 @@ public:
 
   static long compare(
       const QueryLoc& loc,
-      const store::Item_t& aItem0,
-      const store::Item_t& aItem1,
+      const store::Item* aItem0,
+      const store::Item* aItem1,
       const TypeManager* typemgr,
       long timezone,
       XQPCollator* aCollation);

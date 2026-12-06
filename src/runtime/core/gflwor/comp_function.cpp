@@ -104,11 +104,9 @@ long SortTupleCmp::compare(
     }
     else
     {
-      store::Item_t ls1(item1);
-      store::Item_t ls2(item2);
       result = CompareIterator::valueCompare(theLocation,
-                                             ls1,
-                                             ls2,
+                                             item1,
+                                             item2,
                                              theTypeManager,
                                              theTimezone,
                                              collator);

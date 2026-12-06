@@ -1132,6 +1132,46 @@ long CompareIterator::valueCompare(
 
 
 /*******************************************************************************
+  Items of one type are neither cast nor promoted (see valueCasting()), so they
+  are compared as they are; otherwise the cast path holds them by reference.
+  The const_casts only count references: casting never changes an item.
+********************************************************************************/
+bool CompareIterator::valueEqual(
+    const QueryLoc& loc,
+    const store::Item* aItem0,
+    const store::Item* aItem1,
+    const TypeManager* typemgr,
+    long timezone,
+    XQPCollator* aCollation,
+    bool raiseError)
+{
+  if (aItem0->getTypeCode() == aItem1->getTypeCode())
+    return equal(loc, aItem0, aItem1, typemgr, timezone, aCollation, raiseError);
+
+  store::Item_t item0(const_cast<store::Item*>(aItem0));
+  store::Item_t item1(const_cast<store::Item*>(aItem1));
+  return valueEqual(loc, item0, item1, typemgr, timezone, aCollation, raiseError);
+}
+
+
+long CompareIterator::valueCompare(
+    const QueryLoc& loc,
+    const store::Item* aItem0,
+    const store::Item* aItem1,
+    const TypeManager* typemgr,
+    long timezone,
+    XQPCollator* aCollation)
+{
+  if (aItem0->getTypeCode() == aItem1->getTypeCode())
+    return compare(loc, aItem0, aItem1, typemgr, timezone, aCollation);
+
+  store::Item_t item0(const_cast<store::Item*>(aItem0));
+  store::Item_t item1(const_cast<store::Item*>(aItem1));
+  return valueCompare(loc, item0, item1, typemgr, timezone, aCollation);
+}
+
+
+/*******************************************************************************
 
 ********************************************************************************/
 bool CompareIterator::valueCasting(
@@ -1396,8 +1436,8 @@ void CompareIterator::generalCasting(
 ********************************************************************************/
 bool CompareIterator::equal(
     const QueryLoc& loc,
-    const store::Item_t& item0,
-    const store::Item_t& item1,
+    const store::Item* item0,
+    const store::Item* item1,
     const TypeManager* tm,
     long timezone,
     XQPCollator* collation,
@@ -1449,8 +1489,8 @@ bool CompareIterator::equal(
     }
     else if (raiseError)
     {
-      xqtref_t type0 = tm->create_value_type(item0.getp());
-      xqtref_t type1 = tm->create_value_type(item1.getp());
+      xqtref_t type0 = tm->create_value_type(item0);
+      xqtref_t type1 = tm->create_value_type(item1);
 
       RAISE_ERROR(err::XPTY0004, loc,
       ERROR_PARAMS(ZED(BadType_23o), ERROR_TEXT( *type0 ), ZED(NoCompareWithType_4), ERROR_TEXT( *type1 )));
@@ -1480,8 +1520,8 @@ bool CompareIterator::equal(
 ********************************************************************************/
 long CompareIterator::compare(
     const QueryLoc& loc,
-    const store::Item_t& item0,
-    const store::Item_t& item1,
+    const store::Item* item0,
+    const store::Item* item1,
     const TypeManager* tm,
     long timezone,
     XQPCollator* collation)
@@ -1497,8 +1537,8 @@ long CompareIterator::compare(
   };
   if (is_gregorian(type0) || is_gregorian(type1))
   {
-    xqtref_t type0 = tm->create_value_type(item0.getp());
-    xqtref_t type1 = tm->create_value_type(item1.getp());
+    xqtref_t type0 = tm->create_value_type(item0);
+    xqtref_t type1 = tm->create_value_type(item1);
 
     RAISE_ERROR(err::XPTY0004, loc,
     ERROR_PARAMS(ZED(BadType_23o), ERROR_TEXT( *type0 ), ZED(NoCompareWithType_4), ERROR_TEXT( *type1 )));
@@ -1515,8 +1555,8 @@ long CompareIterator::compare(
       }
       else
       {
-        xqtref_t type0 = tm->create_value_type(item0.getp());
-        xqtref_t type1 = tm->create_value_type(item1.getp());
+        xqtref_t type0 = tm->create_value_type(item0);
+        xqtref_t type1 = tm->create_value_type(item1);
 
         RAISE_ERROR(err::XPTY0004, loc,
         ERROR_PARAMS(ZED(BadType_23o), ERROR_TEXT( *type0 ), ZED(NoCompareWithType_4), ERROR_TEXT( *type1 )));
@@ -1551,8 +1591,8 @@ long CompareIterator::compare(
       }
       else
       {
-        xqtref_t type0 = tm->create_value_type(item0.getp());
-        xqtref_t type1 = tm->create_value_type(item1.getp());
+        xqtref_t type0 = tm->create_value_type(item0);
+        xqtref_t type1 = tm->create_value_type(item1);
 
         RAISE_ERROR(err::XPTY0004, loc,
         ERROR_PARAMS(ZED(BadType_23o), ERROR_TEXT( *type0 ), ZED(NoCompareWithType_4), ERROR_TEXT( *type1 )));
@@ -1564,8 +1604,8 @@ long CompareIterator::compare(
     // For example, two QName items do not have an order relationship.
     if (e.diagnostic() == zerr::ZSTR0040_TYPE_ERROR)
     {
-      xqtref_t type0 = tm->create_value_type(item0.getp());
-      xqtref_t type1 = tm->create_value_type(item1.getp());
+      xqtref_t type0 = tm->create_value_type(item0);
+      xqtref_t type1 = tm->create_value_type(item1);
 
       RAISE_ERROR(err::XPTY0004, loc,
       ERROR_PARAMS(ZED(BadType_23o), ERROR_TEXT( *type0 ), ZED(NoStrictCompareWithType_4), ERROR_TEXT( *type1 )));
