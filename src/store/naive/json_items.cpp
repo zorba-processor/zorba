@@ -645,36 +645,10 @@ bool SimpleJSONObject::add(
 
   if (lFound == pairs().size())
   {
-    store::Item* lValue = aValue.getp();
-
-    addHeightOf(lValue);
-
-    // The index of names records only stored pairs, and the value gets the
-    // collection info once stored: a failure leaves the object as it was.
-    appendPair(std::make_pair(aName.getp(), lValue));
-    try
-    {
-      size_type const lSize = pairs().size();
-      if (theKeys)
-        theKeys->insert( std::make_pair( lName, lSize - 1 ) );
-      else if (lSize > KEY_INDEX_THRESHOLD)
-        buildKeyIndex();
-    }
-    catch (...)
-    {
-      popPair();
-      throw;
-    }
-
-    if (getCollection() != NULL && (aValue->isStructuredItem()))
-    {
-      assert( dynamic_cast<StructuredItem*>(lValue) );
-      StructuredItem* lStructuredItem = static_cast<StructuredItem*>(aValue.getp());
-      lStructuredItem->setCollectionTreeInfo(theCollectionInfo);
-    }
+    addNewPair(aName.getp(), lName, aValue.getp());
 
     aName->addReference();
-    lValue->addReference();
+    aValue->addReference();
 
     ASSERT_INVARIANT();
     return true;
@@ -715,6 +689,65 @@ bool SimpleJSONObject::add(
 
   ASSERT_INVARIANT();
   return false;
+}
+
+
+/******************************************************************************
+
+*******************************************************************************/
+bool SimpleJSONObject::addTakingOver(store::Item_t& aName, store::Item_t& aValue)
+{
+  ContentReader::contentWillChange(this);
+  ASSERT_INVARIANT();
+  zstring lBuf;
+  zstring const &lName = keyString(aName.getp(), lBuf);
+
+  if (findKey(aName.getp(), lName) != pairs().size())
+    return false;
+
+  addNewPair(aName.getp(), lName, aValue.getp());
+
+  aName.release();
+  aValue.release();
+
+  ASSERT_INVARIANT();
+  return true;
+}
+
+
+/******************************************************************************
+  Stores a pair whose key is not in the object, without counting references.
+*******************************************************************************/
+void SimpleJSONObject::addNewPair(
+    store::Item* aName,
+    zstring const &aNameStr,
+    store::Item* aValue)
+{
+  addHeightOf(aValue);
+
+  // The index of names records only stored pairs, and the value gets the
+  // collection info once stored: a failure leaves the object as it was.
+  appendPair(std::make_pair(aName, aValue));
+  try
+  {
+    size_type const lSize = pairs().size();
+    if (theKeys)
+      theKeys->insert( std::make_pair( aNameStr, lSize - 1 ) );
+    else if (lSize > KEY_INDEX_THRESHOLD)
+      buildKeyIndex();
+  }
+  catch (...)
+  {
+    popPair();
+    throw;
+  }
+
+  if (getCollection() != NULL && (aValue->isStructuredItem()))
+  {
+    assert( dynamic_cast<StructuredItem*>(aValue) );
+    StructuredItem* lStructuredItem = static_cast<StructuredItem*>(aValue);
+    lStructuredItem->setCollectionTreeInfo(theCollectionInfo);
+  }
 }
 
 
@@ -1276,6 +1309,36 @@ void SimpleJSONArray::push_back(const std::vector<store::Item_t>& members)
   ASSERT_INVARIANT();
   theContent.reserve(theContent.size() + members.size());
   add(theContent.size(), members);
+  ASSERT_INVARIANT();
+}
+
+
+/******************************************************************************
+
+*******************************************************************************/
+void SimpleJSONArray::push_back(std::vector<store::Item_t>&& members)
+{
+  ContentReader::contentWillChange(&theContent);
+  ASSERT_INVARIANT();
+  // Reserved first: nothing below can fail once a reference is taken over.
+  theContent.reserve(theContent.size() + members.size());
+
+  for (size_t i = 0; i < members.size(); ++i)
+    addHeightOf(members[i].getp());
+
+  for (size_t i = 0; i < members.size(); ++i)
+  {
+    store::Item* lItem = members[i].getp();
+
+    if (getCollection() != NULL && lItem->isStructuredItem())
+    {
+      assert(dynamic_cast<StructuredItem*>(lItem));
+      static_cast<StructuredItem*>(lItem)->setCollectionTreeInfo(theCollectionInfo);
+    }
+
+    theContent.push_back(members[i].release());
+  }
+
   ASSERT_INVARIANT();
 }
 

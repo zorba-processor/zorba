@@ -397,6 +397,86 @@ static void test_object_sizes()
   }
 }
 
+// The overloads taking vectors by rvalue take over the references of what
+// they add: each item ends with the count it had, held by the new item
+// instead of the vector.
+static void test_construction_takes_over()
+{
+  store::Item_t const a = sharable_string("a");
+  store::Item_t const b = sharable_string("b");
+  store::Item_t const va = sharable_string("va");
+  store::Item_t const vb = sharable_string("vb");
+  long const count = a->getRefCount();
+
+  vector<store::Item_t> names, values;
+  names.push_back(a);
+  names.push_back(b);
+  values.push_back(va);
+  values.push_back(vb);
+  store::Item_t obj;
+  GENV_ITEMFACTORY->createJSONObject(obj, std::move(names), std::move(values));
+  CHECK(names.size() == 2 && !names[0] && !names[1]);
+  CHECK(values.size() == 2 && !values[0] && !values[1]);
+  CHECK(a->getRefCount() == count + 1 && vb->getRefCount() == count + 1);
+  CHECK(std::string(keys_of(obj).c_str()) == "a,b");
+  CHECK(obj->getObjectValue(a) == va);
+  obj = NULL;
+  CHECK(a->getRefCount() == count && vb->getRefCount() == count);
+
+  // JNDY0003: the pairs before the duplicate are taken over and freed with
+  // the object; the duplicate keeps its references.
+  names.clear();
+  values.clear();
+  names.push_back(a);
+  names.push_back(b);
+  names.push_back(sharable_string("a"));
+  values.push_back(va);
+  values.push_back(vb);
+  values.push_back(sharable_string("v"));
+  std::string err;
+  try {
+    store::Item_t dobj;
+    GENV_ITEMFACTORY->createJSONObject(dobj, std::move(names),
+                                       std::move(values));
+  }
+  catch (ZorbaException const &e) {
+    err = e.diagnostic().qname().localname();
+  }
+  CHECK(err == "JNDY0003");
+  CHECK(!names[0] && !names[1] && names[2] && values[2]);
+  CHECK(names[2]->getRefCount() == 1 && values[2]->getRefCount() == 1);
+  CHECK(a->getRefCount() == count && vb->getRefCount() == count);
+
+  // Past the key index threshold.
+  names.clear();
+  values.clear();
+  for (int i = 0; i < 40; ++i) {
+    names.push_back(sharable_string(key_name(i).c_str()));
+    values.push_back(integer(i));
+  }
+  vector<store::Item_t> const big_names(names);
+  store::Item_t big;
+  GENV_ITEMFACTORY->createJSONObject(big, std::move(names), std::move(values));
+  CHECK(std::string(keys_of(big).c_str()) == expected_keys(0, 40));
+  CHECK(value_of(big, key_name(39).c_str()) == 39);
+  CHECK(big_names[39]->getRefCount() == 2);
+  big = NULL;
+  CHECK(big_names[39]->getRefCount() == 1);
+
+  vector<store::Item_t> members;
+  members.push_back(va);
+  members.push_back(vb);
+  members.push_back(va);
+  store::Item_t array;
+  GENV_ITEMFACTORY->createJSONArray(array, std::move(members));
+  CHECK(members.size() == 3 && !members[0] && !members[1] && !members[2]);
+  CHECK(array->getArraySize() == xs_integer(3));
+  CHECK(array->getArrayValue(xs_integer(3)) == va);
+  CHECK(va->getRefCount() == count + 2 && vb->getRefCount() == count + 1);
+  array = NULL;
+  CHECK(va->getRefCount() == count && vb->getRefCount() == count);
+}
+
 // A small object carries no hash map of its own: beyond the vector its pairs
 // move to when they outgrow its room, one pointer and the room's two counts.
 static void test_object_footprint()
@@ -638,6 +718,7 @@ int test_json_object(int, char*[])
   test_shared_keys_mutation();
   test_parse_duplicate_keys();
   test_object_sizes();
+  test_construction_takes_over();
   test_object_footprint();
   test_object_differential();
   if (failures)
