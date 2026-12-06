@@ -16,6 +16,7 @@
 
 #include <cstdlib>
 #include <iostream>
+#include <random>
 #include <sstream>
 #include <string>
 #include <utility>
@@ -31,6 +32,7 @@
 #include "store/api/iterator.h"
 #include "store/naive/json_items.h"
 #include "system/globalenv.h"
+#include "util/mem_sizeof.h"
 #include "zorbatypes/zstring.h"
 
 using namespace std;
@@ -395,14 +397,237 @@ static void test_object_sizes()
   }
 }
 
-// A small object carries no hash map of its own: at most one pointer beyond
-// its pair vector.
+// A small object carries no hash map of its own: beyond the vector its pairs
+// move to when they outgrow its room, one pointer and the room's two counts.
 static void test_object_footprint()
 {
   CHECK(sizeof(SimpleJSONObject) <=
         sizeof(JSONObject) +
         sizeof(std::vector<std::pair<store::Item*, store::Item*> >) +
-        sizeof(void*));
+        sizeof(void*) + 2 * sizeof(uint32_t));
+}
+
+// Differential test of the pair storage: random sequences of add, remove,
+// setValue, rename and swap, each followed sometimes by its undo, on objects
+// built with room for 0 to 40 pairs (or copied, with none), checked after
+// every step against a vector of (key, value). The sizes cross the room and
+// the key index threshold in both directions.
+namespace differential {
+
+typedef vector<pair<std::string, int> > Model;
+
+struct Object
+{
+  store::Item_t theItem;
+  Model         theModel;
+  size_t        theBlock;   // dynamic_size(), which never changes
+  size_t        theRoom;    // pairs that fit in its block
+  bool          theInRoom;  // has never outgrown its room nor been swapped
+};
+
+static std::string key(int k) { return "k" + std::to_string(k); }
+
+static Model::iterator find(Model &m, std::string const &k)
+{
+  for (Model::iterator i = m.begin(); i != m.end(); ++i)
+    if (i->first == k)
+      return i;
+  return m.end();
+}
+
+static bool matches(Object const &o)
+{
+  store::Item *const item = o.theItem.getp();
+  if (item->getNumObjectPairs() != xs_integer(o.theModel.size()))
+    return false;
+  std::string expected;
+  for (Model::const_iterator i = o.theModel.begin(); i != o.theModel.end(); ++i)
+  {
+    if (!expected.empty())
+      expected += ',';
+    expected += i->first;
+    if (value_of(o.theItem, i->first.c_str()) != i->second)
+      return false;
+  }
+  // Pairs in the room allocate nothing: alloc_size() counts only their
+  // members (the index exists above 16 pairs).
+  size_t members = 0;
+  store::Iterator_t it = o.theItem->getObjectKeys();
+  it->open();
+  store::Item_t k;
+  while (it->next(k))
+    members += ztd::alloc_sizeof(
+      std::make_pair(k.getp(), item->getObjectValue(k).getp()));
+  it->close();
+  return std::string(keys_of(o.theItem).c_str()) == expected &&
+         value_of(o.theItem, "absent") == -1 &&
+         item->dynamic_size() == o.theBlock &&
+         (!o.theInRoom || o.theModel.size() > 16 ||
+          item->alloc_size() == members);
+}
+
+static Object make(std::mt19937 &rng)
+{
+  int const n = std::uniform_int_distribution<int>(0, 40)(rng);
+  vector<store::Item_t> names, values;
+  Object o;
+  for (int k = 0; k < n; ++k)
+  {
+    int const v = int(rng() % 1000);
+    names.push_back(sharable_string(key(k).c_str()));
+    values.push_back(integer(v));
+    o.theModel.push_back(make_pair(key(k), v));
+  }
+  GENV_ITEMFACTORY->createJSONObject(o.theItem, names, values);
+  o.theBlock = sizeof(SimpleJSONObject) +
+               n * sizeof(std::pair<store::Item*, store::Item*>);
+  o.theRoom = n;
+  o.theInRoom = true;
+  if (rng() % 4 == 0)
+  {
+    // A copy has no room.
+    store::CopyMode mode;
+    o.theItem = o.theItem->copy(NULL, mode);
+    o.theBlock = sizeof(SimpleJSONObject);
+    o.theRoom = 0;
+    o.theInRoom = n == 0;
+  }
+  return o;
+}
+
+static void step(std::mt19937 &rng, Object &a, Object &b)
+{
+  std::string const k = key(int(rng() % 48));
+  int const v = int(rng() % 1000);
+  bool const undo = rng() % 3 == 0;
+  JSONObject *const o = static_cast<JSONObject*>(a.theItem.getp());
+
+  // An open key iterator keeps the keys it started with.
+  store::Iterator_t it;
+  Model const before = a.theModel;
+  if (rng() % 8 == 0)
+  {
+    it = a.theItem->getObjectKeys();
+    it->open();
+  }
+
+  switch (rng() % 5)
+  {
+  case 0:
+  case 1:
+  {
+    bool const added = o->add(sharable_string(k.c_str()), integer(v), false);
+    CHECK(added == (find(a.theModel, k) == a.theModel.end()));
+    if (added)
+    {
+      a.theModel.push_back(make_pair(k, v));
+      if (a.theModel.size() > a.theRoom)
+        a.theInRoom = false;
+      if (undo)
+      {
+        CHECK(o->remove(sharable_string(k.c_str())) != NULL);
+        a.theModel.pop_back();
+      }
+    }
+    break;
+  }
+  case 2:
+  {
+    store::Item_t const old = o->remove(sharable_string(k.c_str()));
+    Model::iterator const i = find(a.theModel, k);
+    CHECK((old != NULL) == (i != a.theModel.end()));
+    if (old && i != a.theModel.end())
+    {
+      CHECK(std::atoi(old->getStringValue().c_str()) == i->second);
+      int const oldValue = i->second;
+      a.theModel.erase(i);
+      if (undo)
+      {
+        // Undone by adding the pair back, last.
+        CHECK(o->add(sharable_string(k.c_str()), old, false));
+        a.theModel.push_back(make_pair(k, oldValue));
+      }
+    }
+    break;
+  }
+  case 3:
+  {
+    store::Item_t const old = o->setValue(sharable_string(k.c_str()), integer(v));
+    Model::iterator const i = find(a.theModel, k);
+    CHECK((old != NULL) == (i != a.theModel.end()));
+    if (old && i != a.theModel.end())
+    {
+      if (undo)
+        CHECK(o->setValue(sharable_string(k.c_str()), old) != NULL);
+      else
+        i->second = v;
+    }
+    // A failed rename changes nothing; a rename keeps the position.
+    std::string const k2 = key(int(rng() % 48));
+    bool const renamed = o->rename(sharable_string(k.c_str()),
+                                   sharable_string(k2.c_str()));
+    Model::iterator const j = find(a.theModel, k);
+    CHECK(renamed == (j != a.theModel.end() &&
+                      find(a.theModel, k2) == a.theModel.end()));
+    if (renamed && j != a.theModel.end())
+      j->first = k2;
+    break;
+  }
+  case 4:
+    a.theItem->swap(b.theItem.getp());
+    std::swap(a.theModel, b.theModel);
+    a.theInRoom = b.theInRoom = false;
+    if (undo)
+    {
+      b.theItem->swap(a.theItem.getp());
+      std::swap(a.theModel, b.theModel);
+    }
+    break;
+  }
+
+  if (it)
+  {
+    std::string iterated, expected;
+    store::Item_t item;
+    while (it->next(item))
+    {
+      if (!iterated.empty())
+        iterated += ',';
+      iterated += item->getStringValue().c_str();
+    }
+    it->close();
+    for (Model::const_iterator i = before.begin(); i != before.end(); ++i)
+      expected += (expected.empty() ? "" : ",") + i->first;
+    CHECK(iterated == expected);
+  }
+}
+
+} // namespace differential
+
+static void test_object_differential()
+{
+  using namespace differential;
+  std::mt19937 rng(429);
+  for (int sequence = 0; sequence < 3000; ++sequence)
+  {
+    int const before = failures;
+    Object a = make(rng);
+    Object b = make(rng);
+    for (int i = 0; i < 60 && failures == before; ++i)
+    {
+      if (rng() % 2)
+        step(rng, a, b);
+      else
+        step(rng, b, a);
+      CHECK(matches(a));
+      CHECK(matches(b));
+    }
+    if (failures != before)
+    {
+      cerr << "  (differential sequence " << sequence << ")" << endl;
+      return;
+    }
+  }
 }
 
 int test_json_object(int, char*[])
@@ -414,6 +639,7 @@ int test_json_object(int, char*[])
   test_parse_duplicate_keys();
   test_object_sizes();
   test_object_footprint();
+  test_object_differential();
   if (failures)
     cerr << failures << " check(s) failed" << endl;
   return failures ? 1 : 0;

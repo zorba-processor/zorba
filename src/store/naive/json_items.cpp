@@ -14,6 +14,12 @@
  * limitations under the License.
  */
 
+#include <algorithm>
+#include <limits>
+#include <memory>
+#include <new>
+#include <type_traits>
+
 #include "json_items.h"
 #include "simple_item_factory.h"
 #include "simple_store.h"
@@ -24,6 +30,18 @@
 #include "diagnostics/assert.h"
 #include "diagnostics/util_macros.h"
 #include "util/mem_sizeof.h"
+
+#if defined(__SANITIZE_ADDRESS__)
+#  define ZORBA_JSON_ROOM_ASAN 1
+#elif defined(__has_feature)
+#  if __has_feature(address_sanitizer)
+#    define ZORBA_JSON_ROOM_ASAN 1
+#  endif
+#endif
+
+#ifdef ZORBA_JSON_ROOM_ASAN
+#include <sanitizer/asan_interface.h>
+#endif
 
 namespace zorba
 {
@@ -333,24 +351,25 @@ static inline zstring const& keyString(store::Item const *key, zstring &buf)
 
 
 /******************************************************************************
-  Returns the position in thePairs of the key whose string is aNameStr (the
-  string of aName), or thePairs.size() if there is none.
+  Returns the position in pairs() of the key whose string is aNameStr (the
+  string of aName), or the number of pairs if there is none.
 *******************************************************************************/
 SimpleJSONObject::size_type SimpleJSONObject::findKey(
     store::Item const *aName,
     zstring const &aNameStr) const
 {
+  std::span<const Pair> const lPairs = pairs();
   if (theKeys)
   {
     Keys::const_iterator ite = theKeys->find(aNameStr);
-    return ite == theKeys->end() ? thePairs.size() : ite->second;
+    return ite == theKeys->end() ? lPairs.size() : ite->second;
   }
 
-  size_type const n = thePairs.size();
+  size_type const n = lPairs.size();
   zstring buf;
   for (size_type i = 0; i < n; ++i)
   {
-    store::Item const *const key = thePairs[i].first;
+    store::Item const *const key = lPairs[i].first;
     // Objects of one parse share key items: the same item is the same key.
     if (key == aName || keyString(key, buf) == aNameStr)
       return i;
@@ -360,15 +379,155 @@ SimpleJSONObject::size_type SimpleJSONObject::findKey(
 
 
 /******************************************************************************
-  Builds theKeys from thePairs.
+  Builds theKeys from the pairs.
 *******************************************************************************/
 void SimpleJSONObject::buildKeyIndex()
 {
-  std::unique_ptr<Keys> keys(new Keys(thePairs.size() * 2));
+  std::span<const Pair> const lPairs = pairs();
+  std::unique_ptr<Keys> keys(new Keys(lPairs.size() * 2));
   zstring buf;
-  for (size_type i = 0; i < thePairs.size(); ++i)
-    keys->insert(std::make_pair(keyString(thePairs[i].first, buf), i));
+  for (size_type i = 0; i < lPairs.size(); ++i)
+    keys->insert(std::make_pair(keyString(lPairs[i].first, buf), i));
   theKeys = std::move(keys);
+}
+
+
+/******************************************************************************
+  In AddressSanitizer builds the part of an object's room that holds no pair
+  is poisoned, so that reading or writing past the last pair aborts.
+*******************************************************************************/
+static void poisonRoom(
+    [[maybe_unused]] const void* aBegin,
+    [[maybe_unused]] const void* aEnd) noexcept
+{
+#ifdef ZORBA_JSON_ROOM_ASAN
+  ASAN_POISON_MEMORY_REGION(aBegin, static_cast<const char*>(aEnd) -
+                                    static_cast<const char*>(aBegin));
+#endif
+}
+
+static void unpoisonRoom(
+    [[maybe_unused]] const void* aBegin,
+    [[maybe_unused]] const void* aEnd) noexcept
+{
+#ifdef ZORBA_JSON_ROOM_ASAN
+  ASAN_UNPOISON_MEMORY_REGION(aBegin, static_cast<const char*>(aEnd) -
+                                      static_cast<const char*>(aBegin));
+#endif
+}
+
+
+/******************************************************************************
+  The room for the pairs follows the object in its block (see create()).
+*******************************************************************************/
+SimpleJSONObject::SimpleJSONObject(uint32_t aRoom) noexcept
+  : JSONObject(),
+    theRoom(aRoom),
+    theRoomUsed(0)
+{
+}
+
+
+void SimpleJSONObject::operator delete(void* aBlock) noexcept
+{
+  ::operator delete(aBlock);
+}
+
+
+std::size_t SimpleJSONObject::blockSize(size_type aRoom)
+{
+  static_assert(sizeof(SimpleJSONObject) % alignof(Pair) == 0);
+  static_assert(alignof(SimpleJSONObject) <= __STDCPP_DEFAULT_NEW_ALIGNMENT__);
+  // The pairs in the room are never destroyed, only overwritten.
+  static_assert(std::is_trivially_destructible_v<Pair>);
+
+  size_type const lMaxRoom = std::min<size_type>(
+      std::numeric_limits<uint32_t>::max(),
+      (std::numeric_limits<std::size_t>::max() - sizeof(SimpleJSONObject)) /
+      sizeof(Pair));
+  if (aRoom > lMaxRoom)
+    throw std::bad_array_new_length();
+  return sizeof(SimpleJSONObject) + aRoom * sizeof(Pair);
+}
+
+
+SimpleJSONObject_t SimpleJSONObject::create(size_type aRoom)
+{
+  std::size_t const lSize = blockSize(aRoom);
+  void* const lBlock = ::operator new(lSize);
+  poisonRoom(static_cast<char*>(lBlock) + sizeof(SimpleJSONObject),
+             static_cast<char*>(lBlock) + lSize);
+  // The constructor cannot throw: the handle owns the block from here on.
+  return ::new (lBlock) SimpleJSONObject(static_cast<uint32_t>(aRoom));
+}
+
+
+/******************************************************************************
+
+*******************************************************************************/
+void SimpleJSONObject::appendPair(const Pair& aPair)
+{
+  if (!spilled())
+  {
+    if (theRoomUsed < theRoom)
+    {
+      Pair* const lSlot = room() + theRoomUsed;
+      unpoisonRoom(lSlot, lSlot + 1);
+      std::construct_at(lSlot, aPair);
+      ++theRoomUsed;
+      return;
+    }
+    spillPairs(std::max<size_type>(2 * size_type(theRoomUsed), 1));
+  }
+  theSpilled.push_back(aPair);
+}
+
+
+void SimpleJSONObject::erasePair(size_type aPosition) noexcept
+{
+  if (spilled())
+  {
+    theSpilled.erase(theSpilled.begin() + aPosition);
+    return;
+  }
+  Pair* const lRoom = room();
+  std::move(lRoom + aPosition + 1, lRoom + theRoomUsed, lRoom + aPosition);
+  --theRoomUsed;
+  poisonRoom(lRoom + theRoomUsed, lRoom + theRoomUsed + 1);
+}
+
+
+void SimpleJSONObject::popPair() noexcept
+{
+  if (spilled())
+  {
+    theSpilled.pop_back();
+    return;
+  }
+  --theRoomUsed;
+  poisonRoom(room() + theRoomUsed, room() + theRoomUsed + 1);
+}
+
+
+void SimpleJSONObject::spillPairs(size_type aCapacity)
+{
+  assert(!spilled() && aCapacity > 0 && aCapacity >= theRoomUsed);
+  std::vector<Pair> lSpilled;
+  lSpilled.reserve(aCapacity);
+  lSpilled.assign(room(), room() + theRoomUsed);
+  theSpilled = std::move(lSpilled);
+  poisonRoom(room(), room() + theRoomUsed);
+  theRoomUsed = 0;
+}
+
+
+void SimpleJSONObject::swapPairs(SimpleJSONObject& aOther)
+{
+  if (!spilled())
+    spillPairs(std::max<size_type>(theRoomUsed, 1));
+  if (!aOther.spilled())
+    aOther.spillPairs(std::max<size_type>(aOther.theRoomUsed, 1));
+  theSpilled.swap(aOther.theSpilled);
 }
 
 
@@ -378,12 +537,10 @@ void SimpleJSONObject::buildKeyIndex()
 SimpleJSONObject::~SimpleJSONObject()
 {
   ASSERT_INVARIANT();
-  for (Pairs::iterator lIter = thePairs.begin();
-       lIter != thePairs.end();
-       ++lIter)
+  for (const Pair& lPair : pairs())
   {
-    store::Item* lName = lIter->first;
-    store::Item* lChild = lIter->second;
+    store::Item* lName = lPair.first;
+    store::Item* lChild = lPair.second;
     if (getCollection() != NULL && lChild->isStructuredItem())
     {
       assert(dynamic_cast<StructuredItem*>(lChild));
@@ -394,7 +551,8 @@ SimpleJSONObject::~SimpleJSONObject()
     lChild->removeReference();
   }
   theKeys.reset();
-  thePairs.clear();
+  theSpilled.clear();
+  theRoomUsed = 0;
   ASSERT_INVARIANT();
 }
 
@@ -407,13 +565,17 @@ size_t SimpleJSONObject::alloc_size() const
 {
   // Goes down into the members.
   json_nesting::check_stack();
-  return  ztd::alloc_sizeof( theKeys )
-        + ztd::alloc_sizeof( thePairs );
+  size_t lSize = ztd::alloc_sizeof( theKeys ) + ztd::alloc_sizeof( theSpilled );
+  // The room itself is counted by dynamic_size().
+  if ( !spilled() )
+    for ( const Pair& lPair : pairs() )
+      lSize += ztd::alloc_sizeof( lPair );
+  return lSize;
 }
 
 size_t SimpleJSONObject::dynamic_size() const
 {
-  return sizeof( *this );
+  return blockSize( theRoom );
 }
 
 /******************************************************************************
@@ -430,33 +592,27 @@ store::Item* SimpleJSONObject::copy(
   {
     json_nesting::check_stack();
 
-    lNewObject = new SimpleJSONObject();
+    SimpleJSONObject_t lCopy = create(0);
 
-    try
+    for (const Pair& lPair : pairs())
     {
-      for (Pairs::const_iterator lIter = thePairs.begin();
-           lIter != thePairs.end();
-           ++lIter)
-      {
-        store::Item_t lKey = lIter->first;
-        store::Item_t lValue = lIter->second;
+      store::Item_t lKey = lPair.first;
+      store::Item_t lValue = lPair.second;
 
-        if (lValue->isStructuredItem())
-        {
-          store::Item_t lCopiedValue = lValue->copy(NULL, copymode);
-          lNewObject->add(lKey, lCopiedValue, false);
-        }
-        else
-        {
-          lNewObject->add(lKey, lValue, false);
-        }
+      if (lValue->isStructuredItem())
+      {
+        store::Item_t lCopiedValue = lValue->copy(NULL, copymode);
+        lCopy->add(lKey, lCopiedValue, false);
+      }
+      else
+      {
+        lCopy->add(lKey, lValue, false);
       }
     }
-    catch (...)
-    {
-      delete lNewObject;
-      throw;
-    }
+
+    // The caller takes the first reference to the copy.
+    lNewObject = lCopy.release();
+    lNewObject->theRefCount.decrementAndLoad();
   }
 
   if (parent)
@@ -480,14 +636,14 @@ bool SimpleJSONObject::add(
     const store::Item_t& aValue,
     bool accumulate)
 {
-  ContentReader::contentWillChange(&thePairs);
+  ContentReader::contentWillChange(this);
   ASSERT_INVARIANT();
   zstring lBuf;
   zstring const &lName = keyString(aName.getp(), lBuf);
 
   size_type const lFound = findKey(aName.getp(), lName);
 
-  if (lFound == thePairs.size())
+  if (lFound == pairs().size())
   {
     store::Item* lValue = aValue.getp();
 
@@ -495,17 +651,18 @@ bool SimpleJSONObject::add(
 
     // The index of names records only stored pairs, and the value gets the
     // collection info once stored: a failure leaves the object as it was.
-    thePairs.push_back(std::make_pair(aName.getp(), lValue));
+    appendPair(std::make_pair(aName.getp(), lValue));
     try
     {
+      size_type const lSize = pairs().size();
       if (theKeys)
-        theKeys->insert( std::make_pair( lName, thePairs.size() - 1 ) );
-      else if (thePairs.size() > KEY_INDEX_THRESHOLD)
+        theKeys->insert( std::make_pair( lName, lSize - 1 ) );
+      else if (lSize > KEY_INDEX_THRESHOLD)
         buildKeyIndex();
     }
     catch (...)
     {
-      thePairs.pop_back();
+      popPair();
       throw;
     }
 
@@ -524,11 +681,11 @@ bool SimpleJSONObject::add(
   }
   else if (accumulate)
   {
-    size_type lPosition = lFound;
+    Pair& lPair = pairs()[lFound];
 
-    assert(thePairs[lPosition].first->getStringValue() == lName);
+    assert(lPair.first->getStringValue() == lName);
 
-    store::Item* lValue = thePairs[lPosition].second;
+    store::Item* lValue = lPair.second;
 
     if (lValue->isArray())
     {
@@ -550,7 +707,7 @@ bool SimpleJSONObject::add(
 
       lValue->removeReference();
       array->addReference();
-      thePairs[lPosition].second = array;
+      lPair.second = array;
     }
     ASSERT_INVARIANT();
     return true;
@@ -566,21 +723,21 @@ bool SimpleJSONObject::add(
 *******************************************************************************/
 store::Item_t SimpleJSONObject::remove(const store::Item_t& aName)
 {
-  ContentReader::contentWillChange(&thePairs);
+  ContentReader::contentWillChange(this);
   ASSERT_INVARIANT();
 
   zstring lBuf;
   zstring const &lName = keyString(aName.getp(), lBuf);
 
   size_type const lPosition = findKey(aName.getp(), lName);
-  if (lPosition == thePairs.size())
+  if (lPosition == pairs().size())
   {
     ASSERT_INVARIANT();
     return NULL;
   }
 
-  store::Item *const lKey = thePairs[lPosition].first;
-  store::Item_t lValue( thePairs[lPosition].second );
+  store::Item *const lKey = pairs()[lPosition].first;
+  store::Item_t lValue( pairs()[lPosition].second );
 
   if (getCollection() != NULL && (lValue->isStructuredItem()))
   {
@@ -589,9 +746,9 @@ store::Item_t SimpleJSONObject::remove(const store::Item_t& aName)
     lStructuredItem->setCollectionTreeInfo(NULL);
   }
 
-  thePairs.erase(thePairs.begin() + lPosition);
+  erasePair(lPosition);
 
-  if (theKeys && thePairs.size() <= KEY_INDEX_THRESHOLD)
+  if (theKeys && pairs().size() <= KEY_INDEX_THRESHOLD)
   {
     theKeys.reset();
   }
@@ -603,7 +760,7 @@ store::Item_t SimpleJSONObject::remove(const store::Item_t& aName)
   lKey->removeReference();
   lValue->removeReference();
 
-  if (theKeys && lPosition < thePairs.size())
+  if (theKeys && lPosition < pairs().size())
   {
     Keys::iterator lKeysIte = theKeys->begin();
     Keys::iterator lKeysEnd = theKeys->end();
@@ -632,21 +789,23 @@ store::Item_t SimpleJSONObject::setValue(
     const store::Item_t& aName,
     const store::Item_t& aValue)
 {
-  ContentReader::contentWillChange(&thePairs);
+  ContentReader::contentWillChange(this);
   ASSERT_INVARIANT();
   zstring lBuf;
   zstring const &lName = keyString(aName.getp(), lBuf);
 
   size_type const lPosition = findKey(aName.getp(), lName);
-  if (lPosition == thePairs.size())
+  if (lPosition == pairs().size())
   {
     ASSERT_INVARIANT();
     return 0;
   }
 
-  assert(thePairs[lPosition].first->getStringValue() == lName);
+  Pair& lPair = pairs()[lPosition];
 
-  store::Item_t lOldValue = thePairs[lPosition].second;
+  assert(lPair.first->getStringValue() == lName);
+
+  store::Item_t lOldValue = lPair.second;
 
   addHeightOf(aValue.getp());
 
@@ -671,7 +830,7 @@ store::Item_t SimpleJSONObject::setValue(
 
   lOldValue->removeReference();
   aValue->addReference();
-  thePairs[lPosition].second = aValue.getp();
+  lPair.second = aValue.getp();
 
   if (isDeepest(lOldValue.getp()))
     recomputeHeight();
@@ -688,13 +847,13 @@ bool SimpleJSONObject::rename(
     const store::Item_t& aName,
     const store::Item_t& aNewName)
 {
-  ContentReader::contentWillChange(&thePairs);
+  ContentReader::contentWillChange(this);
   ASSERT_INVARIANT();
   zstring lBuf, lNewBuf;
   zstring const &lName = keyString(aName.getp(), lBuf);
   zstring const &lNewName = keyString(aNewName.getp(), lNewBuf);
 
-  if (findKey(aNewName.getp(), lNewName) != thePairs.size())
+  if (findKey(aNewName.getp(), lNewName) != pairs().size())
   {
     ASSERT_INVARIANT();
     return false;
@@ -702,13 +861,15 @@ bool SimpleJSONObject::rename(
 
   size_type const lPosition = findKey(aName.getp(), lName);
 
-  if (lPosition == thePairs.size())
+  if (lPosition == pairs().size())
   {
     ASSERT_INVARIANT();
     return false;
   }
 
-  assert(thePairs[lPosition].first->getStringValue() == lName);
+  Pair& lPair = pairs()[lPosition];
+
+  assert(lPair.first->getStringValue() == lName);
 
   if (theKeys)
   {
@@ -716,9 +877,9 @@ bool SimpleJSONObject::rename(
     theKeys->insert(std::make_pair(lNewName, lPosition));
   }
 
-  store::Item *const lOldKey = thePairs[lPosition].first;
+  store::Item *const lOldKey = lPair.first;
   aNewName->addReference();
-  thePairs[lPosition].first = aNewName.getp();
+  lPair.first = aNewName.getp();
   lOldKey->removeReference();
 
   ASSERT_INVARIANT();
@@ -731,12 +892,12 @@ bool SimpleJSONObject::rename(
 *******************************************************************************/
 void SimpleJSONObject::swap(store::Item* anotherItem)
 {
-  ContentReader::contentWillChange(&thePairs);
+  ContentReader::contentWillChange(this);
   SimpleJSONObject* lOther = dynamic_cast<SimpleJSONObject*>(anotherItem);
   assert(lOther);
-  ContentReader::contentWillChange(&lOther->thePairs);
+  ContentReader::contentWillChange(lOther);
+  swapPairs(*lOther);
   std::swap(theKeys, lOther->theKeys);
-  std::swap(thePairs, lOther->thePairs);
   std::swap(theHeight, lOther->theHeight);
   giveCollectionInfoToSwappedMembers(lOther);
 }
@@ -747,14 +908,8 @@ void SimpleJSONObject::swap(store::Item* anotherItem)
 *******************************************************************************/
 void SimpleJSONObject::reachMembers(TreeWalk& aWalk)
 {
-  for (Pairs::iterator ite = thePairs.begin();
-       ite != thePairs.end();
-       ++ite)
-  {
-    store::Item* value = ite->second;
-
-    aWalk.reach(value);
-  }
+  for (const Pair& lPair : pairs())
+    aWalk.reach(lPair.second);
 }
 
 
@@ -764,12 +919,8 @@ void SimpleJSONObject::reachMembers(TreeWalk& aWalk)
 void SimpleJSONObject::recomputeHeight()
 {
   theHeight = 1;
-  for (Pairs::const_iterator ite = thePairs.begin();
-       ite != thePairs.end();
-       ++ite)
-  {
-    addHeightOf(ite->second);
-  }
+  for (const Pair& lPair : pairs())
+    addHeightOf(lPair.second);
 }
 
 
@@ -822,14 +973,14 @@ store::Item_t SimpleJSONObject::getObjectValue(const store::Item_t& aKey) const
 
   size_type const lPosition = findKey(aKey.getp(), lName);
 
-  if (lPosition == thePairs.size())
+  if (lPosition == pairs().size())
   {
     return NULL;
   }
 
-  assert(thePairs[lPosition].first->getStringValue() == lName);
+  assert(pairs()[lPosition].first->getStringValue() == lName);
 
-  return thePairs[lPosition].second;
+  return pairs()[lPosition].second;
 }
 
 
@@ -848,7 +999,7 @@ store::Iterator_t SimpleJSONObject::getObjectKeys() const
 *******************************************************************************/
 xs_integer SimpleJSONObject::getNumObjectPairs() const
 {
-  return xs_integer(thePairs.size());
+  return xs_integer(pairs().size());
 }
 
 
@@ -861,31 +1012,33 @@ void SimpleJSONObject::assertInvariant() const
 {
   JSONItem::assertInvariant();
 
-  for (size_type i = 0; i < thePairs.size(); ++i)
+  assert(spilled() ? theRoomUsed == 0 : theRoomUsed <= theRoom);
+
+  for (size_type i = 0; i < pairs().size(); ++i)
   {
-    assert(thePairs[i].first != NULL);
-    assert(thePairs[i].first->isAtomic());
-    assert(thePairs[i].second != NULL);
+    assert(pairs()[i].first != NULL);
+    assert(pairs()[i].first->isAtomic());
+    assert(pairs()[i].second != NULL);
   }
 
   if (!theKeys)
   {
-    assert(thePairs.size() <= KEY_INDEX_THRESHOLD);
+    assert(pairs().size() <= KEY_INDEX_THRESHOLD);
     return;
   }
 
-  assert(theKeys->size() == thePairs.size());
+  assert(theKeys->size() == pairs().size());
 
   for(Keys::const_iterator lIter = theKeys->begin();
       lIter != theKeys->end();
       ++lIter)
   {
     size_type lPosition = lIter->second;
-    assert(lPosition < thePairs.size());
-    assert(thePairs[lPosition].first != NULL);
-    assert(thePairs[lPosition].first->isAtomic());
-    assert(thePairs[lPosition].first->getStringValue() == lIter->first);
-    assert(thePairs[lPosition].second != NULL);
+    assert(lPosition < pairs().size());
+    assert(pairs()[lPosition].first != NULL);
+    assert(pairs()[lPosition].first->isAtomic());
+    assert(pairs()[lPosition].first->getStringValue() == lIter->first);
+    assert(pairs()[lPosition].second != NULL);
   }
 }
 
@@ -901,11 +1054,9 @@ bool SimpleJSONObject::isThisTreeOfAllDescendants(
     return false;
   }
 
-  for (Pairs::const_iterator lIter = thePairs.begin();
-       lIter != thePairs.end();
-       ++lIter)
+  for (const Pair& lPair : pairs())
   {
-    store::Item* lValue = lIter->second;
+    store::Item* lValue = lPair.second;
     const JSONItem* lJSONItem = dynamic_cast<const JSONItem*>(lValue);
     if (lJSONItem != NULL && 
         !lJSONItem->isThisTreeOfAllDescendants(collectionInfo))
@@ -930,11 +1081,9 @@ bool SimpleJSONObject::isInSubtree(const StructuredItem* anItem) const
 
   json_nesting::check_stack();
 
-  for (Pairs::const_iterator lIter = thePairs.begin();
-       lIter != thePairs.end();
-       ++lIter)
+  for (const Pair& lPair : pairs())
   {
-    store::Item* lValue = lIter->second;
+    store::Item* lValue = lPair.second;
     if (lValue->isStructuredItem())
     {
       const StructuredItem* lStructuredItem =
@@ -976,9 +1125,9 @@ SimpleJSONObject::KeyIterator::~KeyIterator()
 void SimpleJSONObject::KeyIterator::open()
 {
   theCopy.clear();
-  startReading(&theObject->thePairs);
+  startReading(theObject.getp());
   thePos = 0;
-  theSize = theObject->thePairs.size();
+  theSize = theObject->pairs().size();
 }
 
 
@@ -990,7 +1139,7 @@ void SimpleJSONObject::KeyIterator::copyContent()
   std::vector<store::Item_t> keys;
   keys.reserve(theSize);
   for (size_type i = 0; i < theSize; ++i)
-    keys.push_back(theObject->thePairs[i].first);
+    keys.push_back(theObject->pairs()[i].first);
   theCopy.swap(keys);
 }
 
@@ -1007,7 +1156,7 @@ bool SimpleJSONObject::KeyIterator::next(store::Item_t& res)
   }
 
   if (isReading())
-    res = theObject->thePairs[thePos].first;
+    res = theObject->pairs()[thePos].first;
   else
     res = theCopy[thePos];
 
