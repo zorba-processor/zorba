@@ -53,6 +53,7 @@ CREATE_TEST_SOURCELIST(APITests
   json_parse_members.cpp
   window_running_query.cpp
   iterator_after_close.cpp
+  closed_query.cpp
   file_write_checks.cpp
   itemfactory_empty_items.cpp
   host_date_time.cpp

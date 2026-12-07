@@ -82,21 +82,31 @@ namespace zorba
 {
 
 
+// After the query was closed, its default diagnostic handler is gone: the
+// error goes to the caller.
 #define QUERY_CATCH                                                 \
   catch (ZorbaException const& e)                                   \
   {                                                                 \
+    if (theDiagnosticHandler == NULL)                               \
+      throw;                                                        \
     ZorbaImpl::notifyError(theDiagnosticHandler, e);                \
   }                                                                 \
   catch (FlowCtlException&)                                         \
   {                                                                 \
+    if (theDiagnosticHandler == NULL)                               \
+      throw;                                                        \
     ZorbaImpl::notifyError(theDiagnosticHandler, "User interrupt"); \
   }                                                                 \
   catch (std::exception const& e)                                   \
   {                                                                 \
+    if (theDiagnosticHandler == NULL)                               \
+      throw;                                                        \
     ZorbaImpl::notifyError(theDiagnosticHandler, e.what());         \
   }                                                                 \
   catch (...)                                                       \
   {                                                                 \
+    if (theDiagnosticHandler == NULL)                               \
+      throw;                                                        \
     ZorbaImpl::notifyError(theDiagnosticHandler);                   \
   }                                                                 \
                                                                     \
@@ -1030,18 +1040,26 @@ bool XQueryImpl::saveExecutionPlan(std::ostream& os)
   }
   catch (ZorbaException const& e)
   {
+    if (theDiagnosticHandler == NULL)
+      throw;
     ZorbaImpl::notifyError(theDiagnosticHandler, e);
   }
   catch (FlowCtlException const&)
   {
+    if (theDiagnosticHandler == NULL)
+      throw;
     ZorbaImpl::notifyError(theDiagnosticHandler, "User interrupt");
   }
   catch (std::exception const& e)
   {
+    if (theDiagnosticHandler == NULL)
+      throw;
     ZorbaImpl::notifyError(theDiagnosticHandler, e.what());
   }
   catch (...)
   {
+    if (theDiagnosticHandler == NULL)
+      throw;
     ZorbaImpl::notifyError(theDiagnosticHandler);
   }
 
