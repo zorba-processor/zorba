@@ -194,7 +194,9 @@ XQueryImpl::XQueryImpl()
 ********************************************************************************/
 XQueryImpl::~XQueryImpl()
 {
-  close();
+  // A closed query may outlive the engine, and close() takes the store lock.
+  if (!theIsClosed)
+    close();
 }
 
 
@@ -428,6 +430,7 @@ void XQueryImpl::compile(const String& aQuery)
 ********************************************************************************/
 void XQueryImpl::compile(const String& aQuery, const Zorba_CompilerHints_t& aHints)
 {
+  SYNC_CODE(AutoLock storeLock(GENV_STORE.getGlobalLock(), Lock::READ);)
   SYNC_CODE(AutoMutex lock(&theMutex);)
 
   try
@@ -454,6 +457,7 @@ void XQueryImpl::compile(
     std::istream& aQuery,
     const Zorba_CompilerHints_t& aHints)
 {
+  SYNC_CODE(AutoLock storeLock(GENV_STORE.getGlobalLock(), Lock::READ);)
   SYNC_CODE(AutoMutex lock(&theMutex);)
 
   try
@@ -479,6 +483,7 @@ void XQueryImpl::compile(
     const StaticContext_t& aStaticContext,
     const Zorba_CompilerHints_t& aHints)
 {
+  SYNC_CODE(AutoLock storeLock(GENV_STORE.getGlobalLock(), Lock::READ);)
   SYNC_CODE(AutoMutex lock(&theMutex);)
 
   try
@@ -522,6 +527,7 @@ void XQueryImpl::compile(
     const StaticContext_t& aStaticContext,
     const Zorba_CompilerHints_t& aHints)
 {
+  SYNC_CODE(AutoLock storeLock(GENV_STORE.getGlobalLock(), Lock::READ);)
   SYNC_CODE(AutoMutex lock(&theMutex);)
 
   try
@@ -564,7 +570,7 @@ ulong XQueryImpl::usePrologOf(StaticContextImpl const* aSctx)
 
 
 /*******************************************************************************
-  Always called while holding theMutex.
+  Always called while holding the store lock in READ and theMutex.
 
   Compilation (compile() and loadProlog()) holds the store lock in READ: it
   runs expressions (constant folding), and the queries that URL resolvers run
@@ -577,8 +583,6 @@ void XQueryImpl::doCompile(
     bool fork_sctx,
     ulong& nextDynamicVarId)
 {
-  SYNC_CODE(AutoLock lock(GENV_STORE.getGlobalLock(), Lock::READ);)
-
   if ( ! theStaticContext )
   {
     // no context given => use the default one (i.e. a child of the root static context)
@@ -657,6 +661,7 @@ void XQueryImpl::loadProlog(
     const StaticContext_t& aStaticContext,
     const Zorba_CompilerHints_t& aHints)
 {
+  SYNC_CODE(AutoLock storeLock(GENV_STORE.getGlobalLock(), Lock::READ);)
   SYNC_CODE(AutoMutex lock(&theMutex);)
 
   try
@@ -728,6 +733,7 @@ void XQueryImpl::parse(std::istream& aQuery)
 ********************************************************************************/
 XQuery_t XQueryImpl::clone() const
 {
+  SYNC_CODE(AutoLock storeLock(GENV_STORE.getGlobalLock(), Lock::READ);)
   SYNC_CODE(AutoMutex lock(&theMutex);)
 
   try
@@ -935,6 +941,7 @@ bool XQueryImpl::isBoundVariable(
 ********************************************************************************/
 const StaticContext* XQueryImpl::getStaticContext() const
 {
+  SYNC_CODE(AutoLock storeLock(GENV_STORE.getGlobalLock(), Lock::READ);)
   SYNC_CODE(AutoMutex lock(&theMutex);)
 
   try
@@ -960,12 +967,11 @@ const StaticContext* XQueryImpl::getStaticContext() const
   The application can compile queries against the static context of this query,
   or of a clone, that call any function the query declares, on several
   threads: they are all sealed (XQueryCompiler::sealDeclared()), under the
-  store lock as a compilation.
+  store lock as a compilation. Always called while holding the store lock and
+  theMutex.
 ********************************************************************************/
 void XQueryImpl::sealDeclaredFunctions() const
 {
-  SYNC_CODE(AutoLock lock(GENV_STORE.getGlobalLock(), Lock::READ);)
-
   XQueryCompiler compiler(theCompilerCB);
   compiler.sealDeclared();
 }
@@ -1142,6 +1148,8 @@ void XQueryImpl::executeSAX(SAX2_ContentHandler * aSAXHandler)
 ********************************************************************************/
 void XQueryImpl::executeSAX()
 {
+  SYNC_CODE(AutoLock storeLock(GENV_STORE.getGlobalLock(),
+                               executionLockModeBeforeLocking());)
   SYNC_CODE(AutoMutex lock(&theMutex);)
 
   try
@@ -1160,8 +1168,6 @@ void XQueryImpl::executeSAX()
     serializer lSerializer(theXQueryDiagnostics);
     Zorba_SerializerOptions_t opt;
     SerializerImpl::setSerializationParameters(lSerializer, opt);
-
-    SYNC_CODE(AutoLock lock(GENV_STORE.getGlobalLock(), executionLockMode());)
 
     PlanWrapper_t lPlan = generateWrapper();
 
@@ -1202,6 +1208,8 @@ void XQueryImpl::execute(
     std::ostream& os,
     const Zorba_SerializerOptions_t* opt)
 {
+  SYNC_CODE(AutoLock storeLock(GENV_STORE.getGlobalLock(),
+                               executionLockModeBeforeLocking());)
   SYNC_CODE(AutoMutex lock(&theMutex);)
 
   try
@@ -1211,8 +1219,6 @@ void XQueryImpl::execute(
     checkNotExecuting();
 
     theExecuting = true;
-
-    SYNC_CODE(AutoLock lock(GENV_STORE.getGlobalLock(), executionLockMode());)
 
     PlanWrapper_t lPlan = generateWrapper();
 
@@ -1246,6 +1252,8 @@ void XQueryImpl::execute(
     void* aCallbackData,
     const Zorba_SerializerOptions_t* aSerOptions /*= NULL*/)
 {
+  SYNC_CODE(AutoLock storeLock(GENV_STORE.getGlobalLock(),
+                               executionLockModeBeforeLocking());)
   SYNC_CODE(AutoMutex lock(&theMutex);)
 
   try
@@ -1255,8 +1263,6 @@ void XQueryImpl::execute(
     checkNotExecuting();
 
     theExecuting = true;
-
-    SYNC_CODE(AutoLock lock(GENV_STORE.getGlobalLock(), executionLockMode());)
 
     PlanWrapper_t lPlan = generateWrapper();
 
@@ -1286,6 +1292,7 @@ void XQueryImpl::execute(
 ********************************************************************************/
 void XQueryImpl::execute()
 {
+  SYNC_CODE(AutoLock storeLock(GENV_STORE.getGlobalLock(), Lock::WRITE);)
   SYNC_CODE(AutoMutex lock(&theMutex);)
 
   try
@@ -1298,8 +1305,6 @@ void XQueryImpl::execute()
       throw ZORBA_EXCEPTION( zerr::ZAPI0008_NOT_AN_UPDATE_XQUERY );
 
     theExecuting = true;
-
-    SYNC_CODE(AutoLock lock(GENV_STORE.getGlobalLock(), Lock::WRITE);)
 
     PlanWrapper_t lPlan = generateWrapper();
 
@@ -1444,6 +1449,22 @@ Lock::Mode XQueryImpl::executionLockMode() const
 }
 
 
+/*******************************************************************************
+  The store lock mode of an execution, read before it takes the store lock,
+  which is taken before theMutex (an open result iterator holds the store lock
+  while the application calls the query). Unless the query is compiled the mode
+  is not known: WRITE, in case a compilation on another thread completes before
+  the execution takes theMutex (if the query is closed, the execution raises
+  the error).
+********************************************************************************/
+Lock::Mode XQueryImpl::executionLockModeBeforeLocking() const
+{
+  SYNC_CODE(AutoMutex lock(&theMutex);)
+
+  return thePlanProxy ? executionLockMode() : Lock::WRITE;
+}
+
+
 #ifdef ZORBA_WITH_DEBUGGER
 /*******************************************************************************
 
@@ -1480,6 +1501,8 @@ void XQueryImpl::debug(
     const std::string& aHost,
     unsigned short aPort)
 {
+  SYNC_CODE(AutoLock storeLock(GENV_STORE.getGlobalLock(),
+                               executionLockModeBeforeLocking());)
   SYNC_CODE(AutoMutex lock(&theMutex);)
 
   try
@@ -1491,8 +1514,6 @@ void XQueryImpl::debug(
 
     //check if the debug mode is enabled
     checkIsDebugMode();
-
-    SYNC_CODE(AutoLock lock(GENV_STORE.getGlobalLock(), executionLockMode());)
 
     theExecuting = true;
 
@@ -1520,6 +1541,7 @@ void XQueryImpl::debug(
 ********************************************************************************/
 void XQueryImpl::close()
 {
+  SYNC_CODE(AutoLock storeLock(GENV_STORE.getGlobalLock(), Lock::READ);)
   SYNC_CODE(AutoMutex lock(&theMutex);)
 
   try

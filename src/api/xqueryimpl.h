@@ -181,6 +181,7 @@ class XQueryImpl : public XQuery , public ::zorba::serialization::SerializeBaseC
 
  protected:
 
+  // Taken after the store lock, never before it.
   SYNC_CODE(mutable Mutex            theMutex;)
 
   // static stuff
@@ -368,6 +369,8 @@ protected:
   PlanWrapper_t generateWrapper();
 
   Lock::Mode executionLockMode() const;
+
+  Lock::Mode executionLockModeBeforeLocking() const;
 
   // special serialize and applyUpdate function that is used by debugger
   // and by the public serialize and applyUpdate functions, respectively.
