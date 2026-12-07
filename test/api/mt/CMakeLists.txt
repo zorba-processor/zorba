@@ -56,6 +56,7 @@ CREATE_TEST_SOURCELIST(MTTests
   mt_collation.cpp
   mt_shared_handles.cpp
   mt_dynamic_loader.cpp
+  mt_iterator_close.cpp
   ${MTSchemaTests}
 )
 
