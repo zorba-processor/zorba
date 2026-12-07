@@ -1,6 +1,6 @@
-import module namespace refl = "http://zorba.io/modules/reflection";
+import module namespace refl = "https://zorba-processor.github.io/zorba/modules/reflection";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %ann:sequential function local:create() 
 {

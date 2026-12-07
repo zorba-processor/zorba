@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Schema for node-packing-typed.xq. -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-           targetNamespace="http://zorba.io/test/node-packing"
-           xmlns="http://zorba.io/test/node-packing"
+           targetNamespace="https://zorba-processor.github.io/zorba/test/node-packing"
+           xmlns="https://zorba-processor.github.io/zorba/test/node-packing"
            elementFormDefault="qualified">
 
   <xs:simpleType name="ints">

@@ -2,7 +2,7 @@
    value has nodes, objects, arrays or functions: the comparison atomizes them
    (fn:data()), with the result and the errors, at their locations, of the
    nested loop over the pairs. :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 declare %an:nondeterministic function local:nodes()

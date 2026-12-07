@@ -22,11 +22,11 @@ xquery version "3.0";
  :
  : @author Matthias Brantner
  :)
-module namespace sleep = "http://zorba.io/modules/sleep";
+module namespace sleep = "https://zorba-processor.github.io/zorba/modules/sleep";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (:~ 

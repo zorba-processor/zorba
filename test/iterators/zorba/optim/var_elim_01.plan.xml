@@ -10,11 +10,11 @@
             </ExtFunctionCallIterator>
           </TreatIterator>
         </FunctionTraceIterator>
-        <TreatIterator type="[NodeXQType elementNode nametest=[uri: http://zorba.io/modules/xml-options, local: options] content=[XQType ANY_TYPE_KIND*]]" quant="?">
+        <TreatIterator type="[NodeXQType elementNode nametest=[uri: https://zorba-processor.github.io/zorba/modules/xml-options, local: options] content=[XQType ANY_TYPE_KIND*]]" quant="?">
           <ElementIterator>
-            <SingletonIterator value="xs:QName(http://zorba.io/modules/xml-options,opt,options)"/>
+            <SingletonIterator value="xs:QName(https://zorba-processor.github.io/zorba/modules/xml-options,opt,options)"/>
             <ElementIterator>
-              <SingletonIterator value="xs:QName(http://zorba.io/modules/xml-options,opt,parse-external-parsed-entity)"/>
+              <SingletonIterator value="xs:QName(https://zorba-processor.github.io/zorba/modules/xml-options,opt,parse-external-parsed-entity)"/>
             </ElementIterator>
           </ElementIterator>
         </TreatIterator>

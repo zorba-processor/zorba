@@ -2,7 +2,7 @@ import module namespace jsd = "http://jsound.io/modules/jsound";
 
 let $jsd :=
   {
-    "$namespace" : "http://zorba.io/modules/images/",
+    "$namespace" : "https://zorba-processor.github.io/zorba/modules/images/",
     "$types" : [
       {
         "$name" : "pointType",

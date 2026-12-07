@@ -3,7 +3,7 @@ jsoniq version "1.0";
  : it could be called where the compiler does not see it, and the text is held in
  : memory. :)
 import module namespace file = "http://expath.org/ns/file";
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare variable $f external;
 declare %an:sequential function local:touch() { file:append-text($f, ""); };
 for $m in parse-json(file:read-text($f), { "zorba-streaming-members" : true })[]

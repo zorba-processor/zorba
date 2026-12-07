@@ -436,7 +436,7 @@ jobs:
               cmake --install build/full-release
               cd "stage/$NAME"
               rm -rf bin/testdriver* share/zorba-*/fots_driver \
-                share/zorba/uris/io/zorba/modules/util-tests* lib/zorba/io/zorba/modules/libutil-tests*
+                share/zorba/uris/io/github/zorba-processor/zorba/modules/util-tests* lib/zorba/io/github/zorba-processor/zorba/modules/libutil-tests*
               cd /src
               apt-get update -qq
               apt-get install -y -qq --no-install-recommends patchelf > /dev/null
@@ -473,7 +473,7 @@ jobs:
           ccache -s
           cmake --install build/full-release
           (cd "stage/$NAME" && rm -rf bin/testdriver* share/zorba-*/fots_driver \
-            share/zorba/uris/io/zorba/modules/util-tests* lib/zorba/io/zorba/modules/libutil-tests*)
+            share/zorba/uris/io/github/zorba-processor/zorba/modules/util-tests* lib/zorba/io/github/zorba-processor/zorba/modules/libutil-tests*)
           scripts/bundle-binary.sh "stage/$NAME" | tee bundle.log
           # Only the patched builds may be bundled, never Homebrew's.
           if grep -F /opt/homebrew bundle.log; then exit 1; fi

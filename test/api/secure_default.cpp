@@ -195,7 +195,7 @@ void test_in_process(Zorba* z)
   CHECK(returns(run(z, "1 + 1"), "2"));
   CHECK(returns(run(z, "string(<a>{ 'x' }</a>)"), "x"));
   CHECK(returns(run(z,
-      "import module namespace uri = \"http://zorba.io/modules/uri\";\n"
+      "import module namespace uri = \"https://zorba-processor.github.io/zorba/modules/uri\";\n"
       "uri:decode('a%20b')"), "a b"));
 }
 

@@ -34,8 +34,8 @@ xquery version "3.0";
  : them in a streaming fashion - each at a time:</p>
  :
  : <pre class="ace-static" ace-mode="xquery">
- : import module namespace x = "http://zorba.io/modules/xml";
- : import schema namespace opt = "http://zorba.io/modules/xml-options";
+ : import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
+ : import schema namespace opt = "https://zorba-processor.github.io/zorba/modules/xml-options";
  : x:parse( 
  :   "&lt;from1>Jani&lt;/from1>&lt;from2>Jani&lt;/from2>&lt;from3>Jani&lt;/from3>",
  :   &lt;opt:options>
@@ -48,8 +48,8 @@ xquery version "3.0";
  : before returning a sequence of nodes as shown in the following example:</p>
  :
  : <pre class="ace-static" ace-mode="xquery">
- : import module namespace x = "http://zorba.io/modules/xml";
- : import schema namespace opt = "http://zorba.io/modules/xml-options";
+ : import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
+ : import schema namespace opt = "https://zorba-processor.github.io/zorba/modules/xml-options";
  : x:parse(
  :   "&lt;root>
  :     &lt;from1>Jani1&lt;/from1>
@@ -72,15 +72,15 @@ xquery version "3.0";
  : @project Zorba/Data Converters/XML
  :
  :)
-module namespace x = "http://zorba.io/modules/xml";
-import module namespace schema = "http://zorba.io/modules/schema";
+module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
+import module namespace schema = "https://zorba-processor.github.io/zorba/modules/schema";
 
-import schema namespace opt = "http://zorba.io/modules/xml-options";
+import schema namespace opt = "https://zorba-processor.github.io/zorba/modules/xml-options";
 
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 declare namespace err = "http://www.w3.org/xqt-errors";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 
@@ -200,8 +200,8 @@ declare option ver:module-version "1.0";
  : An example that sets the base-uri of the parsed external entities:
  : </p>
  : <pre class="ace-static" ace-mode="xquery">
- :   import module namespace x = "http://zorba.io/modules/xml";
- :   import schema namespace opt = "http://zorba.io/modules/xml-options";
+ :   import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
+ :   import schema namespace opt = "https://zorba-processor.github.io/zorba/modules/xml-options";
  :   x:parse("&lt;from1>Jani&lt;/from1>&lt;from2>Jani&lt;/from2>&lt;from3>Jani&lt;/from3>",
  :     &lt;opt:options>
  :       &lt;opt:base-uri opt:value="urn:test"/>

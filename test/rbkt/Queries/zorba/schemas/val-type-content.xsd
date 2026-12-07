@@ -1,7 +1,7 @@
 <xs:schema
   xmlns:xs="http://www.w3.org/2001/XMLSchema"
-  targetNamespace="http://zorba.io/test/val-type-content"
-  xmlns="http://zorba.io/test/val-type-content"
+  targetNamespace="https://zorba-processor.github.io/zorba/test/val-type-content"
+  xmlns="https://zorba-processor.github.io/zorba/test/val-type-content"
   elementFormDefault="qualified">
 
   <xs:element name="i" type="IntT"/>

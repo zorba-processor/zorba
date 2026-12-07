@@ -1,4 +1,4 @@
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 (:
  : This query tests if it is possible to have a return type in a function that 

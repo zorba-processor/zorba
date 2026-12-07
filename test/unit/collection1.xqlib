@@ -17,7 +17,7 @@
 
 module namespace mod1 = "http://www.mod1.ch/";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare variable $mod1:coll := xs:QName("mod1:coll");
 

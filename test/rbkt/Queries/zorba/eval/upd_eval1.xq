@@ -1,5 +1,5 @@
 
-import module namespace util = "http://zorba.io/modules/reflection";
+import module namespace util = "https://zorba-processor.github.io/zorba/modules/reflection";
 
 
 declare function local:foo($x) as xs:boolean

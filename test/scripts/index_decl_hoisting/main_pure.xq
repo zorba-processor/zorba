@@ -1,4 +1,4 @@
-import module namespace t = "http://zorba.io/test/index-decl-hoisting" at "module.xqlib";
+import module namespace t = "https://zorba-processor.github.io/zorba/test/index-decl-hoisting" at "module.xqlib";
 
 let $doc := <root>
               <foo id="-1"><boo id="1"/><boo id="2"/></foo>

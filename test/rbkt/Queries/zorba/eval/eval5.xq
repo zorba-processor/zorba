@@ -1,5 +1,5 @@
 
-import module namespace refl = "http://zorba.io/modules/reflection";
+import module namespace refl = "https://zorba-processor.github.io/zorba/modules/reflection";
 
 declare function local:eval($query as xs:string, $someparam as xs:integer) 
 {

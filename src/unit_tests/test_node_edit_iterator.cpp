@@ -58,9 +58,9 @@ enum Kind { CHILDREN, REVERSE, ATTRIBUTES };
 
 char const *const prolog =
   "import module namespace ddl = "
-  "\"http://zorba.io/modules/store/dynamic/collections/ddl\";\n"
+  "\"https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl\";\n"
   "import module namespace dml = "
-  "\"http://zorba.io/modules/store/dynamic/collections/dml\";\n";
+  "\"https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml\";\n";
 
 // Runs a query to its end and returns its first item, if any.
 Item run( string const &body ) {

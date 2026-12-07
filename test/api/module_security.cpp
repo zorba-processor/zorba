@@ -219,11 +219,11 @@ bool not_denied(const Outcome& o)
 const char FILE_NS[] =
   "import module namespace file = \"http://expath.org/ns/file\";\n";
 const char HTTP_NS[] =
-  "import module namespace http = \"http://zorba.io/modules/http-client\";\n";
+  "import module namespace http = \"https://zorba-processor.github.io/zorba/modules/http-client\";\n";
 const char FTP_NS[] =
-  "import module namespace ftp = \"http://zorba.io/modules/ftp-client\";\n";
+  "import module namespace ftp = \"https://zorba-processor.github.io/zorba/modules/ftp-client\";\n";
 const char ZQ_NS[] =
-  "import module namespace zq = \"http://zorba.io/modules/zorba-query\";\n";
+  "import module namespace zq = \"https://zorba-processor.github.io/zorba/modules/zorba-query\";\n";
 const char URI_VAR[] = "declare variable $uri as xs:string external;\n";
 
 
@@ -303,7 +303,7 @@ void test_native_module_list(Zorba* z)
     .addNativeModule("http://expath.org/ns/file");
   CHECK(allowed(run(z, context(z, lFileOnly), lFile), lSep));
   CHECK(failed_with(run(z, context(z, lFileOnly), lZq), "ZXQP0067",
-                    "http://zorba.io/modules/zorba-query"));
+                    "https://zorba-processor.github.io/zorba/modules/zorba-query"));
   CHECK(failed_with(run(z, context(z, lFileOnly), lZq), "ZXQP0067",
                     "NativeModules"));
 
@@ -316,7 +316,7 @@ void test_native_module_list(Zorba* z)
 
   // Both modules listed: both load.
   StaticContext_t lBoth = context(z, SecurityPolicy(lFileOnly)
-      .addNativeModule("http://zorba.io/modules/zorba-query"));
+      .addNativeModule("https://zorba-processor.github.io/zorba/modules/zorba-query"));
   CHECK(allowed(run(z, lBoth, lFile), lSep));
   CHECK(allowed(run(z, lBoth, lZq), "2"));
 
@@ -324,10 +324,10 @@ void test_native_module_list(Zorba* z)
   // cannot load a native module that the caller's policy does not list.
   std::string const lInner = std::string(ZQ_NS) +
     "variable $q := zq:prepare-main-module("
-    "\"import module namespace s = 'http://zorba.io/modules/sleep'; 1\");\n"
+    "\"import module namespace s = 'https://zorba-processor.github.io/zorba/modules/sleep'; 1\");\n"
     "zq:evaluate($q)";
   CHECK(failed_with(run(z, lBoth, lInner), "ZXQP0067",
-                    "http://zorba.io/modules/sleep"));
+                    "https://zorba-processor.github.io/zorba/modules/sleep"));
 
   // Empty list: every native module (backward compatible).
   StaticContext_t lAny = context(z, SecurityPolicy::secure()
@@ -570,9 +570,9 @@ void test_environment(Zorba* z)
 void test_http_uri_resolution(Zorba* z)
 {
   Item const lDisable = z->getItemFactory()->createQName(
-      "http://zorba.io/options/features", "", "disable");
+      "https://zorba-processor.github.io/zorba/options/features", "", "disable");
   Item const lEnable = z->getItemFactory()->createQName(
-      "http://zorba.io/options/features", "", "enable");
+      "https://zorba-processor.github.io/zorba/options/features", "", "enable");
 
   StaticContext_t sctx = context(z, SecurityPolicy::unrestricted());
   CHECK(sctx->getSecurityPolicy().allows(Capability::RemoteImport));
@@ -604,7 +604,7 @@ void test_http_uri_resolution(Zorba* z)
 
   // Queries cannot set it.
   CHECK(failed_with(run(z, context(z, SecurityPolicy::unrestricted()),
-      "declare namespace op = \"http://zorba.io/options/features\";\n"
+      "declare namespace op = \"https://zorba-processor.github.io/zorba/options/features\";\n"
       "declare option op:disable \"http-uri-resolution\";\n1"), "ZXQP0061"));
 }
 

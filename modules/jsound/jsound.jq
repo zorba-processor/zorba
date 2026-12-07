@@ -26,7 +26,7 @@ module namespace jsd = "http://jsound.io/modules/jsound";
 
 declare namespace jse = "http://jsound.io/errors";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (:===========================================================================:)

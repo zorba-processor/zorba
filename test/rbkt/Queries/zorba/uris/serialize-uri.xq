@@ -1,4 +1,4 @@
-import module namespace uri = "http://zorba.io/modules/uri";
+import module namespace uri = "https://zorba-processor.github.io/zorba/modules/uri";
 
 let $xml-uri-test := fn:doc("uri-source.xml")//uri-element
 

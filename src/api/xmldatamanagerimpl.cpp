@@ -160,8 +160,8 @@ CollectionManager* XmlDataManagerImpl::getCollectionManager() const
         theContext,
         theFactory,
         theDiagnosticHandler,
-        "http://zorba.io/modules/store/dynamic/collections/ddl",
-        "http://zorba.io/modules/store/dynamic/collections/dml");
+        "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl",
+        "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml");
   }
   return theColManager;
 }
@@ -178,8 +178,8 @@ CollectionManager* XmlDataManagerImpl::getW3CCollectionManager() const
         theContext,
         theFactory,
         theDiagnosticHandler,
-        "http://zorba.io/modules/store/dynamic/collections/w3c/ddl",
-        "http://zorba.io/modules/store/dynamic/collections/w3c/dml");
+        "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/ddl",
+        "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/dml");
   }
   return theW3CColManager;
 }

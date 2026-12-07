@@ -17,7 +17,7 @@
 <!--
 /*******************************************************************************
   This file describes the implementation of module:
-  module namespace schema = "http://zorba.io/modules/schema";
+  module namespace schema = "https://zorba-processor.github.io/zorba/modules/schema";
   modules/com/zorba-xquery/www/modules/schema.xq
 ********************************************************************************/
 -->

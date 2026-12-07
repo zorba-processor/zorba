@@ -12,23 +12,23 @@
                      define="XQUERY_MATH_FN_NS"
                      prefix="math"/>
 
-    <zorba:namespace uri="http://zorba.io/modules/math"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/math"
                      define="ZORBA_MATH_FN_NS"
                      prefix="fn-zorba-math"/>
 
-    <zorba:namespace uri="http://zorba.io/modules/base64"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/base64"
                      define="ZORBA_BASE64_FN_NS"
                      prefix="fn-zorba-base64"/>
 
-    <zorba:namespace uri="http://zorba.io/modules/reference"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/reference"
                      define="ZORBA_REF_FN_NS"
                      prefix="fn-reference"/>
 
-    <zorba:namespace uri="http://zorba.io/modules/node-position"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/node-position"
                      define="ZORBA_NODEPOS_FN_NS"
                      prefix="fn-zorba-pos"/>
 
-    <zorba:namespace uri="http://zorba.io/modules/schema"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/schema"
                      define="ZORBA_SCHEMA_FN_NS"
                      prefix="fn-zorba-schema"/>
 
@@ -37,91 +37,91 @@
                      prefix="fn-jsoniq"/>
 
     <zorba:namespace
-      uri="http://zorba.io/modules/store/documents"
+      uri="https://zorba-processor.github.io/zorba/modules/store/documents"
       prefix="zorba-store-documents"/>
 
     <zorba:namespace
-      uri="http://zorba.io/modules/store/dynamic/collections/ddl"
+      uri="https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl"
       prefix="zorba-store-dynamic-collections-ddl"/>
 
     <zorba:namespace
-      uri="http://zorba.io/modules/store/dynamic/collections/dml"
+      uri="https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml"
       prefix="zorba-store-dynamic-collections-dml"/>
 
     <zorba:namespace
-      uri="http://zorba.io/modules/store/static/collections/ddl"
+      uri="https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl"
       prefix="zorba-store-static-collections-ddl"/>
 
     <zorba:namespace
-      uri="http://zorba.io/modules/store/static/collections/dml"
+      uri="https://zorba-processor.github.io/zorba/modules/store/static/collections/dml"
       prefix="zorba-store-static-collections-dml"/>
 
     <zorba:namespace
-      uri="http://zorba.io/modules/store/static/indexes/ddl"
+      uri="https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl"
       prefix="zorba-store-indexes-static-ddl"/>
 
     <zorba:namespace
-      uri="http://zorba.io/modules/store/static/indexes/dml"
+      uri="https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml"
       prefix="zorba-store-indexes-static-dml"/>
 
     <zorba:namespace
-      uri="http://zorba.io/modules/store/static/integrity-constraints/ddl"
+      uri="https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/ddl"
       prefix="zorba-store-static-integrity-constraints-ddl"/>
 
     <zorba:namespace
-      uri="http://zorba.io/modules/store/static/integrity-constraints/dml"
+      uri="https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/dml"
       prefix="zorba-store-static-integrity-constraints-dml"/>
 
     <zorba:namespace
-      uri="http://zorba.io/modules/unordered-maps"
+      uri="https://zorba-processor.github.io/zorba/modules/unordered-maps"
       prefix="zorba-store-unordered-maps"/>
 
     <zorba:namespace
-      uri="http://zorba.io/modules/full-text"
+      uri="https://zorba-processor.github.io/zorba/modules/full-text"
       define="ZORBA_FULL_TEXT_FN_NS"
       prefix="full-text"/>
 
     <zorba:namespace
-      uri="http://zorba.io/modules/datetime"
+      uri="https://zorba-processor.github.io/zorba/modules/datetime"
       define="ZORBA_DATETIME_FN_NS"
       prefix="fn-zorba-dateTime"/>
 
-    <zorba:namespace uri="http://zorba.io/modules/xqdoc"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/xqdoc"
                      define="ZORBA_XQDOC_FN_NS"
                      prefix="fn-zorba-xqdoc"/>
 
-    <zorba:namespace uri="http://zorba.io/modules/random"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/random"
                      define="ZORBA_RANDOM_FN_NS"
                      prefix="fn-zorba-random"/>
 
-    <zorba:namespace uri="http://zorba.io/modules/sctx"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/sctx"
                      define="ZORBA_SCTX_FN_NS" 
                      prefix="fn-zorba-sctx"/>
-    <zorba:namespace uri="http://zorba.io/modules/dctx"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/dctx"
                      define="ZORBA_DCTX_FN_NS" 
                      prefix="fn-zorba-dctx"/>
 
-    <zorba:namespace uri="http://zorba.io/modules/reflection"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/reflection"
                      define="ZORBA_REFLECTION_FN_NS"
                      prefix="fn-zorba-reflection"/>
 
-    <zorba:namespace uri="http://zorba.io/util-functions"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/util-functions"
                       define="ZORBA_UTIL_FN_NS"
                       prefix="fn-zorba-util"/>
 
-    <zorba:namespace uri="http://zorba.io/modules/string"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/string"
                      define="ZORBA_STRING_FN_NS"
                      prefix="fn-zorba-string"/>
 
-    <zorba:namespace uri="http://zorba.io/modules/uri"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/uri"
                      define="ZORBA_URI_FN_NS"
                      prefix="fn-zorba-uri"/>
 
-    <zorba:namespace uri="http://zorba.io/modules/json-csv"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/json-csv"
                      define="ZORBA_JSON_CSV_FN_NS"
                      prefix="fn-zorba-csv"/>
 
-    <zorba:namespace uri="http://zorba.io/modules/json-xml"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/json-xml"
                      define="ZORBA_JSON_XML_FN_NS"
                      prefix="fn-zorba-json"/>
 
@@ -129,31 +129,31 @@
                      define="ZORBA_JSOUND_FN_NS"
                      prefix="fn-zorba-jsound"/>
 
-    <zorba:namespace uri="http://zorba.io/modules/fetch"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/fetch"
                      define="ZORBA_FETCH_FN_NS"
                      prefix="fn-zorba-fetch"/>
                      
-    <zorba:namespace uri="http://zorba.io/modules/node"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/node"
                      define="ZORBA_NODE_FN_NS"
                      prefix="fn-zorba-node"/>
 
-    <zorba:namespace uri="http://zorba.io/modules/item"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/item"
                      define="ZORBA_ITEM_FN_NS"
                      prefix="fn-zorba-item"/>
 
-    <zorba:namespace uri="http://zorba.io/modules/sequence"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/sequence"
                      define="ZORBA_SEQ_FN_NS"
                      prefix="fn-zorba-seq"/>
 
-    <zorba:namespace uri="http://zorba.io/modules/xml"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/modules/xml"
                      define="ZORBA_XML_FN_NS"
                      prefix="fn-zorba-xml"/>
 
-    <zorba:namespace uri="http://zorba.io/internal/xquery-ops"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/internal/xquery-ops"
                      define="XQUERY_OP_NS"
                      prefix="op"/>
 
-    <zorba:namespace uri="http://zorba.io/internal/zorba-ops"
+    <zorba:namespace uri="https://zorba-processor.github.io/zorba/internal/zorba-ops"
                      define="ZORBA_OP_NS"
                      prefix="op-zorba"/>
 

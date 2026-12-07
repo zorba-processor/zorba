@@ -18,7 +18,7 @@ xquery version "3.0";
 
 (:~
  : The document cache hook of the directory module
- : (<code>http://zorba.io/modules/directory</code>).
+ : (<code>https://zorba-processor.github.io/zorba/modules/directory</code>).
  : <p/>
  : The directory module asks <code>dc:get</code> for the record of a
  : document before it reads and parses the file itself. This implementation
@@ -32,10 +32,10 @@ xquery version "3.0";
  : @author Zorba contributors
  : @project Zorba/Data Converters/Directory
  :)
-module namespace dc = "http://zorba.io/modules/directory-cache";
+module namespace dc = "https://zorba-processor.github.io/zorba/modules/directory-cache";
 
-declare namespace an = "http://zorba.io/annotations";
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (:~

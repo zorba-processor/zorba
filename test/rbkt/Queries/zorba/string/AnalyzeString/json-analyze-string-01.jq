@@ -1,3 +1,3 @@
-import module namespace s = "http://zorba.io/modules/string";
+import module namespace s = "https://zorba-processor.github.io/zorba/modules/string";
 
 s:analyze-string( "aba", "b" )

@@ -484,7 +484,7 @@ void populate_context_strings(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, op_substring_int,
-        (createQName("http://zorba.io/internal/xquery-ops","","substring_int"), 
+        (createQName("https://zorba-processor.github.io/zorba/internal/xquery-ops","","substring_int"), 
         GENV_TYPESYSTEM.STRING_TYPE_QUESTION, 
         GENV_TYPESYSTEM.INTEGER_TYPE_ONE, 
         GENV_TYPESYSTEM.STRING_TYPE_ONE),
@@ -497,7 +497,7 @@ void populate_context_strings(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, op_substring_int,
-        (createQName("http://zorba.io/internal/xquery-ops","","substring_int"), 
+        (createQName("https://zorba-processor.github.io/zorba/internal/xquery-ops","","substring_int"), 
         GENV_TYPESYSTEM.STRING_TYPE_QUESTION, 
         GENV_TYPESYSTEM.INTEGER_TYPE_ONE, 
         GENV_TYPESYSTEM.INTEGER_TYPE_ONE, 
@@ -874,7 +874,7 @@ void populate_context_strings(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_string_analyze_string,
-        (createQName("http://zorba.io/modules/string","","analyze-string"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/string","","analyze-string"), 
         GENV_TYPESYSTEM.STRING_TYPE_QUESTION, 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.JSON_ARRAY_TYPE_ONE),
@@ -887,7 +887,7 @@ void populate_context_strings(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_string_analyze_string,
-        (createQName("http://zorba.io/modules/string","","analyze-string"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/string","","analyze-string"), 
         GENV_TYPESYSTEM.STRING_TYPE_QUESTION, 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
@@ -901,7 +901,7 @@ void populate_context_strings(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_string_materialize,
-        (createQName("http://zorba.io/modules/string","","materialize"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/string","","materialize"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.STRING_TYPE_ONE),
         FunctionConsts::FN_ZORBA_STRING_MATERIALIZE_1);
@@ -913,7 +913,7 @@ void populate_context_strings(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_string_is_streamable,
-        (createQName("http://zorba.io/modules/string","","is-streamable"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/string","","is-streamable"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.BOOLEAN_TYPE_ONE),
         FunctionConsts::FN_ZORBA_STRING_IS_STREAMABLE_1);
@@ -925,7 +925,7 @@ void populate_context_strings(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_string_is_seekable,
-        (createQName("http://zorba.io/modules/string","","is-seekable"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/string","","is-seekable"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.BOOLEAN_TYPE_ONE),
         FunctionConsts::FN_ZORBA_STRING_IS_SEEKABLE_1);
@@ -937,7 +937,7 @@ void populate_context_strings(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_string_split,
-        (createQName("http://zorba.io/modules/string","","split"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/string","","split"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.STRING_TYPE_STAR),

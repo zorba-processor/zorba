@@ -3865,7 +3865,7 @@
       <comment>
         This warning is reported if the declaration of a function, variable,
         collection, or index contains an annotation that is not in the
-        http://zorba.io/annotations namespace and Zorba doesn't know how to
+        https://zorba-processor.github.io/zorba/annotations namespace and Zorba doesn't know how to
         handle.
       </comment>
       <value>"$1": unknown or unsupported annotation</value>

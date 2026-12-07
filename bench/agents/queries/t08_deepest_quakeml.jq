@@ -1,6 +1,6 @@
 (: Ground truth of t08_deepest_quakeml (see tasks/tasks.json). QuakeML
  : depths are in metres. :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 declare namespace q = "http://quakeml.org/xmlns/bed/1.2";
 declare namespace catalog = "http://anss.org/xmlns/catalog/0.1";
 

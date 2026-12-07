@@ -147,7 +147,7 @@ char const* get_help_msg() {
       "Add the given collation and set the value of the default collation in the static context to the given collation.\n\n"
 
     HELP_OPT( "--directory <dir>" )
-      "Query the documents under the given directory: the query runs under the secure policy (see --secure) with only file-read, restricted to <dir>, and native-modules, restricted to the file module (http://expath.org/ns/file), allowed; the variable $dir:root of the directory module (http://zorba.io/modules/directory) is bound to <dir>; and the result is serialized as JSON, one item per line (method=json, item-separator newline; -z overrides). Cannot be combined with --allow, --read-path, --write-path, --network-prefix or --private-addresses allow; --deny and the limits apply.\n\n"
+      "Query the documents under the given directory: the query runs under the secure policy (see --secure) with only file-read, restricted to <dir>, and native-modules, restricted to the file module (http://expath.org/ns/file), allowed; the variable $dir:root of the directory module (https://zorba-processor.github.io/zorba/modules/directory) is bound to <dir>; and the result is serialized as JSON, one item per line (method=json, item-separator newline; -z overrides). Cannot be combined with --allow, --read-path, --write-path, --network-prefix or --private-addresses allow; --deny and the limits apply.\n\n"
 
     HELP_OPT( "--disable-http-resolution" )
       "Do not import modules or schemas over the network. Same as --deny remote-import.\n\n"
@@ -255,7 +255,7 @@ char const* get_help_msg() {
       "Optimization level for the query compiler, default: 1. O0, O1 and O2 are the same as 0, 1 and 2. Any other value is an error. Level 2 is the same as level 1: it adds no optimization.\n\n"
 
     HELP_OPT( "--option <option>=<value>" )
-      "Set an XQuery option in the static context. The QName of the option is passed as a string in the notation by James Clark (i.e. {namespace}localname). For example, --option {http://zorba.io/}option=value\n\n"
+      "Set an XQuery option in the static context. The QName of the option is passed as a string in the notation by James Clark (i.e. {namespace}localname). For example, --option {https://zorba-processor.github.io/zorba/}option=value\n\n"
 
     HELP_OPT( "--ordering-mode {ordered|unordered}" )
       "Set the ordering mode in the static context.\n\n"

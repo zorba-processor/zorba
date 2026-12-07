@@ -1,5 +1,5 @@
 xquery version "3.0";
-import module namespace httpc = "http://zorba.io/modules/http-client";
+import module namespace httpc = "https://zorba-processor.github.io/zorba/modules/http-client";
 import module namespace libjn = "http://jsoniq.org/function-library";
 
 declare namespace http = "http://expath.org/ns/http-client";

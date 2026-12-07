@@ -1,9 +1,9 @@
-import module namespace parse-xml = "http://zorba.io/modules/xml";
-import schema namespace opt = "http://zorba.io/modules/xml-options";
-import module namespace fetch = "http://zorba.io/modules/fetch";
+import module namespace parse-xml = "https://zorba-processor.github.io/zorba/modules/xml";
+import schema namespace opt = "https://zorba-processor.github.io/zorba/modules/xml-options";
+import module namespace fetch = "https://zorba-processor.github.io/zorba/modules/fetch";
 
-declare namespace an = "http://zorba.io/annotations";
-declare namespace ext = "http://zorba.io/extensions";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace ext = "https://zorba-processor.github.io/zorba/extensions";
 
 declare variable $file external;
 

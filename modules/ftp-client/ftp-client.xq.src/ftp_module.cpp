@@ -55,7 +55,7 @@ ItemFactory* module::getItemFactory() const {
 }
 
 String module::getURI() const {
-  static String const uri( "http://zorba.io/modules/ftp-client" );
+  static String const uri( "https://zorba-processor.github.io/zorba/modules/ftp-client" );
   return uri;
 }
 

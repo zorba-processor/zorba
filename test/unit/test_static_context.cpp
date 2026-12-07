@@ -73,7 +73,7 @@ sctx_test_2(Zorba* const zorba)
 
   try
   {
-    Item lFetched = lSctx->fetch("http://zorba.io/modules/fetch", "MODULE");
+    Item lFetched = lSctx->fetch("https://zorba-processor.github.io/zorba/modules/fetch", "MODULE");
 
     return !lFetched.isNull();
   }
@@ -128,7 +128,7 @@ sctx_test_4(Zorba* const zorba)
 
   try
   {
-    Item lFetched = lSctx->fetchBinary("http://zorba.io/modules/fetch", "MODULE");
+    Item lFetched = lSctx->fetchBinary("https://zorba-processor.github.io/zorba/modules/fetch", "MODULE");
 
     size_t s;
     return !lFetched.isNull() && lFetched.getBase64BinaryValue(s);
@@ -149,16 +149,16 @@ sctx_test_5(Zorba* zorba)
 
   queryString1
     << "import module namespace ddl = "
-    << "\"http://zorba.io/modules/store/dynamic/collections/ddl\";"
+    << "\"https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl\";"
     << std::endl
     << "ddl:create(xs:QName(\"coll1\"));"
     << std::endl;
 
   queryString2
     << "import module namespace ddl = "
-    << "\"http://zorba.io/modules/store/dynamic/collections/ddl\";"
+    << "\"https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl\";"
     << "import module namespace dml = "
-    << "\"http://zorba.io/modules/store/dynamic/collections/dml\";"
+    << "\"https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml\";"
     << std::endl
     << "ddl:create(xs:QName(\"coll1\"), <a/>);"
     << "count(dml:collection(xs:QName(\"coll1\")))"
@@ -167,7 +167,7 @@ sctx_test_5(Zorba* zorba)
   ItemFactory* factory = zorba->getItemFactory();
 
   Item fname = factory->
-  createQName("http://zorba.io/modules/store/dynamic/collections/ddl", 
+  createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl", 
               "create");
 
   try

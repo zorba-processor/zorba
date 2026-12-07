@@ -1,4 +1,4 @@
-import module namespace seq = "http://zorba.io/modules/sequence";
+import module namespace seq = "https://zorba-processor.github.io/zorba/modules/sequence";
 
 let $s1 := (1, 1, 2, 3)
 let $s2 := (2, 3, 3, 4, 4)

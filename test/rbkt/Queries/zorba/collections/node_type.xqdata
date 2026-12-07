@@ -1,6 +1,6 @@
 module namespace ns = "http://example.org/datamodule/";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 import schema namespace s = "http://www.zorba-xquery.org/schema" at "node_type.xsd";
 

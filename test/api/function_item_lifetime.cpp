@@ -340,7 +340,7 @@ void test_prolog_variable(Zorba* z)
 void test_eval(Zorba* z)
 {
   std::vector<Item> lItems = run(z,
-      "import module namespace refl = 'http://zorba.io/modules/reflection';\n"
+      "import module namespace refl = 'https://zorba-processor.github.io/zorba/modules/reflection';\n"
       "for $i in 1 to 3\n"
       "return refl:eval(concat('function($x) { $x + ', $i, ' }'))");
   CHECK(lItems.size() == 3);
@@ -400,7 +400,7 @@ void test_creator_globals(Zorba* z)
 void test_cached_function_items(Zorba* z)
 {
   CHECK_EQ(to_string(run(z,
-      "declare namespace an = 'http://zorba.io/annotations';\n"
+      "declare namespace an = 'https://zorba-processor.github.io/zorba/annotations';\n"
       "declare %an:cache function local:mk($n as xs:integer) {\n"
       "  function() { $n }\n"
       "};\n"
@@ -412,7 +412,7 @@ void test_cached_function_items(Zorba* z)
       "local:call(function() { 7 })")), "1 1 20 20 7");
 
   Item lF = function_item(z,
-      "declare namespace an = 'http://zorba.io/annotations';\n"
+      "declare namespace an = 'https://zorba-processor.github.io/zorba/annotations';\n"
       "declare %an:cache function local:mk($n as xs:integer) {\n"
       "  function($x) { $x + $n }\n"
       "};\n"
@@ -451,7 +451,7 @@ void test_load_prolog_diagnostics(Zorba* z)
   StaticContext_t lSctx = z->createStaticContext();
   Zorba_CompilerHints_t lHints;
   lSctx->loadProlog(
-      "declare namespace an = 'http://zorba.io/annotations';\n"
+      "declare namespace an = 'https://zorba-processor.github.io/zorba/annotations';\n"
       "declare %an:cache %an:nondeterministic function local:g() { 1 };\n"
       "declare function local:f() { local:g() + 1 };\n",
       lHints);

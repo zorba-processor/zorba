@@ -1,7 +1,7 @@
 (: The positions and messages fn:parse-xml reports for a document, which the
    fragment tests of this directory match. For an element left open only the
    position: libxml2 2.9 words that error as extra content at the end. :)
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 declare function local:error($input as xs:string, $message as xs:boolean)

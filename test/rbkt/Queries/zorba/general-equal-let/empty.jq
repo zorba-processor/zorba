@@ -1,7 +1,7 @@
 (: General = against a LET var with an empty side: an empty probe (a missing
    key) or an empty var is false, and the other side is not compared, so a
    var of items that the probe could not be compared with raises nothing. :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %an:nondeterministic function local:events()
 {

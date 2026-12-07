@@ -1,4 +1,4 @@
-import module namespace map = "http://zorba.io/modules/unordered-maps";
+import module namespace map = "https://zorba-processor.github.io/zorba/modules/unordered-maps";
 
 
 let $name := "first"

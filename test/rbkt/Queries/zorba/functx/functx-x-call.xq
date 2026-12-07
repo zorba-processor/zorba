@@ -19,7 +19,7 @@ import module namespace f9 = "http://test.example.com/compile-time/functx-x-9"
 import module namespace f10 = "http://test.example.com/compile-time/functx-x-10"
     at "functx-x-10.xqlib";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 f1:t(),
 f2:t(),

@@ -16,8 +16,8 @@
 -->
 
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-  targetNamespace="http://zorba.io/modules/xqdoc-options"
-  xmlns="http://zorba.io/modules/xqdoc-options"
+  targetNamespace="https://zorba-processor.github.io/zorba/modules/xqdoc-options"
+  xmlns="https://zorba-processor.github.io/zorba/modules/xqdoc-options"
   elementFormDefault="qualified"
   attributeFormDefault="unqualified">
 

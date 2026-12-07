@@ -21,20 +21,20 @@ xquery version "3.0";
  : and updatable collections.
  : <p/>
  : Please refer to our documentation for
- : <a href="http://zorba.io/documentation/latest/zorba/architecture/data_lifecycle">more information</a>
+ : <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/data_lifecycle">more information</a>
  : about the lifecycle management and the manipulation of such collections.
  :
- : @see <a href="http://zorba.io/documentation/latest/zorba/architecture/data_lifecycle">Data Lifecycle</a>
- : @see http://zorba.io/modules/latest/zorba.io/modules/store/dynamic/collections/dml
- : @see http://zorba.io/modules/latest/zorba.io/errors
+ : @see <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/data_lifecycle">Data Lifecycle</a>
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/modules/store/dynamic/collections/dml
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/errors
  :
  : @author Matthias Brantner, David Graf, Till Westmann, Markos Zaharioudakis
  : @project Zorba/Data Store/Collections/Dynamic Data Definition
  :)
-module namespace ddl = "http://zorba.io/modules/store/dynamic/collections/ddl";
+module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl";
 
-declare namespace zerr = "http://zorba.io/errors";
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "2.0";
 
 (:===========================================================================:)

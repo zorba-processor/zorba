@@ -2,10 +2,10 @@ import module namespace coll =
 "http://test.example.com/rbkt/collections" at "pos_pred14.xqlib";
 
 import module namespace ddl = 
-"http://zorba.io/modules/store/static/collections/ddl";
+"https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
 
 import module namespace dml = 
-"http://zorba.io/modules/store/static/collections/dml";
+"https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
 ddl:create($coll:data);
 

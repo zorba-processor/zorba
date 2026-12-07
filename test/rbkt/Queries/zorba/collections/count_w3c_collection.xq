@@ -1,7 +1,7 @@
 import module namespace ddl =
-    "http://zorba.io/modules/store/dynamic/collections/w3c/ddl";
+    "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/ddl";
 
-declare variable $coll := "http://zorba.io/collection";
+declare variable $coll := "https://zorba-processor.github.io/zorba/collection";
 
 ddl:create($coll);
 

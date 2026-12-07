@@ -58,10 +58,10 @@ int theFailures = 0;
     }                                                                    \
   } while (0)
 
-const char MODULE_NS[] = "http://zorba.io/test/invoke-module-globals";
+const char MODULE_NS[] = "https://zorba-processor.github.io/zorba/test/invoke-module-globals";
 
 const char MODULE_SRC[] =
-  "module namespace m = 'http://zorba.io/test/invoke-module-globals';\n"
+  "module namespace m = 'https://zorba-processor.github.io/zorba/test/invoke-module-globals';\n"
   "declare variable $m:base := 'hello';\n"
   "declare variable $m:derived := concat($m:base, '-world');\n"
   "declare variable $m:count := count((1, 2, 3));\n"

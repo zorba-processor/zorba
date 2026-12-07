@@ -3,9 +3,9 @@
   checks its code and the text of its description. A case prints "ok", or
   the code and description it got.
 :)
-import module namespace zq = "http://zorba.io/modules/zorba-query";
+import module namespace zq = "https://zorba-processor.github.io/zorba/modules/zorba-query";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 declare function local:check(

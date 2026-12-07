@@ -35,7 +35,7 @@ const unsigned CALLS = 50;
 
 const char PROLOG[] =
   "declare namespace p = 'urn:p';\n"
-  "declare namespace an = 'http://zorba.io/annotations';\n"
+  "declare namespace an = 'https://zorba-processor.github.io/zorba/annotations';\n"
   "declare %an:cache function p:c($x as xs:integer) as xs:integer\n"
   "{ $x * 2 };\n"
   "declare %an:strictlydeterministic function p:s($x as xs:integer)\n"

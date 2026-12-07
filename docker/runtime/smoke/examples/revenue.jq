@@ -1,4 +1,4 @@
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 
 for $o in dir:documents($dir:root, "xml")("content")//order
 let $customer := string($o/@customer)

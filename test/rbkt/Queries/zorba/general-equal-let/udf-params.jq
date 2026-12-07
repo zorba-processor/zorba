@@ -4,7 +4,7 @@
    errors of the nested loop over the pairs. A new binding of the caller's
    variable (an outer for, a function called with another argument) is
    compared anew. :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 declare %an:nondeterministic function local:strings() { "a", "b", "c", "a" };

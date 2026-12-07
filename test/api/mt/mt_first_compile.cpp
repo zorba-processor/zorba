@@ -36,7 +36,7 @@ namespace {
 
 const unsigned ROUNDS = 20;
 
-const char PRIMARY[] = "http://zorba.io/collations/PRIMARY/en/US";
+const char PRIMARY[] = "https://zorba-processor.github.io/zorba/collations/PRIMARY/en/US";
 
 std::string join_query(unsigned n)
 {

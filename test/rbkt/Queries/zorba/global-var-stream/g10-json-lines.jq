@@ -1,6 +1,6 @@
 jsoniq version "1.0";
 (: Events of a JSON lines string in a global variable, grouped. :)
-declare namespace opt = "http://zorba.io/options/optimizer";
+declare namespace opt = "https://zorba-processor.github.io/zorba/options/optimizer";
 declare option opt:enable "for-serialization-only";
 declare variable $lines := "{ \"service\" : \"a\", \"ms\" : 3 }
 { \"service\" : \"b\", \"ms\" : 5 }

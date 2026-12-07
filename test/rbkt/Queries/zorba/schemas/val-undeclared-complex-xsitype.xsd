@@ -1,7 +1,7 @@
 <xs:schema
   xmlns:xs="http://www.w3.org/2001/XMLSchema"
-  targetNamespace="http://zorba.io/test/val-undeclared-complex-xsitype"
-  xmlns="http://zorba.io/test/val-undeclared-complex-xsitype"
+  targetNamespace="https://zorba-processor.github.io/zorba/test/val-undeclared-complex-xsitype"
+  xmlns="https://zorba-processor.github.io/zorba/test/val-undeclared-complex-xsitype"
   elementFormDefault="qualified">
 
   <xs:complexType name="pair">

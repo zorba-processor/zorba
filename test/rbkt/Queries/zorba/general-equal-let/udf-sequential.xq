@@ -1,7 +1,7 @@
 (: A sequential function whose parameter is a global variable that the body
    assigns before it compares the parameter: the parameter keeps the value
    the variable had at the call. :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare variable $global := ("a", "b");
 

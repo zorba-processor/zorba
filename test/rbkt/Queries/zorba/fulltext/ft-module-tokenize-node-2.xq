@@ -1,6 +1,6 @@
 jsoniq version "1.0";
 
-import module namespace ft = "http://zorba.io/modules/full-text";
+import module namespace ft = "https://zorba-processor.github.io/zorba/modules/full-text";
 
 let $doc := <msg xml:lang="es">hola, mundo</msg>
 let $tokens := ft:tokenize-node( $doc )

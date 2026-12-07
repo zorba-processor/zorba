@@ -1,6 +1,6 @@
-import module namespace dctx = "http://zorba.io/modules/dctx";
-import module namespace debug = "http://zorba.io/modules/util-tests";
-declare namespace an = "http://zorba.io/annotations";
+import module namespace dctx = "https://zorba-processor.github.io/zorba/modules/dctx";
+import module namespace debug = "https://zorba-processor.github.io/zorba/modules/util-tests";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %an:strictlydeterministic function local:test-02-cache($arg)
 {

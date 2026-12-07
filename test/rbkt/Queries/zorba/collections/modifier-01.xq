@@ -1,8 +1,8 @@
-import module namespace ddl = "http://zorba.io/modules/store/static/collections/ddl";
-import module namespace dml = "http://zorba.io/modules/store/static/collections/dml";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 import module namespace ns = "http://example.org/datamodule/" at "modifier-01.xqdata";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 declare %ann:sequential function local:ddl() {

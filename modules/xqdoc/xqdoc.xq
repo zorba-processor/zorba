@@ -58,19 +58,19 @@ xquery version "3.0";
  : @project Zorba/XQDoc/XQDoc Core
  :
  :)
-module namespace xqd = "http://zorba.io/modules/xqdoc";
+module namespace xqd = "https://zorba-processor.github.io/zorba/modules/xqdoc";
 
-import module namespace fetch = "http://zorba.io/modules/fetch";
-import module namespace schema = "http://zorba.io/modules/schema";
+import module namespace fetch = "https://zorba-processor.github.io/zorba/modules/fetch";
+import module namespace schema = "https://zorba-processor.github.io/zorba/modules/schema";
 
 import schema namespace opt =
-  "http://zorba.io/modules/xqdoc-options";
+  "https://zorba-processor.github.io/zorba/modules/xqdoc-options";
 
-declare namespace an = "http://zorba.io/annotations";
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 
 declare option ver:module-version "2.0";
 
@@ -81,7 +81,7 @@ declare option ver:module-version "2.0";
  : @param $module-uri The URL of the module for which to
  :        generate XQDoc.
  : @return An element according to the xqdoc schema
- :  (<tt>http://zorba.io/modules/xqdoc.xsd</tt>).
+ :  (<tt>https://zorba-processor.github.io/zorba/modules/xqdoc.xsd</tt>).
  : @error zerr::ZXQD0002 if the xqdoc comments in the
  :  module contain invalid XML
  : @deprecated please use the fetch:content#1 and xqd:xqdoc-content#1 function
@@ -108,14 +108,14 @@ declare %an:nondeterministic function xqd:xqdoc(
  :        generate XQDoc.
  : @param $options XQDoc generation options, e.g.:
  : <pre>
- : &lt;enable xmlns="http://zorba.io/modules/xqdoc-options"
+ : &lt;enable xmlns="https://zorba-processor.github.io/zorba/modules/xqdoc-options"
  :   comments="true"
  :   functions="true"
  :   indexes="true"
  : /&gt;
  : </pre>
  : @return An element according to the xqdoc schema
- :  (<tt>http://zorba.io/modules/xqdoc.xsd</tt>).
+ :  (<tt>https://zorba-processor.github.io/zorba/modules/xqdoc.xsd</tt>).
  : @error zerr::ZXQD0002 if the xqdoc comments in the
  :  module contain invalid XML
  : @deprecated please use the fetch:content#1 and xqd:xqdoc-content#2 function
@@ -146,7 +146,7 @@ declare %private function xqd:xqdoc-content-impl(
  : @param $module The module (as string) for which to generate
  :  the XQDoc documentation.
  : @return An element according to the xqdoc schema
- :  (<tt>http://zorba.io/modules/xqdoc.xsd</tt>).
+ :  (<tt>https://zorba-processor.github.io/zorba/modules/xqdoc.xsd</tt>).
  : @error zerr::ZXQD0002 if the xqdoc comments in the
  :  module contain invalid XML
  :)
@@ -172,14 +172,14 @@ declare function xqd:xqdoc-content(
  :  the XQDoc documentation.
  : @param $options XQDoc generation options, e.g.:
  : <pre>
- : &lt;enable xmlns="http://zorba.io/modules/xqdoc-options"
+ : &lt;enable xmlns="https://zorba-processor.github.io/zorba/modules/xqdoc-options"
  :   comments="true"
  :   functions="true"
  :   indexes="true"
  : &gt;
  : </pre>
  : @return An element according to the xqdoc schema
- :  (<tt>http://zorba.io/modules/xqdoc.xsd</tt>).
+ :  (<tt>https://zorba-processor.github.io/zorba/modules/xqdoc.xsd</tt>).
  : @error zerr::ZXQD0002 if the xqdoc comments in the
  :  module contain invalid XML
  :)

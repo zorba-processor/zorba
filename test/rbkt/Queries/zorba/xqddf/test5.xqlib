@@ -2,11 +2,11 @@ module namespace guestbook = "http://test.example.com/guestbook";
 
 import module namespace functx = "http://www.functx.com";
 
-import module namespace db = "http://zorba.io/modules/store/static/collections/dml";
+import module namespace db = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
-import module namespace idx = "http://zorba.io/modules/store/static/indexes/dml";
+import module namespace idx = "https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare collection guestbook:entries as node()*;
 

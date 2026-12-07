@@ -211,10 +211,10 @@ main(int argc, char** argv)
 
       zorba::Item lEnable
         = engine->getItemFactory()->createQName(
-            "http://zorba.io/options/features", "", "enable");
+            "https://zorba-processor.github.io/zorba/options/features", "", "enable");
       zorba::Item lDisable
         = engine->getItemFactory()->createQName(
-            "http://zorba.io/options/features", "", "disable");
+            "https://zorba-processor.github.io/zorba/options/features", "", "disable");
       lContext->declareOption(lDisable, "scripting");
     }
 

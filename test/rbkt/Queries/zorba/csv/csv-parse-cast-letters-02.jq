@@ -1,7 +1,7 @@
 (: With cast-letter-booleans false, unquoted T/Y/F/N (and single letters in
  : general) stay strings, while true/false words, numbers and null are still
  : cast. The default is unchanged. :)
-import module namespace csv = "http://zorba.io/modules/json-csv";
+import module namespace csv = "https://zorba-processor.github.io/zorba/modules/json-csv";
 import module namespace jn = "http://jsoniq.org/functions";
 
 string-join(

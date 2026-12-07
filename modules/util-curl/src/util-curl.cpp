@@ -38,7 +38,7 @@ ExternalFunction* module::getExternalFunction( String const& ) {
 }
 
 String module::getURI() const {
-  return "http://zorba.io/modules/util-curl";
+  return "https://zorba-processor.github.io/zorba/modules/util-curl";
 }
 
 ///////////////////////////////////////////////////////////////////////////////

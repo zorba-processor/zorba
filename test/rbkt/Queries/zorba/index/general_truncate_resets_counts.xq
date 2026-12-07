@@ -2,16 +2,16 @@ import module namespace m = "http://www.example.com/general-index-contract" at
                              "general_index_contract.xqlib";
 
 import module namespace ddl =
-  "http://zorba.io/modules/store/static/collections/ddl";
+  "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
 
 import module namespace dml =
-  "http://zorba.io/modules/store/static/collections/dml";
+  "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
 import module namespace iddl =
-  "http://zorba.io/modules/store/static/indexes/ddl";
+  "https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl";
 
 import module namespace idml =
-  "http://zorba.io/modules/store/static/indexes/dml";
+  "https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml";
 
 (: Truncating the collection empties the index of the node with several
    untyped keys, so value probes of the integer keys inserted afterwards

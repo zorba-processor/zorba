@@ -13,10 +13,10 @@
 # limitations under the License.
 
 DECLARE_ZORBA_MODULE(FILE math.xq VERSION 1.0
-  URI "http://zorba.io/modules/math")
+  URI "https://zorba-processor.github.io/zorba/modules/math")
 DECLARE_ZORBA_MODULE(FILE random.xq VERSION 1.0
-  URI "http://zorba.io/modules/random")
+  URI "https://zorba-processor.github.io/zorba/modules/random")
 DECLARE_ZORBA_MODULE(FILE base64.xq VERSION 1.0
-  URI "http://zorba.io/modules/base64")
+  URI "https://zorba-processor.github.io/zorba/modules/base64")
 DECLARE_ZORBA_MODULE(FILE string.xq VERSION 1.0
-  URI "http://zorba.io/modules/string")
+  URI "https://zorba-processor.github.io/zorba/modules/string")

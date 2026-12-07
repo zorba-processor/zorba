@@ -1,5 +1,5 @@
-import module namespace cddl = "http://zorba.io/modules/store/static/collections/ddl";
-import module namespace iddl = "http://zorba.io/modules/store/static/indexes/ddl";
+import module namespace cddl = "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
+import module namespace iddl = "https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl";
 
 import module namespace kml-data = "http://www.mykml/data" at "sc1_ex1.xqlib";
 

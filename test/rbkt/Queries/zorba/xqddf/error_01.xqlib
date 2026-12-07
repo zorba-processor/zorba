@@ -1,9 +1,9 @@
 module namespace error = "http://www.example.com/error";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 
-import module namespace dml = "http://zorba.io/modules/store/static/collections/dml";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
 
 declare collection error:collection as node()*;

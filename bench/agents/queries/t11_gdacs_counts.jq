@@ -1,5 +1,5 @@
 (: Ground truth of t11_gdacs_counts (see tasks/tasks.json). :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 declare namespace gdacs = "http://www.gdacs.org";
 
 let $items := dir:open($dir:root, "alerts/gdacs_rss.xml")("content")//item

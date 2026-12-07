@@ -23,7 +23,7 @@ module namespace env =
   "http://www.zorba-xquery.com/fots-driver/environment";
 
 import module namespace zq =
-  "http://zorba.io/modules/zorba-query";
+  "https://zorba-processor.github.io/zorba/modules/zorba-query";
 
 import module namespace util =
   "http://www.zorba-xquery.com/fots-driver/util" at "util.xq";
@@ -32,7 +32,7 @@ declare namespace fots =
   "http://www.w3.org/2010/09/qt-fots-catalog";
 
 declare namespace ann =
-  "http://zorba.io/annotations";
+  "https://zorba-processor.github.io/zorba/annotations";
 
 
 (:~

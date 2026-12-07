@@ -150,7 +150,7 @@ const char ENDLESS_CATCH_ALL[] =
   "return try { (1 to $max)[. lt 0] } catch * { () }";
 
 const char ENDLESS_EVAL[] =
-  "import module namespace r = \"http://zorba.io/modules/reflection\";\n"
+  "import module namespace r = \"https://zorba-processor.github.io/zorba/modules/reflection\";\n"
   "r:eval(\"(1 to 9223372036854775807)[. lt 0]\")";
 
 // A finite query that takes some time (well over 50 ms on any machine). It

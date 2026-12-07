@@ -14,7 +14,7 @@
  : limitations under the License.
 :)
 
-module namespace util = "http://zorba.io/diagnostic/util";
+module namespace util = "https://zorba-processor.github.io/zorba/diagnostic/util";
 
 declare variable $util:newline as xs:string := "
 ";

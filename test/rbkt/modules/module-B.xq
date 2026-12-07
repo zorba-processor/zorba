@@ -6,7 +6,7 @@ module namespace modB = "http://zorba-tests.example.org/modules/B";
 
 import module namespace vm = "http://zorba-tests.example.org/modules/ver#2.0";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 declare function modB:hello() as xs:string {

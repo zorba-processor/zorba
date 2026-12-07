@@ -16,6 +16,6 @@
 
 (: Opens a symbolic link that points outside the root through the directory
  : module. :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 
 dir:open($dir:root, "link-out.xml")

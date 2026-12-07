@@ -15,6 +15,6 @@
 :)
 
 (: Imports a native module that the directory policy does not list. :)
-import module namespace sleep = "http://zorba.io/modules/sleep";
+import module namespace sleep = "https://zorba-processor.github.io/zorba/modules/sleep";
 
 "native-loaded"

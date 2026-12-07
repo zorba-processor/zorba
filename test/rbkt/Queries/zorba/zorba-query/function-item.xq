@@ -1,7 +1,7 @@
 (: A function item returned by zq:evaluate stays usable after
    zq:delete-query of the query that created it (QT3 inline-fn-032/-033
    crashed in the FOTS driver). :)
-import module namespace zq = 'http://zorba.io/modules/zorba-query';
+import module namespace zq = 'https://zorba-processor.github.io/zorba/modules/zorba-query';
 
 variable $key := zq:prepare-main-module(
   "function($a as xs:integer, $b as xs:integer) as xs:integer {$a + $b}");

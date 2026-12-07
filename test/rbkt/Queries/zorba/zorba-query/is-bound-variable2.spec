@@ -1,1 +1,1 @@
-Error: http://zorba.io/modules/zorba-query:UNDECLARED_VARIABLE
+Error: https://zorba-processor.github.io/zorba/modules/zorba-query:UNDECLARED_VARIABLE

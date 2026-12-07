@@ -1,5 +1,5 @@
 
-declare namespace opt = "http://zorba.io/options/optimizer";
+declare namespace opt = "https://zorba-processor.github.io/zorba/options/optimizer";
 
 declare copy-namespaces preserve, inherit;
 

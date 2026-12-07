@@ -1,4 +1,4 @@
-import module namespace ddl = "http://zorba.io/modules/store/dynamic/collections/ddl";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl";
 
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 

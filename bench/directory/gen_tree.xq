@@ -9,7 +9,7 @@
  : with the fields id, cat (c0..c9), v (an integer) and n; the content only
  : depends on N, K and the file number, so trees are reproducible. :)
 import module namespace file = "http://expath.org/ns/file";
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare variable $out as xs:string external;
 declare variable $files as xs:string external;

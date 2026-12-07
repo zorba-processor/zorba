@@ -531,7 +531,7 @@ const Case RESULTS[] =
     "  let $g := local:mk($n - 1) return function($x) { $g($x) + $n } };\n"
     "local:mk(3)(1)", "7" },
   // A cached function.
-  { "declare namespace an = 'http://zorba.io/annotations';\n"
+  { "declare namespace an = 'https://zorba-processor.github.io/zorba/annotations';\n"
     "declare %an:cache function local:fib($n as xs:integer) as xs:integer\n"
     "{ if ($n lt 2) then $n else local:fib($n - 1) + local:fib($n - 2) };\n"
     "local:fib(30), local:fib(30)", "832040 832040" },

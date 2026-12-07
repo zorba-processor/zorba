@@ -1,6 +1,6 @@
 
 
-import module namespace refl = "http://zorba.io/modules/reflection";
+import module namespace refl = "https://zorba-processor.github.io/zorba/modules/reflection";
 
 
 for $x in (1, 5)

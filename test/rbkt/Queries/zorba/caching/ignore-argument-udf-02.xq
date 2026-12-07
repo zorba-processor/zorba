@@ -1,4 +1,4 @@
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %an:strictlydeterministic %an:exclude-from-cache-key(1, 3) function local:function(
     $a as xs:string,

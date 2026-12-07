@@ -6,7 +6,7 @@
    the statistics, but a failure in any run, run 0 included, is reported. :)
 import module namespace file = "http://expath.org/ns/file";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare variable $raw as xs:string external;
 declare variable $base as xs:string external := "base";

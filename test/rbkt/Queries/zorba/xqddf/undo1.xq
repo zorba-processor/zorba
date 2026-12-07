@@ -2,13 +2,13 @@
 import module namespace m = 'xqueryzorba.org/test/xqddf/ic' at 'ic.xqlib';
 
 import module namespace ddl =
-"http://zorba.io/modules/store/static/collections/ddl";
+"https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
 
 import module namespace dml =
-"http://zorba.io/modules/store/static/collections/dml";
+"https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
 import module namespace ic_ddl =
-"http://zorba.io/modules/store/static/integrity-constraints/ddl";
+"https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/ddl";
 
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 

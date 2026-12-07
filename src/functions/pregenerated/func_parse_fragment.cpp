@@ -87,7 +87,7 @@ void populate_context_parse_fragment(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_xml_canonicalize_impl,
-        (createQName("http://zorba.io/modules/xml","","canonicalize-impl"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/xml","","canonicalize-impl"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.ELEMENT_TYPE_ONE, 
         GENV_TYPESYSTEM.STRING_TYPE_ONE),
@@ -112,7 +112,7 @@ void populate_context_parse_fragment(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_xml_parse_html,
-        (createQName("http://zorba.io/modules/xml","","parse-html"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/xml","","parse-html"), 
         GENV_TYPESYSTEM.STRING_TYPE_QUESTION, 
         GENV_TYPESYSTEM.DOCUMENT_TYPE_QUESTION),
         FunctionConsts::FN_ZORBA_XML_PARSE_HTML_1);
@@ -124,7 +124,7 @@ void populate_context_parse_fragment(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_xml_html_doc,
-        (createQName("http://zorba.io/modules/xml","","html-doc"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/xml","","html-doc"), 
         GENV_TYPESYSTEM.STRING_TYPE_QUESTION, 
         GENV_TYPESYSTEM.DOCUMENT_TYPE_QUESTION),
         FunctionConsts::FN_ZORBA_XML_HTML_DOC_1);

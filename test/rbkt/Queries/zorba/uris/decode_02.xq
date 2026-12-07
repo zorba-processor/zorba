@@ -1,3 +1,3 @@
-import module namespace u = "http://zorba.io/modules/uri";
+import module namespace u = "https://zorba-processor.github.io/zorba/modules/uri";
 
 u:decode("foo=%E4%A5F%C5%F5", fn:false(), "foo")

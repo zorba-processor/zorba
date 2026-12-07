@@ -2,7 +2,7 @@
  :  Check that all default statically known namespaces are present 
  :)
 
-import module namespace sctx = "http://zorba.io/modules/sctx";
+import module namespace sctx = "https://zorba-processor.github.io/zorba/modules/sctx";
 
 let $namespaces := sctx:statically-known-namespaces()
 return (

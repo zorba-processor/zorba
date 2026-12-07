@@ -1,1 +1,1 @@
-Error: http://zorba.io/errors:ZDTY0012
+Error: https://zorba-processor.github.io/zorba/errors:ZDTY0012

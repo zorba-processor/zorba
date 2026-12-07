@@ -16,7 +16,7 @@
 
 (: Joins XML orders with JSON payments under the folder given to
  : --directory and returns one JSON object per order. :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 import module namespace jn = "http://jsoniq.org/functions";
 
 let $payments :=

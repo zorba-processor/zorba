@@ -1,6 +1,6 @@
 jsoniq version "1.0";
 
-import module namespace sctx = "http://zorba.io/modules/sctx";
+import module namespace sctx = "https://zorba-processor.github.io/zorba/modules/sctx";
 
 for $f in sctx:functions()
 order by namespace-uri-from-QName($f.name),

@@ -1,4 +1,4 @@
-import module namespace debug = "http://zorba.io/modules/util-tests";
+import module namespace debug = "https://zorba-processor.github.io/zorba/modules/util-tests";
 
 declare function local:is-cached($uuids, $old-uuids)
 {

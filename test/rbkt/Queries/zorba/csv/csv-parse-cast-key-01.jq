@@ -1,5 +1,5 @@
 (: A value parsed after an unquoted boolean can be used as an object key. :)
-import module namespace csv = "http://zorba.io/modules/json-csv";
+import module namespace csv = "https://zorba-processor.github.io/zorba/modules/json-csv";
 
 let $o := csv:parse( "a,b\ntrue,k1\n" )
 let $j := { $o( "b" ) : 42 }

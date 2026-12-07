@@ -2,13 +2,13 @@ xquery version "3.0";
 
 module namespace n = "http://test.example.com/test";
 
-import module namespace ddl = "http://zorba.io/modules/store/static/collections/ddl";
-import module namespace dml = "http://zorba.io/modules/store/static/collections/dml";
-import module namespace index_ddl = "http://zorba.io/modules/store/static/indexes/ddl";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
+import module namespace index_ddl = "https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl";
 
 declare namespace d = "http://test.example.com/d/";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 
 declare collection n:foo as node()*;

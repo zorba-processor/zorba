@@ -1,4 +1,4 @@
-import module namespace ddl = "http://zorba.io/modules/store/static/collections/ddl";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
 
 import module namespace nb = "http://zorba-tests.example.org/noteboard" at "noteboard.xqlib";
 

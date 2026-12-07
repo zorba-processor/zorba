@@ -1,4 +1,4 @@
-import module namespace zq = 'http://zorba.io/modules/zorba-query';
+import module namespace zq = 'https://zorba-processor.github.io/zorba/modules/zorba-query';
 variable $query-key := zq:prepare-main-module('
   declare variable $a external;
   declare variable $b external := 2;

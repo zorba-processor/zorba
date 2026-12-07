@@ -1,15 +1,15 @@
 module namespace m = "http://www.example.com/general-index-contract";
 
 import module namespace ddl =
-  "http://zorba.io/modules/store/static/collections/ddl";
+  "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
 
 import module namespace dml =
-  "http://zorba.io/modules/store/static/collections/dml";
+  "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
 import module namespace iddl =
-  "http://zorba.io/modules/store/static/indexes/ddl";
+  "https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 (: gYear keys, which have no ordering, in range indexes without a key type
    and with xs:anyAtomicType* as the key type. :)

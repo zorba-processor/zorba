@@ -8,7 +8,7 @@ xquery version "3.0";
  :)
 module namespace menu = "http://www.zorba-xquery.com/modules/xqdoc/menu";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "2.0";
 
 declare variable $menu:not-found as xs:QName := xs:QName('menu:not-found');

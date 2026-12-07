@@ -1,10 +1,10 @@
 module namespace kml-data = "http://www.mykml/data";
 
-import module namespace cdml = "http://zorba.io/modules/store/static/collections/dml";
+import module namespace cdml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
 import schema namespace kml = "http://earth.google.com/kml/2.1" at "kml21.xsd";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %ann:unordered collection kml-data:placemarks
   as schema-element(kml:Placemark)*;

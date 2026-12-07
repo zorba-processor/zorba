@@ -1,4 +1,4 @@
-import module namespace x = "http://zorba.io/modules/xml";
+import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
 
 x:parse("<?xml version='1.0'?>
 <root>

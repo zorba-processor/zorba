@@ -1,6 +1,6 @@
 (: Paths must stay inside the root: no "..", no absolute paths, no symbolic
  : links (even to a file or directory that exists outside the root). :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 import module namespace jn = "http://jsoniq.org/functions";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 

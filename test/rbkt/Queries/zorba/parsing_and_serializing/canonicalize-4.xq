@@ -1,4 +1,4 @@
-import module namespace x = "http://zorba.io/modules/xml";
+import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 (: Canonical XML cannot represent a relative namespace URI: the error says so. :)

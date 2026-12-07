@@ -1,1 +1,1 @@
-http://zorba.io/modules/zorba-query
+https://zorba-processor.github.io/zorba/modules/zorba-query

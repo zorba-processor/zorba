@@ -60,7 +60,7 @@ sctx->setSecurityPolicy(SecurityPolicy::secure()
     .allow(Capability::FileRead).addReadPath("/srv/data")
     .allow(Capability::Network).addNetworkPrefix("https://api.example.com/v1/")
     .allow(Capability::NativeModules)     // the http-client module
-    .addNativeModule("http://zorba.io/modules/http-client"));
+    .addNativeModule("https://zorba-processor.github.io/zorba/modules/http-client"));
 XQuery_t q = z->compileQuery(query, sctx);
 \endcode
 

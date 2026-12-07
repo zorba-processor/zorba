@@ -38,10 +38,10 @@ declare namespace fots =
   "http://www.w3.org/2010/09/qt-fots-catalog";
 
 declare namespace ann =
-  "http://zorba.io/annotations";
+  "https://zorba-processor.github.io/zorba/annotations";
 
-declare namespace op = "http://zorba.io/options/features";
-declare namespace f = "http://zorba.io/features";
+declare namespace op = "https://zorba-processor.github.io/zorba/options/features";
+declare namespace f = "https://zorba-processor.github.io/zorba/features";
 declare option op:disable "f:trace";
 
 (:~

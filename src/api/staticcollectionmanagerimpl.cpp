@@ -65,9 +65,9 @@ StaticCollectionManagerImpl::StaticCollectionManagerImpl(
   DiagnosticHandler* aDiagnosticHandler)
   : 
   theFactory(aFactory),
-  theColDDLNamespace("http://zorba.io/modules/store/static/collections/ddl"),
-  theColDMLNamespace("http://zorba.io/modules/store/static/collections/dml"),
-  theIdxDDLNamespace("http://zorba.io/modules/store/static/indexes/ddl"),
+  theColDDLNamespace("https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl"),
+  theColDMLNamespace("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml"),
+  theIdxDDLNamespace("https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl"),
   theDiagnosticHandler(aDiagnosticHandler)
 {
   // the context passed as parameter is not used anywhere in here.

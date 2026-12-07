@@ -23,7 +23,7 @@ module namespace feedback =
   "http://www.zorba-xquery.com/fots-driver/feedback";
 
 declare namespace ann =
-  "http://zorba.io/annotations";
+  "https://zorba-processor.github.io/zorba/annotations";
 
 declare namespace fots =
   "http://www.w3.org/2010/09/qt-fots-catalog";

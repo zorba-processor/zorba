@@ -2,7 +2,7 @@ jsoniq version "1.0";
 (: latency.jq with the parse in a function, as queries that read the log more than
  : once write it, and the status of the slowest request of each group. :)
 import module namespace file = "http://expath.org/ns/file";
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare variable $log as string external;
 declare %an:nondeterministic function local:events()
 { parse-json(file:read-text($log), { "jsoniq-multiple-top-level-items" : true }) };

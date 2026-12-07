@@ -116,12 +116,12 @@ xquery version "3.0";
  : @author Paul J. Lucas
  : @project Zorba/Data Converters/JSON
  :)
-module namespace jx = "http://zorba.io/modules/json-xml";
+module namespace jx = "https://zorba-processor.github.io/zorba/modules/json-xml";
 
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.1";
 
 (:~

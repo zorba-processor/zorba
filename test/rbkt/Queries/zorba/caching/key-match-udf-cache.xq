@@ -1,6 +1,6 @@
-import module namespace dctx = "http://zorba.io/modules/dctx";
-import module namespace random = "http://zorba.io/modules/random";
-declare namespace an = "http://zorba.io/annotations";
+import module namespace dctx = "https://zorba-processor.github.io/zorba/modules/dctx";
+import module namespace random = "https://zorba-processor.github.io/zorba/modules/random";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %an:cache %an:nondeterministic function local:test-02-cache($arg)
 {

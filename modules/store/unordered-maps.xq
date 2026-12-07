@@ -40,12 +40,12 @@ jsoniq version "1.0";
  : @author Matthias Brantner
  : @project Zorba/Data Store/Data Structures/Unordered Map
  :)
-module namespace map = "http://zorba.io/modules/unordered-maps";
+module namespace map = "https://zorba-processor.github.io/zorba/modules/unordered-maps";
 
-declare namespace an = "http://zorba.io/annotations";
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (:~

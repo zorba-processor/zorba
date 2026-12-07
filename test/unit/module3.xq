@@ -16,7 +16,7 @@
 
 module namespace mod3 = "http://www.mod3.com/";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %ann:ordered %ann:append-only collection mod3:coll as node()*;
 

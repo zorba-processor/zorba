@@ -23,11 +23,11 @@ jsoniq version "1.0";
  :
  : @project Zorba/Data Converters/Base 64
  :)
-module namespace base64 = "http://zorba.io/modules/base64";
+module namespace base64 = "https://zorba-processor.github.io/zorba/modules/base64";
 
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (:~

@@ -207,15 +207,15 @@ context_example_6(Zorba* aZorba)
   StaticContext_t lStaticContext = aZorba->createStaticContext();
 
   /* Add the German collation to the context */
-  lStaticContext->addCollation("http://zorba.io/collations/PRIMARY/de/DE");
+  lStaticContext->addCollation("https://zorba-processor.github.io/zorba/collations/PRIMARY/de/DE");
 
-  lStaticContext->setBaseURI("http://zorba.io/");
+  lStaticContext->setBaseURI("https://zorba-processor.github.io/zorba/");
 
-  if ( lStaticContext->getBaseURI() != "http://zorba.io/")
+  if ( lStaticContext->getBaseURI() != "https://zorba-processor.github.io/zorba/")
     return false;
 
   /* Use the German collation as the third argument to the fn:compare() XQuery function */
-  XQuery_t lQuery = aZorba->compileQuery("fn:compare('Strasse', 'Stra??e', 'http://zorba.io/collations/PRIMARY/de/DE')",
+  XQuery_t lQuery = aZorba->compileQuery("fn:compare('Strasse', 'Stra??e', 'https://zorba-processor.github.io/zorba/collations/PRIMARY/de/DE')",
           lStaticContext);
 
   try {
@@ -239,9 +239,9 @@ context_example_7(Zorba* aZorba)
   StaticContext_t lStaticContext = aZorba->createStaticContext();
 
   try {
-    lStaticContext->addCollation("http://zorba.io/zorba/collations/PRIMARY");
+    lStaticContext->addCollation("https://zorba-processor.github.io/zorba/zorba/collations/PRIMARY");
 
-    XQuery_t lQuery = aZorba->compileQuery("fn:compare('Strasse', 'Stra??e', 'http://zorba.io/zorba/collations/PRIMARY')",
+    XQuery_t lQuery = aZorba->compileQuery("fn:compare('Strasse', 'Stra??e', 'https://zorba-processor.github.io/zorba/zorba/collations/PRIMARY')",
         lStaticContext);
 
     std::cout << lQuery << std::endl;
@@ -365,14 +365,14 @@ public:
         EntityData const* aEntityData)
   {
     if (aEntityData->getKind() == EntityData::MODULE &&
-      aUrl == "http://zorba.io/mymodule") 
+      aUrl == "https://zorba-processor.github.io/zorba/mymodule") 
     {
       // we have only one module
       std::unique_ptr<std::stringstream> lQuery(new std::stringstream());
       (*lQuery)
-        << "module namespace mymodule = 'http://zorba.io/mymodule';" << std::endl
-        << "import module namespace dml = 'http://zorba.io/modules/store/static/collections/dml';" << std::endl
-        << "declare namespace an = 'http://zorba.io/annotations';" << std::endl
+        << "module namespace mymodule = 'https://zorba-processor.github.io/zorba/mymodule';" << std::endl
+        << "import module namespace dml = 'https://zorba-processor.github.io/zorba/modules/store/static/collections/dml';" << std::endl
+        << "declare namespace an = 'https://zorba-processor.github.io/zorba/annotations';" << std::endl
         << "declare variable $mymodule:var  := 'myvar';" << std::endl
         << "declare collection mymodule:collection;" << std::endl
         << "declare %an:automatic %an:value-equality index mymodule:index" << std::endl
@@ -404,8 +404,8 @@ context_example_11(Zorba* aZorba)
   try {
     Zorba_CompilerHints_t hints;
     std::stringstream lProlog;
-    lProlog << "import module namespace mymodule = 'http://zorba.io/mymodule';" << std::endl
-            << "import module namespace ddl = 'http://zorba.io/modules/store/static/collections/ddl';"
+    lProlog << "import module namespace mymodule = 'https://zorba-processor.github.io/zorba/mymodule';" << std::endl
+            << "import module namespace ddl = 'https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl';"
             << std::endl
             << "declare function local:collections() { " << std::endl
             << "  ddl:declared-collections()" << std::endl

@@ -57,7 +57,7 @@ void populate_context_base64(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_base64_decode,
-        (createQName("http://zorba.io/modules/base64","","decode"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/base64","","decode"), 
         GENV_TYPESYSTEM.BASE64BINARY_TYPE_ONE, 
         GENV_TYPESYSTEM.STRING_TYPE_ONE),
         FunctionConsts::FN_ZORBA_BASE64_DECODE_1);
@@ -69,7 +69,7 @@ void populate_context_base64(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_base64_decode,
-        (createQName("http://zorba.io/modules/base64","","decode"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/base64","","decode"), 
         GENV_TYPESYSTEM.BASE64BINARY_TYPE_ONE, 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.STRING_TYPE_ONE),
@@ -82,7 +82,7 @@ void populate_context_base64(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_base64_encode,
-        (createQName("http://zorba.io/modules/base64","","encode"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/base64","","encode"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.BASE64BINARY_TYPE_ONE),
         FunctionConsts::FN_ZORBA_BASE64_ENCODE_1);

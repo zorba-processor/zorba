@@ -1,4 +1,4 @@
-import module namespace csv = "http://zorba.io/modules/json-csv";
+import module namespace csv = "https://zorba-processor.github.io/zorba/modules/json-csv";
 
 let $csv := "870 Market Street"
 let $options := { "field-names" : [ "Street" ] }

@@ -1,4 +1,4 @@
-import module namespace doc = "http://zorba.io/modules/store/documents";
+import module namespace doc = "https://zorba-processor.github.io/zorba/modules/store/documents";
 
 doc:put("foo", document { <foo>bar</foo> });
 

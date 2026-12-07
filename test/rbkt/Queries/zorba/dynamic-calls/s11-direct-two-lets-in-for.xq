@@ -1,5 +1,5 @@
 (: Each iteration of the for runs complete before the next: the two lets run per tuple, interleaved (as d46). :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare %an:assignable variable $g := 0;
 declare %an:sequential function local:bump() { $g := $g + 1; $g };
 declare %an:sequential function local:bump1($x) { $g := $g + 1; $g };

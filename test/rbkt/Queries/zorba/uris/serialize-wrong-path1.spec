@@ -1,1 +1,1 @@
-Error: http://zorba.io/modules/uri:INVALID_ABSOLUTE_PATH
+Error: https://zorba-processor.github.io/zorba/modules/uri:INVALID_ABSOLUTE_PATH

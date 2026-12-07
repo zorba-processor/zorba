@@ -1,5 +1,5 @@
-import module namespace http = "http://zorba.io/modules/http-client";
-import module namespace fetch = "http://zorba.io/modules/fetch";
+import module namespace http = "https://zorba-processor.github.io/zorba/modules/http-client";
+import module namespace fetch = "https://zorba-processor.github.io/zorba/modules/fetch";
 
 (: The string of an HTTP response is a stream that cannot seek. :)
 variable $u := "http://$HTTP_TEST_SERVER/http-test-data/";

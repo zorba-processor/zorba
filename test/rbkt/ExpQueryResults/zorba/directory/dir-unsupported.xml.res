@@ -1,1 +1,1 @@
--:UNSUPPORTED_FORMAT:http://zorba.io/modules/directory
+-:UNSUPPORTED_FORMAT:https://zorba-processor.github.io/zorba/modules/directory

@@ -1,4 +1,4 @@
-import module namespace id = "http://zorba.io/modules/reference";
+import module namespace id = "https://zorba-processor.github.io/zorba/modules/reference";
 
 variable $node:=<root><child>text</child></root>;
 

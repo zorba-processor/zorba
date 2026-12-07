@@ -13,7 +13,7 @@
 # limitations under the License.
 
 DECLARE_ZORBA_MODULE(FILE "util-curl.xq" VERSION 1.0
-  URI "http://zorba.io/modules/util-curl")
+  URI "https://zorba-processor.github.io/zorba/modules/util-curl")
 
 # The important stuff is the library that we install in Zorba's default lib
 # directory.

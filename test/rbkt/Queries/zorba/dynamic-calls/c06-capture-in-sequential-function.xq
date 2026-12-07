@@ -1,7 +1,7 @@
 (: Inside a sequential function, inline functions capture a local variable,
    a parameter and a prolog variable; one is called in the function and one
    is returned and called by the caller. :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare variable $sep := "-";
 declare %an:sequential function local:make($p as xs:string)
 {

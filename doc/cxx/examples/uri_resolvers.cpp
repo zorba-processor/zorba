@@ -52,7 +52,7 @@ class MySchemaURIMapper: public URIMapper
     if (aEntityData->getKind() != EntityData::SCHEMA) {
       return;
     }
-    if(aUri == "http://zorba.io/helloworld") {
+    if(aUri == "https://zorba-processor.github.io/zorba/helloworld") {
       oUris.push_back(http_test_server_url("/tutorial/helloworld.xsd"));
     }
   }
@@ -77,12 +77,12 @@ class MyModuleURLResolver2 : public URLResolver
         EntityData const* aEntityData)
   {
     if (aEntityData->getKind() == EntityData::MODULE &&
-      aUrl == "http://zorba.io/mymodule") 
+      aUrl == "https://zorba-processor.github.io/zorba/mymodule") 
     {
       // we have only one module
       std::unique_ptr<std::istream> lModule
           (new std::istringstream
-           ("module namespace lm = 'http://zorba.io/mymodule'; "
+           ("module namespace lm = 'https://zorba-processor.github.io/zorba/mymodule'; "
             "declare function lm:foo() { 'foo' };"));
       return StreamResource::create(lModule.release(), &releaseStream);
     }
@@ -114,7 +114,7 @@ resolver_example_1(Zorba* aZorba)
   lContext->registerURLResolver(&lResolver);
 
   try {
-    XQuery_t lQuery = aZorba->compileQuery("import module namespace lm='http://zorba.io/mymodule'; lm:foo()", lContext); 
+    XQuery_t lQuery = aZorba->compileQuery("import module namespace lm='https://zorba-processor.github.io/zorba/mymodule'; lm:foo()", lContext); 
     std::cout << lQuery << std::endl;
   } catch (ZorbaException& e) {
     std::cerr << e.what() << std::endl;
@@ -124,7 +124,7 @@ resolver_example_1(Zorba* aZorba)
   // test if an error is raised if a module uri resolver is not
   // available using the serialization callback
   try {
-    XQuery_t lQuery = aZorba->compileQuery("import module namespace lm='http://zorba.io/mymodule'; lm:foo()", lContext); 
+    XQuery_t lQuery = aZorba->compileQuery("import module namespace lm='https://zorba-processor.github.io/zorba/mymodule'; lm:foo()", lContext); 
 
     std::stringstream lSerializedQuery;
     lQuery->saveExecutionPlan(lSerializedQuery);
@@ -160,7 +160,7 @@ resolver_example_2(Zorba* aZorba)
   try {
     XQuery_t lQuery = aZorba->compileQuery
       ("import schema namespace lm="
-        "'http://zorba.io/helloworld'; "
+        "'https://zorba-processor.github.io/zorba/helloworld'; "
         "validate{ <p>Hello World!</p> }", lContext); 
     std::cout << lQuery << std::endl;
   } catch (ZorbaException& e) {

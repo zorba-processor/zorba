@@ -1,8 +1,8 @@
-module namespace t = "http://zorba.io/test/index-decl-hoisting";
+module namespace t = "https://zorba-processor.github.io/zorba/test/index-decl-hoisting";
 
-import module namespace dml = "http://zorba.io/modules/store/static/collections/dml";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare collection t:left;
 declare collection t:right;

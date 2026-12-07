@@ -1,5 +1,5 @@
 (: A count over a let still runs the call in the let. :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare %an:assignable variable $g := 0;
 declare %an:sequential function local:bump() { $g := $g + 1; $g };
 declare %an:sequential function local:bump1($x) { $g := $g + 1; $g };

@@ -2,7 +2,7 @@ jsoniq version "1.0";
 (: unmatched_udf.jq with the ids parameter used twice in the function, which
  : then binds it with a let of its own before comparing it. :)
 import module namespace file = "http://expath.org/ns/file";
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare variable $log as string external;
 
 (: Each call parses the log again, streaming. :)

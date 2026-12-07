@@ -4,7 +4,7 @@
    (cast to xs:double) but not 0.1000000000000000000001, which has the same
    xs:double value; 9007199254740993 equals 9007199254740992e0 (cast to
    xs:double) but not 9007199254740992; NaN equals nothing; -0 equals 0. :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %an:nondeterministic function local:set()
 {

@@ -1,7 +1,7 @@
 (: There are two signatures for the "substring" function, 
    but sctx:function-names() should return only one QName for it. :)
 
-import module namespace sctx = "http://zorba.io/modules/sctx";
+import module namespace sctx = "https://zorba-processor.github.io/zorba/modules/sctx";
 
 let $cnt := count(
   for $func in sctx:function-names()

@@ -4,7 +4,7 @@
 import module namespace m = "http://www.example.com/collection-refs" at
                              "refs.xqlib";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %an:sequential function local:first() as xs:string*
 {

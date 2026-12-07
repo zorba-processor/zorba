@@ -20,7 +20,7 @@
     <TreatIterator type="[NodeXQType elementNode content=[XQType ANY_TYPE_KIND*]]" quant="">
       <ValidateIterator>
         <ElementIterator>
-          <SingletonIterator value="xs:QName(http://zorba.io/modules/xml-options,opt,options)"/>
+          <SingletonIterator value="xs:QName(https://zorba-processor.github.io/zorba/modules/xml-options,opt,options)"/>
         </ElementIterator>
       </ValidateIterator>
     </TreatIterator>

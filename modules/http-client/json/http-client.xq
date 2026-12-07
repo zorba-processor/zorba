@@ -25,7 +25,7 @@ jsoniq version "1.0";
  : <p>A simple GET request using the get#1 convenience function</p>
  :
  : <pre class="ace-static" ace-mode="xquery">
- : import module namespace http="http://zorba.io/modules/http-client";
+ : import module namespace http="https://zorba-processor.github.io/zorba/modules/http-client";
  :
  : http:get("http://www.example.com")
  : </pre>
@@ -184,13 +184,13 @@ jsoniq version "1.0";
  : @library <a href="http://curl.haxx.se/">cURL Library</a>
  : @project Zorba/Input Output/HTTP Client
  :)
-module namespace http = "http://zorba.io/modules/http-client";
+module namespace http = "https://zorba-processor.github.io/zorba/modules/http-client";
 
 import module namespace libjn = "http://jsoniq.org/function-library";
-import module namespace util-curl = "http://zorba.io/modules/util-curl";
+import module namespace util-curl = "https://zorba-processor.github.io/zorba/modules/util-curl";
 
-declare namespace an = "http://zorba.io/annotations";
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 declare option ver:module-version "1.0";

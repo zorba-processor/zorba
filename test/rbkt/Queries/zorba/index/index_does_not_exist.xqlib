@@ -2,10 +2,10 @@ module namespace news-data = "http://www.news.org/data";
 
 import schema namespace news-schemas = "http://www.news.org/schemas" at "news-schema.xsd";
 
-import module namespace ddl = "http://zorba.io/modules/store/static/collections/ddl";
-import module namespace dml = "http://zorba.io/modules/store/static/collections/dml";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %ann:ordered collection news-data:employees as schema-element(news-schemas:employee)*;
 

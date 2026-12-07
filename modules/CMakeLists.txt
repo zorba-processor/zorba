@@ -213,9 +213,9 @@ ENDFOREACH (module_project)
 
 # error and warning modules
 DECLARE_ZORBA_MODULE( FILE pregenerated/zorba-errors.xq
-  URI "http://zorba.io/errors" )
+  URI "https://zorba-processor.github.io/zorba/errors" )
 DECLARE_ZORBA_MODULE( FILE pregenerated/zorba-warnings.xq
-  URI "http://zorba.io/warnings" )
+  URI "https://zorba-processor.github.io/zorba/warnings" )
 DECLARE_ZORBA_MODULE( FILE pregenerated/jsoniq-errors.xq
   URI "http://jsoniq.org/errors" )
 

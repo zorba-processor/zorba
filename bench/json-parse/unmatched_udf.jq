@@ -2,7 +2,7 @@ jsoniq version "1.0";
 (: unmatched.jq with the comparison in a function that is not inlined (it
  : recurses), called for each event with the distinct user ids as argument. :)
 import module namespace file = "http://expath.org/ns/file";
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare variable $log as string external;
 
 (: Each call parses the log again, streaming. :)

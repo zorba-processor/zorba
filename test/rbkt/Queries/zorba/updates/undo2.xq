@@ -1,10 +1,10 @@
 import module namespace m = 'xqueryzorba.org/test/xqddf/ic' at '../xqddf/ic.xqlib';
 
-import module namespace ddl = "http://zorba.io/modules/store/static/collections/ddl";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
 
-import module namespace dml = "http://zorba.io/modules/store/static/collections/dml";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
-import module namespace ic_ddl = "http://zorba.io/modules/store/static/integrity-constraints/ddl";
+import module namespace ic_ddl = "https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/ddl";
 
 ddl:create($m:empc);
 

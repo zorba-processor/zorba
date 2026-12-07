@@ -1,4 +1,4 @@
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %an:sequential function local:test($string as xs:string, $match as xs:string) as xs:boolean
 {

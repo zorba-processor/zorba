@@ -9,10 +9,10 @@
     <xqdoc:custom tag="namespaces">
       <xqdoc:namespace prefix="an" uri="" isSchema="false"/>
       <xqdoc:namespace prefix="cd" uri="http://zorba-tests.example.org/colldecls" isSchema="false"/>
-      <xqdoc:namespace prefix="ddl" uri="http://zorba.io/modules/store/static/collections/ddl" isSchema="false"/>
-      <xqdoc:namespace prefix="dml" uri="http://zorba.io/modules/store/static/collections/dml" isSchema="false"/>
+      <xqdoc:namespace prefix="ddl" uri="https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl" isSchema="false"/>
+      <xqdoc:namespace prefix="dml" uri="https://zorba-processor.github.io/zorba/modules/store/static/collections/dml" isSchema="false"/>
       <xqdoc:namespace prefix="functx" uri="http://www.functx.com" isSchema="false"/>
-      <xqdoc:namespace prefix="idml" uri="http://zorba.io/modules/store/static/indexes/dml" isSchema="false"/>
+      <xqdoc:namespace prefix="idml" uri="https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml" isSchema="false"/>
       <xqdoc:namespace prefix="ma" uri="http://zorba-tests.example.org/modules/alpha" isSchema="false"/>
       <xqdoc:namespace prefix="mb" uri="http://zorba-tests.example.org/modules/beta" isSchema="false"/>
     </xqdoc:custom>
@@ -28,13 +28,13 @@
       <xqdoc:uri>http://zorba-tests.example.org/modules/beta</xqdoc:uri>
     </xqdoc:import>
     <xqdoc:import type="library">
-      <xqdoc:uri>http://zorba.io/modules/store/static/collections/ddl</xqdoc:uri>
+      <xqdoc:uri>https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl</xqdoc:uri>
     </xqdoc:import>
     <xqdoc:import type="library">
-      <xqdoc:uri>http://zorba.io/modules/store/static/collections/dml</xqdoc:uri>
+      <xqdoc:uri>https://zorba-processor.github.io/zorba/modules/store/static/collections/dml</xqdoc:uri>
     </xqdoc:import>
     <xqdoc:import type="library">
-      <xqdoc:uri>http://zorba.io/modules/store/static/indexes/dml</xqdoc:uri>
+      <xqdoc:uri>https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml</xqdoc:uri>
     </xqdoc:import>
   </xqdoc:imports>
   <xqdoc:variables>

@@ -33,7 +33,7 @@ public:
   virtual void destroy();
 
   virtual zorba::String
-  getURI() const { return "http://zorba.io/modules/sleep"; }
+  getURI() const { return "https://zorba-processor.github.io/zorba/modules/sleep"; }
 
   virtual zorba::ExternalFunction*
   getExternalFunction(const zorba::String& aLocalname);

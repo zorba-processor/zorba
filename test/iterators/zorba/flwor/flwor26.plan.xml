@@ -1,7 +1,7 @@
 <iterator-tree description="main query">
   <SequentialIterator>
     <CtxVarDeclareIterator varid="4" varname="coll">
-      <SingletonIterator value="xs:QName(http://zorba.io/modules/store/dynamic/collections/ddl,ddl,coll1)"/>
+      <SingletonIterator value="xs:QName(https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl,ddl,coll1)"/>
     </CtxVarDeclareIterator>
     <SequentialIterator>
       <ApplyIterator>

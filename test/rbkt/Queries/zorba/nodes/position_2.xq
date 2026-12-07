@@ -1,6 +1,6 @@
-import module namespace np = "http://zorba.io/modules/node-position";
-import module namespace ddl = "http://zorba.io/modules/store/dynamic/collections/ddl";
-import module namespace dml = "http://zorba.io/modules/store/dynamic/collections/dml";
+import module namespace np = "https://zorba-processor.github.io/zorba/modules/node-position";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml";
 
 ddl:create(xs:QName("ddl:coll"),<dummy/>);
 variable $xx:=dml:collection(xs:QName("ddl:coll"));

@@ -207,7 +207,7 @@ struct Measure {
 std::string const prolog =
   "import module namespace file = \"http://expath.org/ns/file\";\n"
   "import module namespace jn = \"http://jsoniq.org/functions\";\n"
-  "import module namespace csv = \"http://zorba.io/modules/json-csv\";\n"
+  "import module namespace csv = \"https://zorba-processor.github.io/zorba/modules/json-csv\";\n"
   "declare variable $s external;\n";
 
 // The same expressions as dir:parse() in modules/directory/directory.xq;

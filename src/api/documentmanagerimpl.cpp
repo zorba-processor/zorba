@@ -53,7 +53,7 @@ namespace zorba {
 
 ********************************************************************************/
 std::string DocumentManagerImpl::theDocNamespace =
-  "http://zorba.io/modules/store/documents";
+  "https://zorba-processor.github.io/zorba/modules/store/documents";
 
 /*******************************************************************************
 

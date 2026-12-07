@@ -26,10 +26,10 @@ import schema namespace output =
   "http://www.w3.org/2010/xslt-xquery-serialization";
 
 import module namespace zq =
-  "http://zorba.io/modules/zorba-query";
+  "https://zorba-processor.github.io/zorba/modules/zorba-query";
 
 import module namespace schema =
-  "http://zorba.io/modules/schema";
+  "https://zorba-processor.github.io/zorba/modules/schema";
 
 import module namespace fots-err =
   "http://www.zorba-xquery.com/fots-driver/errors" at "errors.xq";
@@ -38,7 +38,7 @@ import module namespace util =
   "http://www.zorba-xquery.com/fots-driver/util" at "util.xq";
 
 import module namespace zorba-xml =
-  "http://zorba.io/modules/xml";
+  "https://zorba-processor.github.io/zorba/modules/xml";
 
 declare namespace err =
   "http://www.w3.org/2005/xqt-errors";
@@ -47,7 +47,7 @@ declare namespace fots =
   "http://www.w3.org/2010/09/qt-fots-catalog";
 
 declare namespace ann =
-  "http://zorba.io/annotations";
+  "https://zorba-processor.github.io/zorba/annotations";
 
 
 (:~

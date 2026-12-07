@@ -562,7 +562,7 @@ public:
   //
 
   static const char* ZORBA_NS_PREFIX; // http://www.zorba-xquery.com/
-  static const char* ZORBA_IO_NS_PREFIX; // http://zorba.io/
+  static const char* ZORBA_IO_NS_PREFIX; // https://zorba-processor.github.io/zorba/
   static const char* JSOUND_IO_NS_PREFIX; // http://jsound.io/
 
   // Namespaces of external modules declaring zorba builtin functions

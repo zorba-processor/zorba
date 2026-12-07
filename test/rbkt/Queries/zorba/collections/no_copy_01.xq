@@ -1,7 +1,7 @@
-import module namespace db = "http://zorba.io/modules/store/dynamic/collections/dml";
-import module namespace ddl = "http://zorba.io/modules/store/dynamic/collections/ddl";
+import module namespace db = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl";
 
-declare namespace ext = "http://zorba.io/extensions";
+declare namespace ext = "https://zorba-processor.github.io/zorba/extensions";
 
 ddl:create(xs:QName("local:bar"));
 

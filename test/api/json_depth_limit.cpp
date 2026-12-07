@@ -409,7 +409,7 @@ void test_atomize()
 void test_hash()
 {
   std::string const lFunction =
-    "declare namespace an = \"http://zorba.io/annotations\";\n"
+    "declare namespace an = \"https://zorba-processor.github.io/zorba/annotations\";\n"
     "declare %an:strictlydeterministic function local:f($x) { count($x) };\n";
   for (Shape s : SHAPES)
   {
@@ -426,7 +426,7 @@ void test_hash()
 void test_item_size()
 {
   std::string const lImport =
-    "import module namespace item = \"http://zorba.io/modules/item\";\n";
+    "import module namespace item = \"https://zorba-processor.github.io/zorba/modules/item\";\n";
   for (Shape s : SHAPES)
   {
     Outcome o = run(std::string(IMPORT_JN) + lImport +
@@ -443,9 +443,9 @@ std::string collection_prolog()
 {
   return std::string(IMPORT_JN) +
     "import module namespace ddl = "
-    "\"http://zorba.io/modules/store/dynamic/collections/ddl\";\n"
+    "\"https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl\";\n"
     "import module namespace dml = "
-    "\"http://zorba.io/modules/store/dynamic/collections/dml\";\n";
+    "\"https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml\";\n";
 }
 
 void test_collection()
@@ -483,7 +483,7 @@ void test_collection()
 void test_json_xml()
 {
   std::string const lImport =
-    "import module namespace jx = \"http://zorba.io/modules/json-xml\";\n";
+    "import module namespace jx = \"https://zorba-processor.github.io/zorba/modules/json-xml\";\n";
   char const* const lFormats[] = { "Snelson", "JsonML-array", "JsonML-object" };
   for (char const* lFormat : lFormats)
     for (Shape s : SHAPES)
@@ -687,12 +687,12 @@ void test_chain_walkers()
   not_crashed("flatten", run(with_jn(update_chain(CHAIN) +
                                      "count(jn:flatten($root))")));
   Outcome o = run(
-    "import module namespace item = \"http://zorba.io/modules/item\";\n" +
+    "import module namespace item = \"https://zorba-processor.github.io/zorba/modules/item\";\n" +
     with_jn(update_chain(CHAIN) + "item:size($root) gt 0"));
   if (!module_missing(o))
     not_crashed("item:size", o);
   std::string const lFunction =
-    "declare namespace an = \"http://zorba.io/annotations\";\n"
+    "declare namespace an = \"https://zorba-processor.github.io/zorba/annotations\";\n"
     "declare %an:strictlydeterministic function local:f($x) { count($x) };\n";
   not_crashed("hash", run(std::string(IMPORT_JN) + lFunction +
                           update_chain(CHAIN) + "local:f($root)"));
@@ -701,7 +701,7 @@ void test_chain_walkers()
   for (char const* lFormat : { "Snelson", "JsonML-array", "JsonML-object" })
   {
     o = run(
-      "import module namespace jx = \"http://zorba.io/modules/json-xml\";\n" +
+      "import module namespace jx = \"https://zorba-processor.github.io/zorba/modules/json-xml\";\n" +
       with_jn(update_chain(CHAIN / 10) +
               "count(jx:json-to-xml($root, { \"json-format\" : \"" +
               lFormat + "\" }))"));
@@ -749,9 +749,9 @@ struct Operation
 
 const char COLLECTION_IMPORTS[] =
   "import module namespace ddl = "
-  "\"http://zorba.io/modules/store/dynamic/collections/ddl\";\n"
+  "\"https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl\";\n"
   "import module namespace dml = "
-  "\"http://zorba.io/modules/store/dynamic/collections/dml\";\n";
+  "\"https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml\";\n";
 
 const Operation theOperations[] = {
   { "parse, destroy", MIXED, 0, "", "", "count(jn:parse-json($v))" },
@@ -766,7 +766,7 @@ const Operation theOperations[] = {
   { "decode-from-roundtrip", MIXED, 0, "", "",
     "count(jn:decode-from-roundtrip(jn:parse-json($v)))" },
   { "hash", ARRAYS, 0,
-    "declare namespace an = \"http://zorba.io/annotations\";\n",
+    "declare namespace an = \"https://zorba-processor.github.io/zorba/annotations\";\n",
     "declare %an:strictlydeterministic function local:f($x) { count($x) };\n",
     "local:f(jn:parse-json($v))" },
   { "collection", MIXED, 0, COLLECTION_IMPORTS, "",

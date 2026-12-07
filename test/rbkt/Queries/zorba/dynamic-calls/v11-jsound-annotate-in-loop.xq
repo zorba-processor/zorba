@@ -3,12 +3,12 @@ import module namespace jsd = "http://jsound.io/modules/jsound";
 import module namespace j = "http://jsoniq.org/functions";
 declare variable $a := [ ];
 declare variable $jsd := {
-  "$namespace" : "http://zorba.io/tests/dynamic-calls-jsound",
+  "$namespace" : "https://zorba-processor.github.io/zorba/tests/dynamic-calls-jsound",
   "$types" : [ {
     "$kind" : "array",
     "$name" : "t",
     "$content" : [ "integer" ],
-    "$constraints" : [ "declare namespace an = ""http://zorba.io/annotations""; declare %an:sequential function local:add($a) { append json 1 into $a; true }; local:add($$)" ]
+    "$constraints" : [ "declare namespace an = ""https://zorba-processor.github.io/zorba/annotations""; declare %an:sequential function local:add($a) { append json 1 into $a; true }; local:add($$)" ]
   } ]
 };
 for $i in 1 to 3 return (jsd:annotate($jsd, "t", $a) instance of array(), j:size($a))

@@ -1,7 +1,7 @@
 (: The end condition calls a nondeterministic built-in function: the one-argument r:random is not a user function.
    A window closes on its own evaluation, so two overlapping windows end at different items. With one evaluation
    per item, all the open windows end together. p = 1/2 per evaluation: about 10^-11 to see no difference by chance. :)
-import module namespace r = "http://zorba.io/modules/random";
+import module namespace r = "https://zorba-processor.github.io/zorba/modules/random";
 let $p :=
   for sliding window $w in 1 to 64
     start at $s when true

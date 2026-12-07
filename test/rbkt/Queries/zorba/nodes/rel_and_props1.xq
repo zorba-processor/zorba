@@ -1,4 +1,4 @@
-import module namespace node = "http://zorba.io/modules/node";
+import module namespace node = "https://zorba-processor.github.io/zorba/modules/node";
 
 let $x :=  <a>
              <b/>

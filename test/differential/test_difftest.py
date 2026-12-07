@@ -103,7 +103,7 @@ class Compare(unittest.TestCase):
 
 
 class Classify(unittest.TestCase):
-    ZERR = ('<exception xmlns="http://zorba.io/errors"><kind>dynamic</kind>'
+    ZERR = ('<exception xmlns="https://zorba-processor.github.io/zorba/errors"><kind>dynamic</kind>'
             '<code namespace="http://www.w3.org/2005/xqt-errors" '
             'local-name="FOAR0001"/></exception>')
     SERR = ("Error at char 3 in expression in query q.xq\n"
@@ -140,7 +140,7 @@ class Classify(unittest.TestCase):
                          ("timeout", "zorba"))
 
     def test_saxon_lexical_error_code(self):
-        zerr = ('<exception xmlns="http://zorba.io/errors">'
+        zerr = ('<exception xmlns="https://zorba-processor.github.io/zorba/errors">'
                 '<code namespace="http://www.example.com" '
                 'local-name="testerror"/></exception>')
         serr = ("Error on line 1 column 19 of error4.xq:\n"
@@ -157,9 +157,9 @@ class Classify(unittest.TestCase):
                 "Type error on line 12 column 40 of q.xq:\n"
                 "  XPTY0019  The required item type ...\n")
         self.assertEqual(dt.saxon_error_code(res(err=serr, rc=2)), "XPTY0019")
-        zerr = ('<exception xmlns="http://zorba.io/warnings"><code namespace='
-                '"http://zorba.io/warnings" local-name="ZWST0002"/></exception>'
-                '<exception xmlns="http://zorba.io/errors"><code namespace='
+        zerr = ('<exception xmlns="https://zorba-processor.github.io/zorba/warnings"><code namespace='
+                '"https://zorba-processor.github.io/zorba/warnings" local-name="ZWST0002"/></exception>'
+                '<exception xmlns="https://zorba-processor.github.io/zorba/errors"><code namespace='
                 '"http://www.w3.org/2005/xqt-errors" local-name="XPTY0019"/>'
                 '</exception>')
         self.assertEqual(dt.zorba_error_code(res(err=zerr, rc=1)), "XPTY0019")
@@ -184,7 +184,7 @@ class Selection(unittest.TestCase):
         cases = {
             "1 + 1": None,
             'import module namespace m = "x";\n1': "module-import",
-            'declare namespace z = "http://zorba.io/modules/x"; 1':
+            'declare namespace z = "https://zorba-processor.github.io/zorba/modules/x"; 1':
                 "zorba-specific",
             "jn:keys({})": "jsoniq",
             "#!/usr/bin/zorba -q\n1": "zorba-specific",

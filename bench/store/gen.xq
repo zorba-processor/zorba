@@ -12,7 +12,7 @@
  :   CSV   integer, string, integer, decimal, boolean, name and quoted text
  :         columns. :)
 import module namespace file = "http://expath.org/ns/file";
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare variable $out as xs:string external;
 declare variable $format as xs:string external;

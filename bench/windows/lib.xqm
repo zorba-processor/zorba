@@ -3,11 +3,11 @@ jsoniq version "1.0";
  : The records are irregular: about 1 in 7 has no "v", 1 in 11 has a null "v",
  : 1 in 13 has a string "v", 1 in 3 has a nested "meta", 1 in 17 an "extra" array.
  : One second separates consecutive records, ten minutes every 100 records. :)
-module namespace b = "http://zorba.io/bench/windows";
+module namespace b = "https://zorba-processor.github.io/zorba/bench/windows";
 
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 import module namespace file = "http://expath.org/ns/file";
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare function b:line($i as integer) as string
 {

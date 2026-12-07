@@ -46,8 +46,8 @@ const char MODULE_URL[] = "http://zorba-mt.test/store-rw/store.xqlib";
 const char MODULE_SRC[] =
   "module namespace t = 'urn:zorba:test:mt-store-rw';\n"
   "import module namespace dml =\n"
-  "  'http://zorba.io/modules/store/static/collections/dml';\n"
-  "declare namespace ann = 'http://zorba.io/annotations';\n"
+  "  'https://zorba-processor.github.io/zorba/modules/store/static/collections/dml';\n"
+  "declare namespace ann = 'https://zorba-processor.github.io/zorba/annotations';\n"
   "declare collection t:items as node()*;\n"
   "declare %ann:value-equality %ann:automatic index t:by-group\n"
   "  on nodes dml:collection(xs:QName('t:items'))\n"
@@ -57,13 +57,13 @@ const char PROLOG[] =
   "import module namespace t = 'urn:zorba:test:mt-store-rw'\n"
   "  at 'http://zorba-mt.test/store-rw/store.xqlib';\n"
   "import module namespace ddl =\n"
-  "  'http://zorba.io/modules/store/static/collections/ddl';\n"
+  "  'https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl';\n"
   "import module namespace dml =\n"
-  "  'http://zorba.io/modules/store/static/collections/dml';\n"
+  "  'https://zorba-processor.github.io/zorba/modules/store/static/collections/dml';\n"
   "import module namespace iddl =\n"
-  "  'http://zorba.io/modules/store/static/indexes/ddl';\n"
+  "  'https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl';\n"
   "import module namespace idml =\n"
-  "  'http://zorba.io/modules/store/static/indexes/dml';\n";
+  "  'https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml';\n";
 
 // Per group (1: updating writer, 2: sequential writer) and for the whole
 // collection: count mod 2 and sum; then whether the index and the collection

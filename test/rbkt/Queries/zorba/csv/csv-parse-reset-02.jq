@@ -1,6 +1,6 @@
 (: The same function, called twice in one query on inputs with different
  : headers, returns each input's own field names. :)
-import module namespace csv = "http://zorba.io/modules/json-csv";
+import module namespace csv = "https://zorba-processor.github.io/zorba/modules/json-csv";
 import module namespace jn = "http://jsoniq.org/functions";
 
 declare function local:parse( $s as string ) as string

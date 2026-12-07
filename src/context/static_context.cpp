@@ -371,26 +371,26 @@ const char*
 static_context::ZORBA_NS_PREFIX = "http://www.zorba-xquery.com/";
 
 const char*
-static_context::ZORBA_IO_NS_PREFIX = "http://zorba.io/";
+static_context::ZORBA_IO_NS_PREFIX = "https://zorba-processor.github.io/zorba/";
 
 const char*
 static_context::JSOUND_IO_NS_PREFIX = "http://jsound.io/";
 
 const char*
 static_context::ZORBA_MATH_FN_NS =
-"http://zorba.io/modules/math";
+"https://zorba-processor.github.io/zorba/modules/math";
 
 const char*
 static_context::ZORBA_BASE64_FN_NS =
-"http://zorba.io/modules/base64";
+"https://zorba-processor.github.io/zorba/modules/base64";
 
 const char*
 static_context::ZORBA_JSON_CSV_FN_NS =
-"http://zorba.io/modules/json-csv";
+"https://zorba-processor.github.io/zorba/modules/json-csv";
 
 const char*
 static_context::ZORBA_JSON_XML_FN_NS =
-"http://zorba.io/modules/json-xml";
+"https://zorba-processor.github.io/zorba/modules/json-xml";
 
 const char*
 static_context::ZORBA_JSOUND_FN_NS =
@@ -398,51 +398,51 @@ static_context::ZORBA_JSOUND_FN_NS =
 
 const char*
 static_context::ZORBA_REFERENCE_FN_NS =
-"http://zorba.io/modules/reference";
+"https://zorba-processor.github.io/zorba/modules/reference";
 
 const char*
 static_context::ZORBA_NODEPOS_FN_NS =
-"http://zorba.io/modules/node-position";
+"https://zorba-processor.github.io/zorba/modules/node-position";
 
 const char*
 static_context::ZORBA_STORE_DYNAMIC_COLLECTIONS_DDL_FN_NS =
-"http://zorba.io/modules/store/dynamic/collections/ddl";
+"https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl";
 
 const char*
 static_context::ZORBA_STORE_DYNAMIC_COLLECTIONS_DML_FN_NS =
-"http://zorba.io/modules/store/dynamic/collections/dml";
+"https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml";
 
 const char*
 static_context::ZORBA_STORE_STATIC_COLLECTIONS_DDL_FN_NS =
-"http://zorba.io/modules/store/static/collections/ddl";
+"https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
 
 const char*
 static_context::ZORBA_STORE_STATIC_COLLECTIONS_DML_FN_NS =
-"http://zorba.io/modules/store/static/collections/dml";
+"https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
 const char*
 static_context::ZORBA_STORE_STATIC_INDEXES_DDL_FN_NS =
-"http://zorba.io/modules/store/static/indexes/ddl";
+"https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl";
 
 const char*
 static_context::ZORBA_STORE_STATIC_INDEXES_DML_FN_NS =
-"http://zorba.io/modules/store/static/indexes/dml";
+"https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml";
 
 const char*
 static_context::ZORBA_STORE_STATIC_INTEGRITY_CONSTRAINTS_DDL_FN_NS =
-"http://zorba.io/modules/store/static/integrity-constraints/ddl";
+"https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/ddl";
 
 const char*
 static_context::ZORBA_STORE_STATIC_INTEGRITY_CONSTRAINTS_DML_FN_NS =
-"http://zorba.io/modules/store/static/integrity-constraints/dml";
+"https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/dml";
 
 const char*
 static_context::ZORBA_STORE_DOCUMENTS_FN_NS =
-"http://zorba.io/modules/store/documents";
+"https://zorba-processor.github.io/zorba/modules/store/documents";
 
 const char*
 static_context::ZORBA_STORE_UNORDERED_MAPS_FN_NS =
-"http://zorba.io/modules/unordered-maps";
+"https://zorba-processor.github.io/zorba/modules/unordered-maps";
 
 const char*
 static_context::JSONIQ_DM_NS =
@@ -454,31 +454,31 @@ static_context::JSONIQ_FN_NS =
 
 const char*
 static_context::ZORBA_SCHEMA_FN_NS =
-"http://zorba.io/modules/schema";
+"https://zorba-processor.github.io/zorba/modules/schema";
 
 const char*
 static_context::ZORBA_XQDOC_FN_NS =
-"http://zorba.io/modules/xqdoc";
+"https://zorba-processor.github.io/zorba/modules/xqdoc";
 
 const char*
 static_context::ZORBA_RANDOM_FN_NS =
-"http://zorba.io/modules/random";
+"https://zorba-processor.github.io/zorba/modules/random";
 
 const char*
 static_context::ZORBA_SCTX_FN_NS =
-"http://zorba.io/modules/sctx";
+"https://zorba-processor.github.io/zorba/modules/sctx";
 
 const char*
 static_context::ZORBA_DCTX_FN_NS =
-"http://zorba.io/modules/dctx";
+"https://zorba-processor.github.io/zorba/modules/dctx";
 
 const char*
 static_context::ZORBA_REFLECTION_FN_NS =
-"http://zorba.io/modules/reflection";
+"https://zorba-processor.github.io/zorba/modules/reflection";
 
 const char*
 static_context::ZORBA_UTIL_FN_NS =
-"http://zorba.io/util-functions";
+"https://zorba-processor.github.io/zorba/util-functions";
 
 const char*
 static_context::ZORBA_SCRIPTING_FN_NS =
@@ -486,69 +486,69 @@ static_context::ZORBA_SCRIPTING_FN_NS =
 
 const char*
 static_context::ZORBA_SEQ_FN_NS =
-"http://zorba.io/modules/sequence";
+"https://zorba-processor.github.io/zorba/modules/sequence";
 
 const char*
 static_context::ZORBA_STRING_FN_NS =
-"http://zorba.io/modules/string";
+"https://zorba-processor.github.io/zorba/modules/string";
 
 const char*
 static_context::ZORBA_URI_FN_NS =
-"http://zorba.io/modules/uri";
+"https://zorba-processor.github.io/zorba/modules/uri";
 
 const char*
 static_context::ZORBA_FETCH_FN_NS =
-"http://zorba.io/modules/fetch";
+"https://zorba-processor.github.io/zorba/modules/fetch";
 
 const char*
 static_context::ZORBA_NODE_FN_NS =
-"http://zorba.io/modules/node";
+"https://zorba-processor.github.io/zorba/modules/node";
 
 const char*
 static_context::ZORBA_ITEM_FN_NS =
-"http://zorba.io/modules/item";
+"https://zorba-processor.github.io/zorba/modules/item";
 
 const char*
 static_context::ZORBA_XML_FN_NS =
-"http://zorba.io/modules/xml";
+"https://zorba-processor.github.io/zorba/modules/xml";
 
 #ifndef ZORBA_NO_FULL_TEXT
 const char*
 static_context::ZORBA_FULL_TEXT_FN_NS =
-"http://zorba.io/modules/full-text";
+"https://zorba-processor.github.io/zorba/modules/full-text";
 #endif /* ZORBA_NO_FULL_TEXT */
 
 const char*
 static_context::ZORBA_DATETIME_FN_NS =
-"http://zorba.io/modules/datetime";
+"https://zorba-processor.github.io/zorba/modules/datetime";
 
 const char*
 static_context::ZORBA_XML_FN_OPTIONS_NS =
-"http://zorba.io/modules/xml-options";
+"https://zorba-processor.github.io/zorba/modules/xml-options";
 
 /***************************************************************************//**
   Target namespaces of zorba reserved modules
 ********************************************************************************/
 const char*
-static_context::XQUERY_OP_NS = "http://zorba.io/internal/xquery-ops";
+static_context::XQUERY_OP_NS = "https://zorba-processor.github.io/zorba/internal/xquery-ops";
 
 const char*
-static_context::ZORBA_OP_NS = "http://zorba.io/internal/zorba-ops";
+static_context::ZORBA_OP_NS = "https://zorba-processor.github.io/zorba/internal/zorba-ops";
 
 /***************************************************************************//**
   Options-related namespaces
 ********************************************************************************/
 const char*
-static_context::ZORBA_OPTIONS_NS = "http://zorba.io/options";
+static_context::ZORBA_OPTIONS_NS = "https://zorba-processor.github.io/zorba/options";
 
 const char*
-static_context::ZORBA_OPTION_WARN_NS = "http://zorba.io/options/warnings";
+static_context::ZORBA_OPTION_WARN_NS = "https://zorba-processor.github.io/zorba/options/warnings";
 
 const char*
-static_context::ZORBA_OPTION_FEATURE_NS = "http://zorba.io/options/features";
+static_context::ZORBA_OPTION_FEATURE_NS = "https://zorba-processor.github.io/zorba/options/features";
 
 const char*
-static_context::ZORBA_OPTION_OPTIM_NS = "http://zorba.io/options/optimizer";
+static_context::ZORBA_OPTION_OPTIM_NS = "https://zorba-processor.github.io/zorba/options/optimizer";
 
 const char*
 static_context::XQUERY_NS =
@@ -560,7 +560,7 @@ static_context::XQUERY_OPTION_NS =
 
 const char*
 static_context::ZORBA_VERSIONING_NS =
-"http://zorba.io/options/versioning";
+"https://zorba-processor.github.io/zorba/options/versioning";
 
 
 /***************************************************************************//**
@@ -1945,7 +1945,7 @@ void static_context::apply_url_resolvers(
     // We should never try to load the http-client module using its original URI,
     // because that URI starts with http:, so we'll try to load the http-client
     // module, leading to a stack overflow.
-    if (ZA_BEGINS_WITH(*url, "http://zorba.io/modules/http-client")
+    if (ZA_BEGINS_WITH(*url, "https://zorba-processor.github.io/zorba/modules/http-client")
         ||
         ZA_BEGINS_WITH(*url, "http://www.zorba-xquery.com/modules/http-client"))
     {

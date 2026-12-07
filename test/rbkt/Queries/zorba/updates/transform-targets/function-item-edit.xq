@@ -1,7 +1,7 @@
 (: The function that edits a node of a collection in the modify clause is called
    through a function item, and the loop reads that node after each call. :)
-import module namespace ddl = "http://zorba.io/modules/store/dynamic/collections/ddl";
-import module namespace dml = "http://zorba.io/modules/store/dynamic/collections/dml";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml";
 declare function local:grow($k) {
   copy $c := <x/>
   modify dml:edit(dml:collection(xs:QName("local:c"))[1],

@@ -27,8 +27,8 @@ jsoniq version "1.0";
  : @project Zorba/XML and JSON Data Model/Atomic/String
  :
  :)
-module namespace string = "http://zorba.io/modules/string";
-declare namespace ver = "http://zorba.io/options/versioning";
+module namespace string = "https://zorba-processor.github.io/zorba/modules/string";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (:~

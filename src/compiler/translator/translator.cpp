@@ -3559,15 +3559,15 @@ void checkModuleImportCapability(const zstring& targetNS, const QueryLoc& loc)
     // The file module reads and writes; either capability lets it in.
     { "http://expath.org/ns/file",
       Capability::FileRead, Capability::FileWrite },
-    { "http://zorba.io/modules/http-client",
+    { "https://zorba-processor.github.io/zorba/modules/http-client",
       Capability::Network, Capability::Network },
     { "http://www.zorba-xquery.com/modules/http-client",
       Capability::Network, Capability::Network },
-    { "http://zorba.io/modules/http-client-wrapper",
+    { "https://zorba-processor.github.io/zorba/modules/http-client-wrapper",
       Capability::Network, Capability::Network },
     { "http://expath.org/ns/http-client",
       Capability::Network, Capability::Network },
-    { "http://zorba.io/modules/ftp-client",
+    { "https://zorba-processor.github.io/zorba/modules/ftp-client",
       Capability::Network, Capability::Network },
   };
 

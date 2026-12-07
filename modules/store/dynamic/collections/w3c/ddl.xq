@@ -25,25 +25,25 @@ xquery version "3.0";
  : However, please note that we do not advise users to use collections
  : identified by URIs.
  : Instead, we refer to the
- : <a href="http://zorba.io/documentation/latest/zorba/architecture/data_lifecycle">data lifecycle documentation</a>.
+ : <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/data_lifecycle">data lifecycle documentation</a>.
  : It gives an overview of several ways to work with collections, documents,
  : and other data-structures.
  :
- : @see <a href="http://zorba.io/documentation/latest/zorba/architecture/data_lifecycle">Data Lifecycle</a>
- : @see http://zorba.io/modules/latest/zorba.io/modules/store/dynamic/collections/w3c/dml
- : @see http://zorba.io/modules/latest/zorba.io/modules/store/dynamic/collections/ddl
- : @see http://zorba.io/modules/latest/zorba.io/modules/store/dynamic/collections/dml
- : @see http://zorba.io/modules/latest/zorba.io/errors
+ : @see <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/data_lifecycle">Data Lifecycle</a>
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/modules/store/dynamic/collections/w3c/dml
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/modules/store/dynamic/collections/ddl
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/modules/store/dynamic/collections/dml
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/errors
  :
  : @author Matthias Brantner, David Graf, Till Westmann, Markos Zaharioudakis
  : @project Zorba/Data Store/Collections/W3C Data Definition
  :)
-module namespace ddl = "http://zorba.io/modules/store/dynamic/collections/w3c/ddl";
+module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/ddl";
 
-import module namespace qddl = "http://zorba.io/modules/store/dynamic/collections/ddl";
+import module namespace qddl = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl";
 
-declare namespace zerr = "http://zorba.io/errors";
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "2.0";
 
 (:===========================================================================:)

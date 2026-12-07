@@ -1,7 +1,7 @@
 <xs:schema
   xmlns:xs="http://www.w3.org/2001/XMLSchema"
-  targetNamespace="http://zorba.io/test/revalidation-empty"
-  xmlns="http://zorba.io/test/revalidation-empty"
+  targetNamespace="https://zorba-processor.github.io/zorba/test/revalidation-empty"
+  xmlns="https://zorba-processor.github.io/zorba/test/revalidation-empty"
   elementFormDefault="qualified">
 
   <xs:simpleType name="integers">

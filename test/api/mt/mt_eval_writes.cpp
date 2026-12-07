@@ -37,8 +37,8 @@ const unsigned CALLS = 200;
 
 // local:bump assigns $n in an eval query; local:leave exits its body.
 const char CREATOR[] =
-  "import module namespace reflection = \"http://zorba.io/modules/reflection\";\n"
-  "declare namespace an = \"http://zorba.io/annotations\";\n"
+  "import module namespace reflection = \"https://zorba-processor.github.io/zorba/modules/reflection\";\n"
+  "declare namespace an = \"https://zorba-processor.github.io/zorba/annotations\";\n"
   "declare variable $n := 0;\n"
   "declare %an:sequential function local:bump()\n"
   "{ reflection:eval-s(\"$n := $n + 1; $n\") };\n"

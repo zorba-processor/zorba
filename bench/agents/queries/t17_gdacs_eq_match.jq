@@ -1,7 +1,7 @@
 (: Ground truth of t17_gdacs_eq_match (see tasks/tasks.json). GDACS dates are
  : RFC 822 ("Thu, 29 Oct 2026 07:49:50 GMT"); USGS times are milliseconds
  : since the epoch. :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 import module namespace jn = "http://jsoniq.org/functions";
 declare namespace math = "http://www.w3.org/2005/xpath-functions/math";
 declare namespace gdacs = "http://www.gdacs.org";

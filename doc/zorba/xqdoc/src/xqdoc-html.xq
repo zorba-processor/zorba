@@ -18,12 +18,12 @@ module namespace xqdoc-html = "http://www.zorba-xquery.com/xqdoc-html";
 
 import module namespace file = "http://expath.org/ns/file";
 
-import module namespace xqdoc = "http://zorba.io/modules/xqdoc";
+import module namespace xqdoc = "https://zorba-processor.github.io/zorba/modules/xqdoc";
 import module namespace batch = "http://www.zorba-xquery.com/modules/xqdoc/batch" at "batch.xq";
 
-declare namespace an  = "http://zorba.io/annotations";
+declare namespace an  = "https://zorba-processor.github.io/zorba/annotations";
 declare namespace xqd = "http://www.xqdoc.org/1.0";
-declare namespace z   = "http://zorba.io/manifest";
+declare namespace z   = "https://zorba-processor.github.io/zorba/manifest";
 declare namespace xs  = "http://www.w3.org/2001/XMLSchema";
 
 declare function xqdoc-html:id($label as xs:string)

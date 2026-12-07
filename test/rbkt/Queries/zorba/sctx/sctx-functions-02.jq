@@ -1,7 +1,7 @@
 jsoniq version "1.0";
 
 import module namespace file = "http://expath.org/ns/file";
-import module namespace sctx = "http://zorba.io/modules/sctx";
+import module namespace sctx = "https://zorba-processor.github.io/zorba/modules/sctx";
 
 for $f in sctx:functions()
 where exists( $f.annotations )

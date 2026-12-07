@@ -1,4 +1,4 @@
-import schema namespace t = "http://zorba.io/test/nilled" at "nilled.xsd";
+import schema namespace t = "https://zorba-processor.github.io/zorba/test/nilled" at "nilled.xsd";
 declare revalidation lax;
 
 (: Revalidation after an update that makes the element nil sets the nilled property :)

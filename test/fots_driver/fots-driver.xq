@@ -26,7 +26,7 @@ import module namespace functx =
   "http://www.functx.com";
 
 import module namespace datetime  =
-  "http://zorba.io/modules/datetime";
+  "https://zorba-processor.github.io/zorba/modules/datetime";
 
 import module namespace eval =
   "http://www.zorba-xquery.com/fots-driver/evaluate" at "evaluate.xq";
@@ -54,7 +54,7 @@ declare namespace fots =
   "http://www.w3.org/2010/09/qt-fots-catalog";
 
 declare namespace ann =
-  "http://zorba.io/annotations";
+  "https://zorba-processor.github.io/zorba/annotations";
 
 (:~
  : Returns the names of all qualifying test-sets.
@@ -1000,19 +1000,19 @@ declare %private function driver:create-ZQ-query(
     (
     (
     "",
-    "import module namespace zq = 'http://zorba.io/modules/zorba-query';",
+    "import module namespace zq = 'https://zorba-processor.github.io/zorba/modules/zorba-query';",
    
     if ($needsDTDValidation) then
-      ("import module namespace zorba-xml = 'http://zorba.io/modules/xml';",
-       "import schema namespace opt       = 'http://zorba.io/modules/xml-options';")
+      ("import module namespace zorba-xml = 'https://zorba-processor.github.io/zorba/modules/xml';",
+       "import schema namespace opt       = 'https://zorba-processor.github.io/zorba/modules/xml-options';")
     else (),
    
     if (exists($resolver))
-    then "declare namespace resolver = 'http://zorba.io/modules/zorba-query/url-resolver';"
+    then "declare namespace resolver = 'https://zorba-processor.github.io/zorba/modules/zorba-query/url-resolver';"
     else (),
 
     if (exists($mapper))
-    then "declare namespace mapper = 'http://zorba.io/modules/zorba-query/uri-mapper';"
+    then "declare namespace mapper = 'https://zorba-processor.github.io/zorba/modules/zorba-query/uri-mapper';"
     else (),
 
     "",

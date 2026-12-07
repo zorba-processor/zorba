@@ -1,5 +1,5 @@
 (: A static call beside such a call stays in the loop. :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare %an:assignable variable $g := 0;
 declare function local:work($n) { sum(for $j in 1 to $n return $j * 2) };
 declare function local:inc($x) { $x + 1 };

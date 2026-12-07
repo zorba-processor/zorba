@@ -1,7 +1,7 @@
 (: Unquoted T and Y are cast to true, F and N to false (documented csv:parse
  : behavior); quoted ones stay strings, and with cast-unquoted-values false
  : all of them stay strings. :)
-import module namespace csv = "http://zorba.io/modules/json-csv";
+import module namespace csv = "https://zorba-processor.github.io/zorba/modules/json-csv";
 import module namespace jn = "http://jsoniq.org/functions";
 
 string-join(

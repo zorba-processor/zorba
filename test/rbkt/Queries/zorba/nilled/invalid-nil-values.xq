@@ -1,4 +1,4 @@
-import schema namespace t = "http://zorba.io/test/nilled" at "nilled.xsd";
+import schema namespace t = "https://zorba-processor.github.io/zorba/test/nilled" at "nilled.xsd";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 (: xsi:nil must be an xs:boolean: other values make validation fail :)

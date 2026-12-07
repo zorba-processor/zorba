@@ -1706,7 +1706,7 @@ std::string StaticContextImpl::createInvokeQuery(
 
   // prolog
   lOut
-    << "import module namespace ref = 'http://zorba.io/modules/reflection';"
+    << "import module namespace ref = 'https://zorba-processor.github.io/zorba/modules/reflection';"
     << std::endl;
 
   lOut << "declare variable $xxx-func-name as xs:QName external;" << std::endl;

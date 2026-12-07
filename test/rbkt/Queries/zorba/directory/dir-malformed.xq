@@ -1,6 +1,6 @@
 (: A malformed document does not abort the iteration: it is returned as an
  : error object (code, namespace, message) next to the parsed ones. :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 import module namespace jn = "http://jsoniq.org/functions";
 
 declare variable $rbktPath as xs:string external;

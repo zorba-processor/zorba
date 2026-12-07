@@ -289,7 +289,7 @@ int soak( std::string const &format, std::string const &scenario, int files,
     write_file( i, bytes, i );
 
   std::string const import(
-    "import module namespace dir = \"http://zorba.io/modules/directory\";\n" );
+    "import module namespace dir = \"https://zorba-processor.github.io/zorba/modules/directory\";\n" );
   std::string const scan_query( json_string( import +
     "count(for $d in dir:documents($dir:root) "
     "where exists($d(\"content\")) or exists($d(\"error\")) return $d)" ) );

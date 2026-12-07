@@ -1,6 +1,6 @@
 (: x:parse-html on the kind of report an LLM writes: implied end tags, void
    elements, HTML entities, raw script/style text, a boolean attribute. :)
-import module namespace x = "http://zorba.io/modules/xml";
+import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
 
 let $doc := x:parse-html(
 '<!DOCTYPE html>

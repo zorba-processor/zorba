@@ -1,5 +1,5 @@
 (: Ground truth of t15_city_nearest_quake (see tasks/tasks.json). :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 import module namespace jn = "http://jsoniq.org/functions";
 declare namespace math = "http://www.w3.org/2005/xpath-functions/math";
 

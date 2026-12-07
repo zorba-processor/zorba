@@ -14,7 +14,7 @@
  : limitations under the License.
 :)
 
-import module namespace util = "http://zorba.io/diagnostic/util"
+import module namespace util = "https://zorba-processor.github.io/zorba/diagnostic/util"
   at "diagnostic_util.xq";
 
 declare function local:declare-qname-classes( $doc ) as xs:string*
@@ -22,7 +22,7 @@ declare function local:declare-qname-classes( $doc ) as xs:string*
   for $namespace in $doc//namespace
   let $class := concat( $namespace/@class-prefix, "QName" )
   let $uri :=
-    if ( starts-with( $namespace/@uri, "http:" ) )
+    if ( matches( $namespace/@uri, "^https?:" ) )
     then concat( '"', $namespace/@uri, '"' )
     else $namespace/@uri
   let $kind-function :=

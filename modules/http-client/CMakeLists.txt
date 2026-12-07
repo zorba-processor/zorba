@@ -30,11 +30,11 @@ IF (ZORBA_HAVE_CURL)
       LINK_LIBRARIES ${CURL_LIBRARIES} ${ZorbaUtilCurlModule_LIBS})
 
     DECLARE_ZORBA_MODULE(FILE json/http-client.xq VERSION 1.0
-      URI "http://zorba.io/modules/http-client"
+      URI "https://zorba-processor.github.io/zorba/modules/http-client"
       LINK_LIBRARIES ${CURL_LIBRARIES} ${ZorbaUtilCurlModule_LIBS})
 
     DECLARE_ZORBA_MODULE(FILE conv/http-client-wrapper.xq VERSION 1.0
-      URI "http://zorba.io/modules/http-client-wrapper"
+      URI "https://zorba-processor.github.io/zorba/modules/http-client-wrapper"
       LINK_LIBRARIES ${CURL_LIBRARIES} ${ZorbaUtilCurlModule_LIBS})
 
   ENDIF (ZorbaUtilCurlModule_FOUND)

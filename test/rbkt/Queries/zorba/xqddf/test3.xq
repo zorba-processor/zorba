@@ -1,7 +1,7 @@
-import module namespace ddl = "http://zorba.io/modules/store/static/collections/ddl";
-import module namespace dml = "http://zorba.io/modules/store/static/collections/dml";
-import module namespace index_ddl = "http://zorba.io/modules/store/static/indexes/ddl";
-import module namespace index_dml = "http://zorba.io/modules/store/static/indexes/dml";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
+import module namespace index_ddl = "https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl";
+import module namespace index_dml = "https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml";
 
 import module namespace test3 = "www.test3.com" at "test3.xqlib";
 

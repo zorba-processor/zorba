@@ -1,5 +1,5 @@
 import module namespace file = "http://expath.org/ns/file";
-import module namespace csv = "http://zorba.io/modules/json-csv";
+import module namespace csv = "https://zorba-processor.github.io/zorba/modules/json-csv";
 
 (: The file loses its mark between two reads of the same string: no text goes. :)
 variable $f := concat(file:resolve-path("."), file:directory-separator(), "bom-rewrite.csv");

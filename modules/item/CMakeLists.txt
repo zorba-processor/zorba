@@ -13,4 +13,4 @@
 # limitations under the License.
 
 DECLARE_ZORBA_MODULE(FILE item.xq VERSION 1.0
-  URI "http://zorba.io/modules/item")
+  URI "https://zorba-processor.github.io/zorba/modules/item")

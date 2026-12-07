@@ -134,10 +134,10 @@ void test_modifiers()
         p.getNetworkPrefixes()[0] == "https://api.example.com/v1/");
 
   p.addNativeModule("http://expath.org/ns/file")
-   .addNativeModule("http://zorba.io/modules/sleep");
+   .addNativeModule("https://zorba-processor.github.io/zorba/modules/sleep");
   CHECK(p.getNativeModules().size() == 2 &&
         p.getNativeModules()[0] == "http://expath.org/ns/file" &&
-        p.getNativeModules()[1] == "http://zorba.io/modules/sleep");
+        p.getNativeModules()[1] == "https://zorba-processor.github.io/zorba/modules/sleep");
 }
 
 void test_copy_semantics()
@@ -166,15 +166,15 @@ void test_copy_semantics()
   SecurityPolicy m2(m1);
   CHECK(m2 == m1);
   CHECK(m2.getNativeModules().size() == 1);
-  m2.addNativeModule("http://zorba.io/modules/sleep");
+  m2.addNativeModule("https://zorba-processor.github.io/zorba/modules/sleep");
   CHECK(m1.getNativeModules().size() == 1);
   CHECK(m2 != m1);
   CHECK(m1 != SecurityPolicy::secure().allow(Capability::NativeModules));
   SecurityPolicy m3 = SecurityPolicy::secure()
     .allow(Capability::NativeModules)
-    .addNativeModule("http://zorba.io/modules/sleep")
+    .addNativeModule("https://zorba-processor.github.io/zorba/modules/sleep")
     .addNativeModule("http://expath.org/ns/file")
-    .addNativeModule("http://zorba.io/modules/sleep");
+    .addNativeModule("https://zorba-processor.github.io/zorba/modules/sleep");
   CHECK(m3 == m2);
 
   SecurityPolicy& cref = c;
@@ -225,12 +225,12 @@ void test_narrowing()
   // denies NativeModules.
   SecurityPolicy m1 = SecurityPolicy::unrestricted()
     .addNativeModule("http://expath.org/ns/file")
-    .addNativeModule("http://zorba.io/modules/sleep");
+    .addNativeModule("https://zorba-processor.github.io/zorba/modules/sleep");
   SecurityPolicy m2 = SecurityPolicy::unrestricted()
-    .addNativeModule("http://zorba.io/modules/sleep")
-    .addNativeModule("http://zorba.io/modules/zorba-query");
+    .addNativeModule("https://zorba-processor.github.io/zorba/modules/sleep")
+    .addNativeModule("https://zorba-processor.github.io/zorba/modules/zorba-query");
   SecurityPolicy m3 = SecurityPolicy::unrestricted()
-    .addNativeModule("http://zorba.io/modules/sleep-more");
+    .addNativeModule("https://zorba-processor.github.io/zorba/modules/sleep-more");
   CHECK(m1.narrowedBy(u) == m1);
   CHECK(u.narrowedBy(m1) == m1);
   CHECK(m1.narrowedBy(u).getNativeModules().size() == 2);
@@ -238,7 +238,7 @@ void test_narrowing()
   CHECK(m12 == m2.narrowedBy(m1));
   CHECK(m12.allows(Capability::NativeModules));
   CHECK(m12.getNativeModules().size() == 1 &&
-        m12.getNativeModules()[0] == "http://zorba.io/modules/sleep");
+        m12.getNativeModules()[0] == "https://zorba-processor.github.io/zorba/modules/sleep");
   CHECK(m12.isWithin(m1));
   CHECK(m1.isWithin(u));
   CHECK(!u.isWithin(m1));
@@ -374,7 +374,7 @@ void test_plan_serialization(Zorba* z)
     .allow(Capability::Environment)
     .addNetworkPrefix("https://api.example.com/v1/")
     .allow(Capability::NativeModules)
-    .addNativeModule("http://zorba.io/modules/http-client")
+    .addNativeModule("https://zorba-processor.github.io/zorba/modules/http-client")
     .setAllowPrivateAddresses(true)
     .setTimeout(seconds(7))
     .setMaxCallDepth(99)

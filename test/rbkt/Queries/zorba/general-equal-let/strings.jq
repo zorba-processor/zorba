@@ -1,7 +1,7 @@
 (: Orders placed that no shipment names, written as a general = against a LET
    var bound to the distinct ids of the shipments. From its second comparison
    on, the var is hashed: the answer is that of comparing each pair. :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %an:nondeterministic function local:events()
 {

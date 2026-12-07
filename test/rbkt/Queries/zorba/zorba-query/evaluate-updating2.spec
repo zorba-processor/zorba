@@ -1,1 +1,1 @@
-Error: http://zorba.io/modules/zorba-query:QUERY_IS_SEQUENTIAL
+Error: https://zorba-processor.github.io/zorba/modules/zorba-query:QUERY_IS_SEQUENTIAL

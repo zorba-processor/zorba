@@ -1,5 +1,5 @@
-import module namespace schema = "http://zorba.io/modules/schema";
-import schema namespace t = "http://zorba.io/test/nilled" at "nilled.xsd";
+import module namespace schema = "https://zorba-processor.github.io/zorba/modules/schema";
+import schema namespace t = "https://zorba-processor.github.io/zorba/test/nilled" at "nilled.xsd";
 declare revalidation lax;
 
 (: Validation in place sets the nilled property :)

@@ -1,1 +1,1 @@
-fn:index-of (("a", "b", "c"), "a", "http://zorba.io/collations/IDENTICAL/en/US")
+fn:index-of (("a", "b", "c"), "a", "https://zorba-processor.github.io/zorba/collations/IDENTICAL/en/US")

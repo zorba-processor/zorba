@@ -2,8 +2,8 @@
   Test x:parse() with a single top element which has an attribute
 :)
 
-import module namespace x = "http://zorba.io/modules/xml";
-import schema namespace opt = "http://zorba.io/modules/xml-options";
+import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
+import schema namespace opt = "https://zorba-processor.github.io/zorba/modules/xml-options";
 
 x:parse(
   "<template head='test'></template>",

@@ -6,7 +6,7 @@ import module namespace functx3 = "http://test.example.com/compile-time/lib/func
 import module namespace functx4 = "http://test.example.com/compile-time/lib/functx4" at "functx4.xqlib";
 import module namespace functx5 = "http://test.example.com/compile-time/lib/functx5" at "functx5.xqlib";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare function def:t ()
 {

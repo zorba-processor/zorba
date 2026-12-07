@@ -1,1 +1,1 @@
-Error: http://zorba.io/modules/zorba-query:NO_QUERY_MATCH
+Error: https://zorba-processor.github.io/zorba/modules/zorba-query:NO_QUERY_MATCH

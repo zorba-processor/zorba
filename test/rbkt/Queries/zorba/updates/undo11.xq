@@ -1,8 +1,8 @@
 import module namespace m = 'xqueryzorba.org/test/xqddf/ic' at '../xqddf/ic.xqlib';
-import module namespace ddl = "http://zorba.io/modules/store/static/collections/ddl";
-import module namespace dml = "http://zorba.io/modules/store/static/collections/dml";
-import module namespace ic_ddl = "http://zorba.io/modules/store/static/integrity-constraints/ddl";
-import module namespace schema = "http://zorba.io/modules/schema";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
+import module namespace ic_ddl = "https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/ddl";
+import module namespace schema = "https://zorba-processor.github.io/zorba/modules/schema";
 import module namespace u = "http://www.zorba-xquery.com/test/undo/utils" at "utils.xqlib";
 import schema namespace s="http://www.zorba-xquery.org/schema" at "shiporder.xsd";
 

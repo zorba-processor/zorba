@@ -45,7 +45,7 @@
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#define ZORBA_NS_BASE           "http://zorba.io/"
+#define ZORBA_NS_BASE           "https://zorba-processor.github.io/zorba/"
 #define ZORBA_COLLATION_NS_BASE ZORBA_NS_BASE "collations/"
 
 #define ZORBA_DEF_COLLATION_NS  ZORBA_COLLATION_NS_BASE "IDENTICAL/en/US"

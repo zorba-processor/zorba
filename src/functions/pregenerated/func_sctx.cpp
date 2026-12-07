@@ -297,7 +297,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_base_uri,
-        (createQName("http://zorba.io/modules/sctx","","base-uri"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","base-uri"), 
         GENV_TYPESYSTEM.STRING_TYPE_QUESTION),
         FunctionConsts::FN_ZORBA_SCTX_BASE_URI_0);
 
@@ -308,7 +308,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_boundary_space_policy,
-        (createQName("http://zorba.io/modules/sctx","","boundary-space-policy"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","boundary-space-policy"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE),
         FunctionConsts::FN_ZORBA_SCTX_BOUNDARY_SPACE_POLICY_0);
 
@@ -319,7 +319,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_construction_mode,
-        (createQName("http://zorba.io/modules/sctx","","construction-mode"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","construction-mode"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE),
         FunctionConsts::FN_ZORBA_SCTX_CONSTRUCTION_MODE_0);
 
@@ -330,7 +330,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_copy_namespaces_mode,
-        (createQName("http://zorba.io/modules/sctx","","copy-namespaces-mode"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","copy-namespaces-mode"), 
         GENV_TYPESYSTEM.STRING_TYPE_PLUS),
         FunctionConsts::FN_ZORBA_SCTX_COPY_NAMESPACES_MODE_0);
 
@@ -341,7 +341,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_default_collation,
-        (createQName("http://zorba.io/modules/sctx","","default-collation"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","default-collation"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE),
         FunctionConsts::FN_ZORBA_SCTX_DEFAULT_COLLATION_0);
 
@@ -352,7 +352,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_default_collection_type,
-        (createQName("http://zorba.io/modules/sctx","","default-collection-type"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","default-collection-type"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE),
         FunctionConsts::FN_ZORBA_SCTX_DEFAULT_COLLECTION_TYPE_0);
 
@@ -363,7 +363,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_default_function_namespace,
-        (createQName("http://zorba.io/modules/sctx","","default-function-namespace"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","default-function-namespace"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE),
         FunctionConsts::FN_ZORBA_SCTX_DEFAULT_FUNCTION_NAMESPACE_0);
 
@@ -374,7 +374,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_default_order,
-        (createQName("http://zorba.io/modules/sctx","","default-order"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","default-order"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE),
         FunctionConsts::FN_ZORBA_SCTX_DEFAULT_ORDER_0);
 
@@ -385,7 +385,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_function_annotations,
-        (createQName("http://zorba.io/modules/sctx","","function-annotations"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","function-annotations"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.INTEGER_TYPE_ONE, 
         GENV_TYPESYSTEM.QNAME_TYPE_STAR),
@@ -398,7 +398,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_function_arguments_count,
-        (createQName("http://zorba.io/modules/sctx","","function-arguments-count"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","function-arguments-count"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.INT_TYPE_STAR),
         FunctionConsts::FN_ZORBA_SCTX_FUNCTION_ARGUMENTS_COUNT_1);
@@ -410,7 +410,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_function_names,
-        (createQName("http://zorba.io/modules/sctx","","function-names"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","function-names"), 
         GENV_TYPESYSTEM.QNAME_TYPE_STAR),
         FunctionConsts::FN_ZORBA_SCTX_FUNCTION_NAMES_0);
 
@@ -421,7 +421,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_functions,
-        (createQName("http://zorba.io/modules/sctx","","functions"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","functions"), 
         GENV_TYPESYSTEM.JSON_OBJECT_TYPE_STAR),
         FunctionConsts::FN_ZORBA_SCTX_FUNCTIONS_0);
 
@@ -432,7 +432,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_in_scope_attribute_declarations,
-        (createQName("http://zorba.io/modules/sctx","","in-scope-attribute-declarations"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","in-scope-attribute-declarations"), 
         GENV_TYPESYSTEM.QNAME_TYPE_STAR),
         FunctionConsts::FN_ZORBA_SCTX_IN_SCOPE_ATTRIBUTE_DECLARATIONS_0);
 
@@ -443,7 +443,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_in_scope_attribute_groups,
-        (createQName("http://zorba.io/modules/sctx","","in-scope-attribute-groups"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","in-scope-attribute-groups"), 
         GENV_TYPESYSTEM.QNAME_TYPE_STAR),
         FunctionConsts::FN_ZORBA_SCTX_IN_SCOPE_ATTRIBUTE_GROUPS_0);
 
@@ -454,7 +454,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_in_scope_element_declarations,
-        (createQName("http://zorba.io/modules/sctx","","in-scope-element-declarations"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","in-scope-element-declarations"), 
         GENV_TYPESYSTEM.QNAME_TYPE_STAR),
         FunctionConsts::FN_ZORBA_SCTX_IN_SCOPE_ELEMENT_DECLARATIONS_0);
 
@@ -465,7 +465,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_in_scope_element_groups,
-        (createQName("http://zorba.io/modules/sctx","","in-scope-element-groups"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","in-scope-element-groups"), 
         GENV_TYPESYSTEM.QNAME_TYPE_STAR),
         FunctionConsts::FN_ZORBA_SCTX_IN_SCOPE_ELEMENT_GROUPS_0);
 
@@ -476,7 +476,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_in_scope_schema_types,
-        (createQName("http://zorba.io/modules/sctx","","in-scope-schema-types"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","in-scope-schema-types"), 
         GENV_TYPESYSTEM.QNAME_TYPE_STAR),
         FunctionConsts::FN_ZORBA_SCTX_IN_SCOPE_SCHEMA_TYPES_0);
 
@@ -487,7 +487,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_in_scope_variables,
-        (createQName("http://zorba.io/modules/sctx","","in-scope-variables"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","in-scope-variables"), 
         GENV_TYPESYSTEM.QNAME_TYPE_STAR),
         FunctionConsts::FN_ZORBA_SCTX_IN_SCOPE_VARIABLES_0);
 
@@ -498,7 +498,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_option,
-        (createQName("http://zorba.io/modules/sctx","","option"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","option"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRING_TYPE_QUESTION),
         FunctionConsts::FN_ZORBA_SCTX_OPTION_1);
@@ -510,7 +510,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_ordering_mode,
-        (createQName("http://zorba.io/modules/sctx","","ordering-mode"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","ordering-mode"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE),
         FunctionConsts::FN_ZORBA_SCTX_ORDERING_MODE_0);
 
@@ -521,7 +521,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_statically_known_collations,
-        (createQName("http://zorba.io/modules/sctx","","statically-known-collations"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","statically-known-collations"), 
         GENV_TYPESYSTEM.ANY_URI_TYPE_STAR),
         FunctionConsts::FN_ZORBA_SCTX_STATICALLY_KNOWN_COLLATIONS_0);
 
@@ -532,7 +532,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_statically_known_documents,
-        (createQName("http://zorba.io/modules/sctx","","statically-known-documents"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","statically-known-documents"), 
         GENV_TYPESYSTEM.ANY_URI_TYPE_STAR),
         FunctionConsts::FN_ZORBA_SCTX_STATICALLY_KNOWN_DOCUMENTS_0);
 
@@ -543,7 +543,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_statically_known_document_type,
-        (createQName("http://zorba.io/modules/sctx","","statically-known-document-type"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","statically-known-document-type"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE),
         FunctionConsts::FN_ZORBA_SCTX_STATICALLY_KNOWN_DOCUMENT_TYPE_1);
@@ -555,7 +555,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_statically_known_namespace_binding,
-        (createQName("http://zorba.io/modules/sctx","","statically-known-namespace-binding"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","statically-known-namespace-binding"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.STRING_TYPE_QUESTION),
         FunctionConsts::FN_ZORBA_SCTX_STATICALLY_KNOWN_NAMESPACE_BINDING_1);
@@ -567,7 +567,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_statically_known_namespaces,
-        (createQName("http://zorba.io/modules/sctx","","statically-known-namespaces"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","statically-known-namespaces"), 
         GENV_TYPESYSTEM.STRING_TYPE_STAR),
         FunctionConsts::FN_ZORBA_SCTX_STATICALLY_KNOWN_NAMESPACES_0);
 
@@ -578,7 +578,7 @@ void populate_context_sctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_sctx_xpath10_compatibility_mode,
-        (createQName("http://zorba.io/modules/sctx","","xpath10-compatibility-mode"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sctx","","xpath10-compatibility-mode"), 
         GENV_TYPESYSTEM.BOOLEAN_TYPE_ONE),
         FunctionConsts::FN_ZORBA_SCTX_XPATH10_COMPATIBILITY_MODE_0);
 

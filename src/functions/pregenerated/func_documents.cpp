@@ -87,7 +87,7 @@ void populate_context_documents(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_documents_available_documents,
-        (createQName("http://zorba.io/modules/store/documents","","available-documents"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/documents","","available-documents"), 
         GENV_TYPESYSTEM.STRING_TYPE_STAR),
         FunctionConsts::ZORBA_STORE_DOCUMENTS_AVAILABLE_DOCUMENTS_0);
 
@@ -98,7 +98,7 @@ void populate_context_documents(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_documents_is_available_document,
-        (createQName("http://zorba.io/modules/store/documents","","is-available-document"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/documents","","is-available-document"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.BOOLEAN_TYPE_ONE),
         FunctionConsts::ZORBA_STORE_DOCUMENTS_IS_AVAILABLE_DOCUMENT_1);
@@ -110,7 +110,7 @@ void populate_context_documents(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_documents_put,
-        (createQName("http://zorba.io/modules/store/documents","","put"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/documents","","put"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.DOCUMENT_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
@@ -123,7 +123,7 @@ void populate_context_documents(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_documents_remove,
-        (createQName("http://zorba.io/modules/store/documents","","remove"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/documents","","remove"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
         FunctionConsts::ZORBA_STORE_DOCUMENTS_REMOVE_1);
@@ -135,7 +135,7 @@ void populate_context_documents(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_documents_document,
-        (createQName("http://zorba.io/modules/store/documents","","document"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/documents","","document"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.DOCUMENT_TYPE_ONE),
         FunctionConsts::ZORBA_STORE_DOCUMENTS_DOCUMENT_1);

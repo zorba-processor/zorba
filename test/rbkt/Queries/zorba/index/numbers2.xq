@@ -1,15 +1,15 @@
 import module namespace num = "http://www.w3.org/TestModules/numbers" at "numbers.xqlib";
 
-import module namespace ddl = "http://zorba.io/modules/store/static/collections/ddl";
-import module namespace dml = "http://zorba.io/modules/store/static/collections/dml";
-import module namespace iddl = "http://zorba.io/modules/store/static/indexes/ddl";
-import module namespace idml = "http://zorba.io/modules/store/static/indexes/dml";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
+import module namespace iddl = "https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl";
+import module namespace idml = "https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml";
 
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
-import module namespace schema = "http://zorba.io/modules/schema";
+import module namespace schema = "https://zorba-processor.github.io/zorba/modules/schema";
 
-import schema namespace s = "http://zorba.io/numbers.xsd" at "numbers.xsd";
+import schema namespace s = "https://zorba-processor.github.io/zorba/numbers.xsd" at "numbers.xsd";
 
 declare variable $doc :=
 <numbers>

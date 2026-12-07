@@ -1,6 +1,6 @@
-import module namespace map = "http://zorba.io/modules/unordered-maps";
+import module namespace map = "https://zorba-processor.github.io/zorba/modules/unordered-maps";
 
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 

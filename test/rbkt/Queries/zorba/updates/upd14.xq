@@ -1,6 +1,6 @@
 import schema namespace f = "http://www.evaluescience.com/schemas/forms" at "forms.xsd";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %an:sequential function local:test2() 
 {

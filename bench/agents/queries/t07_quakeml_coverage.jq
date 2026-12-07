@@ -1,5 +1,5 @@
 (: Ground truth of t07_quakeml_coverage (see tasks/tasks.json). :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 import module namespace jn = "http://jsoniq.org/functions";
 declare namespace q = "http://quakeml.org/xmlns/bed/1.2";
 declare namespace catalog = "http://anss.org/xmlns/catalog/0.1";

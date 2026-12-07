@@ -1,4 +1,4 @@
-import module namespace zq = 'http://zorba.io/modules/zorba-query';
+import module namespace zq = 'https://zorba-processor.github.io/zorba/modules/zorba-query';
 
 variable $query-key1 := zq:prepare-main-module("1+1");
 variable $query-key2 := zq:prepare-main-module("1+2");

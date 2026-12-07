@@ -1,5 +1,5 @@
 (: Ground truth of t10_low_inclination (see tasks/tasks.json). :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 
 let $omm := dir:open($dir:root, "satellites/celestrak_stations_omm.xml")("content")
 return {

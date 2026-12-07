@@ -824,7 +824,7 @@ void check_result( Server &server, std::string const &query,
 }
 
 std::string const dir_import(
-  "import module namespace dir = \"http://zorba.io/modules/directory\";\n" );
+  "import module namespace dir = \"https://zorba-processor.github.io/zorba/modules/directory\";\n" );
 std::string const jsoniq_decl( "jsoniq version \"1.0\";\n" );
 
 // The forms the JSONiq specification defines: they resolve under a JSONiq
@@ -846,7 +846,7 @@ void test_hints_jsoniq( Fixture const &f ) {
   check_result( server, "let $x := [1, 2] return jn:members($x)", "1\n2",
                 "the hint's jn:members($x) works" );
   std::string const one_line(
-    "import module namespace dir = \"http://zorba.io/modules/directory\"; " );
+    "import module namespace dir = \"https://zorba-processor.github.io/zorba/modules/directory\"; " );
   check_error( server, one_line + "let $x := [1, 2] return $x[]", "XPST0003",
                "jn:members($x)", "$x[] after a prolog on the same line" );
   check_error( server, one_line + "(1, 2)[$$ eq 2]", "XPST0003", "\".\"",
@@ -1330,7 +1330,7 @@ void test_hints_math_function( Fixture const &f ) {
   jq_config.jsoniq_default = true;
   Server jq( f.zorba, jq_config, std::cerr );
   std::string const zorba_math(
-    "import module namespace m = \"http://zorba.io/modules/math\";\n" );
+    "import module namespace m = \"https://zorba-processor.github.io/zorba/modules/math\";\n" );
 
   // The shapes of the agent benchmark.
   check_error( server, zorba_math + "declare function local:d($a) { "
@@ -1373,7 +1373,7 @@ void test_hints_math_function( Fixture const &f ) {
 
   // The prefix math is taken: another import of it would be XQST0033.
   std::string const math_taken(
-    "import module namespace math = \"http://zorba.io/modules/math\";\n"
+    "import module namespace math = \"https://zorba-processor.github.io/zorba/modules/math\";\n"
     "math:sin(1)" );
   check_error( server, math_taken, "XPST0017", "another prefix",
                "math bound to the Zorba module: another prefix" );
@@ -1643,7 +1643,7 @@ void test_escape( Fixture const &f ) {
   config.root = f.tree;
   Server server( f.zorba, config, std::cerr );
   std::string const imp(
-    "import module namespace dir = \"http://zorba.io/modules/directory\";\n" );
+    "import module namespace dir = \"https://zorba-processor.github.io/zorba/modules/directory\";\n" );
 
   Json r = call_tool( server, "run_query", Json::object( {
     { "query", imp + "dir:open($dir:root, \"../outside/secret.xml\")" } } ) );
@@ -1696,11 +1696,11 @@ void test_native_modules( Fixture const &f ) {
   Server server( f.zorba, config, std::cerr );
 
   Json r = call_tool( server, "run_query", Json::object( {
-    { "query", "import module namespace sleep = \"http://zorba.io/modules/sleep\";\n"
+    { "query", "import module namespace sleep = \"https://zorba-processor.github.io/zorba/modules/sleep\";\n"
                "\"native-loaded\"" } } ) );
   check( is_tool_error( r ) &&
          contains( field( tool_error( r ), "code" ), "ZXQP0067" ) &&
-         contains( r.dump(), "http://zorba.io/modules/sleep" ) &&
+         contains( r.dump(), "https://zorba-processor.github.io/zorba/modules/sleep" ) &&
          !contains( r.dump(), "native-loaded" ),
          "native module not on the policy's list: ZXQP0067", r.dump() );
 
@@ -2261,9 +2261,9 @@ void memory_exhaustion( Fixture const &f, std::string const &inner ) {
 
   std::string const prolog(
     "jsoniq version \"1.0\";\n"
-    "import module namespace dir = \"http://zorba.io/modules/directory\";\n"
+    "import module namespace dir = \"https://zorba-processor.github.io/zorba/modules/directory\";\n"
     "import module namespace file = \"http://expath.org/ns/file\";\n"
-    "import module namespace csv = \"http://zorba.io/modules/json-csv\";\n" );
+    "import module namespace csv = \"https://zorba-processor.github.io/zorba/modules/json-csv\";\n" );
   std::string const hungry( prolog +
     "let $all := for $i in 1 to 1000000000 return " + inner + "\n"
     "return count($all) + count($all)" );
@@ -2524,9 +2524,9 @@ void exhaust_injected( Fixture const &f, char const *const inner ) {
   };
   std::string const prolog(
     "jsoniq version \"1.0\";\n"
-    "import module namespace dir = \"http://zorba.io/modules/directory\";\n"
+    "import module namespace dir = \"https://zorba-processor.github.io/zorba/modules/directory\";\n"
     "import module namespace file = \"http://expath.org/ns/file\";\n"
-    "import module namespace csv = \"http://zorba.io/modules/json-csv\";\n" );
+    "import module namespace csv = \"https://zorba-processor.github.io/zorba/modules/json-csv\";\n" );
   std::string const after( prolog +
     "dir:open($dir:root, \"small.json\").content.answer" );
   check( result_text( call( 1, after ) ) == "42", "a query before the budget" );
@@ -3274,8 +3274,8 @@ std::string sweep_dtd_xml( std::string const &prefix ) {
 // The file is read once per document name: a document that loaded stays in the
 // store, so the warm-up reads another file.
 std::string sweep_dtd_query( std::string const &prefix ) {
-  return "import module namespace dir = 'http://zorba.io/modules/directory';\n"
-         "declare namespace f = 'http://zorba.io/options/features';\n"
+  return "import module namespace dir = 'https://zorba-processor.github.io/zorba/modules/directory';\n"
+         "declare namespace f = 'https://zorba-processor.github.io/zorba/options/features';\n"
          "declare namespace err = 'http://www.w3.org/2005/xqt-errors';\n"
          "declare option f:enable 'dtd';\n"   // after the namespace declarations
          "try { count(doc(concat($dir:root, '/" + prefix + ".xml'))//*) } "
@@ -3299,8 +3299,8 @@ std::string sweep_dtd_nodes_xml( std::string const &prefix ) {
          "<!--note--><?target data?><![CDATA[cdata]]><!----><?empty?></root>";
 }
 std::string sweep_dtd_nodes_query( std::string const &prefix ) {
-  return "import module namespace dir = 'http://zorba.io/modules/directory';\n"
-         "declare namespace f = 'http://zorba.io/options/features';\n"
+  return "import module namespace dir = 'https://zorba-processor.github.io/zorba/modules/directory';\n"
+         "declare namespace f = 'https://zorba-processor.github.io/zorba/options/features';\n"
          "declare namespace err = 'http://www.w3.org/2005/xqt-errors';\n"
          "declare option f:enable 'dtd';\n"
          "try { let $d := doc(concat($dir:root, '/" + prefix + ".xml')) "
@@ -3490,7 +3490,7 @@ void test_sweep_delete( Fixture const &f ) {
     std::string const call = caught( "local:run()" );
     std::size_t const prolog = call.find( '\n' ) + 1;
     return call.substr( 0, prolog ) +
-      "declare namespace an = \"http://zorba.io/annotations\";\n"
+      "declare namespace an = \"https://zorba-processor.github.io/zorba/annotations\";\n"
       "declare %an:sequential function local:run() {\n"
       "  variable $x := <" + name + " xmlns:p=\"urn:p\" xml:base=\"http://e/\">"
       "t<b p:k=\"1\"><p:c/></b>u</" + name + ">;\n"
@@ -3583,9 +3583,9 @@ void test_sweep_revalidate( Fixture const &f ) {
     std::size_t const prolog = call.find( '\n' ) + 1;
     return call.substr( 0, prolog ) +
       "import schema namespace s = 'urn:" + name + "' at '" + name + ".xsd';\n"
-      "import module namespace schema = 'http://zorba.io/modules/schema';\n"
+      "import module namespace schema = 'https://zorba-processor.github.io/zorba/modules/schema';\n"
       "declare revalidation strict;\n"
-      "declare namespace an = 'http://zorba.io/annotations';\n"
+      "declare namespace an = 'https://zorba-processor.github.io/zorba/annotations';\n"
       "declare %an:sequential function local:run() {\n"
       "  variable $d := validate { document { <s:r><s:a>1</s:a></s:r> } };\n"
       "  insert node <s:a>2</s:a> into $d/s:r;\n"
@@ -3623,8 +3623,8 @@ void test_sweep_ic_activation( Fixture const &f ) {
     return call.substr( 0, prolog ) +
       "import module namespace m = 'urn:" + name + "' at '" + name + ".xqlib';\n"
       "import module namespace ic_ddl = "
-      "'http://zorba.io/modules/store/static/integrity-constraints/ddl';\n"
-      "declare namespace an = 'http://zorba.io/annotations';\n"
+      "'https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/ddl';\n"
+      "declare namespace an = 'https://zorba-processor.github.io/zorba/annotations';\n"
       "declare %an:sequential function local:run() {\n"
       "  ic_ddl:activate(xs:QName('m:ic'));\n"
       "  ic_ddl:deactivate(xs:QName('m:ic'));\n"
@@ -3686,7 +3686,7 @@ void test_sweep_html( Fixture const &f ) {
     html += "<div class='c'><span>text</span></div>";
   Sweep s;
   s.after_compile = true;
-  s.query = "import module namespace x = 'http://zorba.io/modules/xml';\n" +
+  s.query = "import module namespace x = 'https://zorba-processor.github.io/zorba/modules/xml';\n" +
     caught( "count(x:parse-html(\"" + html + "</body></html>\")//*:span)" );
   s.before.push_back( s.query );
   s.expected = "40";
@@ -3721,7 +3721,7 @@ void test_sweep_csv( Fixture const &f ) {
   Sweep s;
   s.after_compile = true;
   s.query = "jsoniq version \"1.0\";\n"
-    "import module namespace csv = \"http://zorba.io/modules/json-csv\";\n" +
+    "import module namespace csv = \"https://zorba-processor.github.io/zorba/modules/json-csv\";\n" +
     caught( "count(csv:parse(\"" + csv + "\", { \"cast-letter-booleans\" : "
             "false }))" );
   s.before.push_back( s.query );
@@ -3834,7 +3834,7 @@ void test_sweep_streamable_text( Fixture const &f ) {
   Sweep s;
   s.files = { { "big.txt", text } };
   s.query =
-    "import module namespace dir = \"http://zorba.io/modules/directory\";\n"
+    "import module namespace dir = \"https://zorba-processor.github.io/zorba/modules/directory\";\n"
     "import module namespace file = \"http://expath.org/ns/file\";\n"
     "let $s := file:read-text(concat($dir:root, \"/big.txt\"))\n"
     "return string-length($s) + string-length($s)";
@@ -4124,7 +4124,7 @@ void test_json_array_growth_out_of_memory( Fixture const &f ) {
 // and fills the function cache.
 void test_cached_call_body_out_of_memory( Fixture const &f ) {
   sweep_next_out_of_memory( f,
-    "declare namespace an = \"http://zorba.io/annotations\";\n"
+    "declare namespace an = \"https://zorba-processor.github.io/zorba/annotations\";\n"
     "declare %an:cache function local:f($n as xs:integer) as xs:integer {\n"
     "  if ($n le 0) then 0\n"
     "  else sum(for $i in 1 to $n\n"
@@ -4393,9 +4393,9 @@ void test_collection_json_out_of_memory( Fixture const &f ) {
   std::string const prolog(
     "import module namespace j = 'http://jsoniq.org/functions';\n"
     "import module namespace ddl ="
-    " 'http://zorba.io/modules/store/dynamic/collections/ddl';\n"
+    " 'https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl';\n"
     "import module namespace dml ="
-    " 'http://zorba.io/modules/store/dynamic/collections/dml';\n" );
+    " 'https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml';\n" );
   std::string const update(
     "(insert json { 'b' : { 'c' : [ { 'd' : [ 1 ] }, [ { 'e' : 2 } ] ] } }\n"
     "   into dml:collection(xs:QName('ddl:json'))[1],\n"
@@ -4488,11 +4488,11 @@ void test_collection_undo_out_of_memory( Fixture const &f ) {
   // defect, outside this test).
   std::string const prolog(
     "declare construction strip;\n"
-    "declare namespace ext = 'http://zorba.io/extensions';\n"
+    "declare namespace ext = 'https://zorba-processor.github.io/zorba/extensions';\n"
     "import module namespace ddl ="
-    " 'http://zorba.io/modules/store/dynamic/collections/ddl';\n"
+    " 'https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl';\n"
     "import module namespace dml ="
-    " 'http://zorba.io/modules/store/dynamic/collections/dml';\n" );
+    " 'https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml';\n" );
   std::string const update(
     "declare variable $p external;\n"
     "declare variable $q external;\n"
@@ -4606,7 +4606,7 @@ void test_collection_map_undo_out_of_memory( Fixture const &f ) {
 #if defined(__linux__)
   std::string const prolog(
     "import module namespace ddl ="
-    " 'http://zorba.io/modules/store/dynamic/collections/ddl';\n" );
+    " 'https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl';\n" );
   std::string update( "(ddl:create(xs:QName('ddl:cunew'))" );
   for ( int i = 1; i <= 7; ++i )
     update += ", ddl:delete(xs:QName('ddl:cu" + std::to_string( i ) + "'))";
@@ -4780,11 +4780,11 @@ void test_collection_insert_after_out_of_memory( Fixture const &f ) {
   // defect, outside this test).
   std::string const prolog(
     "declare construction strip;\n"
-    "declare namespace ext = 'http://zorba.io/extensions';\n"
+    "declare namespace ext = 'https://zorba-processor.github.io/zorba/extensions';\n"
     "import module namespace ddl ="
-    " 'http://zorba.io/modules/store/dynamic/collections/ddl';\n"
+    " 'https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl';\n"
     "import module namespace dml ="
-    " 'http://zorba.io/modules/store/dynamic/collections/dml';\n" );
+    " 'https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml';\n" );
   std::string const insert_after(
     "declare variable $a external;\n"
     "declare variable $b external;\n"
@@ -4978,9 +4978,9 @@ void test_collection_puls_out_of_memory( Fixture const &f ) {
   std::string const prolog(
     "declare construction strip;\n"
     "import module namespace ddl ="
-    " 'http://zorba.io/modules/store/dynamic/collections/ddl';\n"
+    " 'https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl';\n"
     "import module namespace dml ="
-    " 'http://zorba.io/modules/store/dynamic/collections/dml';\n" );
+    " 'https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml';\n" );
   auto run = [&]( std::string const &query ) -> std::string {
     XQuery_t const q( f.zorba->compileQuery( prolog + query ) );
     Iterator_t const it( q->iterator() );
@@ -5141,9 +5141,9 @@ void test_collection_insert_out_of_memory( Fixture const &f ) {
   std::string const prolog(
     "declare construction strip;\n"
     "import module namespace ddl ="
-    " 'http://zorba.io/modules/store/dynamic/collections/ddl';\n"
+    " 'https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl';\n"
     "import module namespace dml ="
-    " 'http://zorba.io/modules/store/dynamic/collections/dml';\n" );
+    " 'https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml';\n" );
   auto run = [&]( std::string const &query ) -> std::string {
     XQuery_t const q( f.zorba->compileQuery( prolog + query ) );
     Iterator_t const it( q->iterator() );
@@ -5367,9 +5367,9 @@ void test_collection_insert_last_out_of_memory( Fixture const &f ) {
   std::string const prolog(
     "declare construction strip;\n"
     "import module namespace ddl ="
-    " 'http://zorba.io/modules/store/dynamic/collections/ddl';\n"
+    " 'https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl';\n"
     "import module namespace dml ="
-    " 'http://zorba.io/modules/store/dynamic/collections/dml';\n" );
+    " 'https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml';\n" );
   auto run = [&]( std::string const &query ) -> std::string {
     XQuery_t const q( f.zorba->compileQuery( prolog + query ) );
     Iterator_t const it( q->iterator() );
@@ -5573,7 +5573,7 @@ void test_sweep_cache( Fixture const &f ) {
 #if defined(__linux__)
   std::string const open(
     "jsoniq version \"1.0\";\n"
-    "import module namespace dir = \"http://zorba.io/modules/directory\";\n"
+    "import module namespace dir = \"https://zorba-processor.github.io/zorba/modules/directory\";\n"
     "dir:open($dir:root, \"f0.json\").content.answer" );
   Sweep s;
   s.query = open;
@@ -5608,7 +5608,7 @@ void test_cache_after_failed_admission( Fixture const &f ) {
   TempTree t;
   auto open_of = []( int i ) {
     return "jsoniq version \"1.0\";\n"
-      "import module namespace dir = \"http://zorba.io/modules/directory\";\n"
+      "import module namespace dir = \"https://zorba-processor.github.io/zorba/modules/directory\";\n"
       "dir:open($dir:root, \"f" + std::to_string( i ) + ".json\").content.answer";
   };
   for ( int i = 0; i < 14; ++i )
@@ -5871,7 +5871,7 @@ void test_user_error_named_like_memory( Fixture const &f ) {
       { "arguments", Json::object( { { "query", query } } ) } } ) ) );
   };
   std::string const raise(
-    "error(QName('http://zorba.io/errors', 'zerr:ZXQP0003'), 'bad_alloc')" );
+    "error(QName('https://zorba-processor.github.io/zorba/errors', 'zerr:ZXQP0003'), 'bad_alloc')" );
   Json r( call( "try { " + raise + " } catch * { 'caught' }" ) );
   check( !is_tool_error( r ) && contains( result_text( r ), "caught" ),
          "the catch clause catches it", r.dump() );
@@ -5983,7 +5983,7 @@ void test_documents_stream( Fixture const &f ) {
   config.cache_max_file_kb = 0;         // the module alone, no cache
   Server server( f.zorba, config, std::cerr );
   std::string const scan(
-    "import module namespace dir = \"http://zorba.io/modules/directory\";\n"
+    "import module namespace dir = \"https://zorba-processor.github.io/zorba/modules/directory\";\n"
     "count(for $d in dir:documents($dir:root)\n"
     "      where exists($d(\"content\")(\"rs\")) return $d)" );
 
@@ -6465,7 +6465,7 @@ void check_html_end_of_input( Fixture const &f ) {
            std::string( c.name ) + ": content and no error record",
            r.dump().substr( 0, 400 ) );
     Json const p = run_query( server, dir_import +
-      "import module namespace x = \"http://zorba.io/modules/xml\";\n"
+      "import module namespace x = \"https://zorba-processor.github.io/zorba/modules/xml\";\n"
       "import module namespace file = \"http://expath.org/ns/file\";\n"
       "count(x:parse-html(file:read-text(concat($dir:root, \"/" +
       std::string( c.name ) + "\")))//*:p)" );
@@ -6507,7 +6507,7 @@ void test_html_edge_cases( Fixture const &f ) {
   Server server( f.zorba, config, std::cerr );
 
   std::string const parse( dir_import +
-    "import module namespace x = \"http://zorba.io/modules/xml\";\n"
+    "import module namespace x = \"https://zorba-processor.github.io/zorba/modules/xml\";\n"
     "import module namespace file = \"http://expath.org/ns/file\";\n" );
 
   // Builds without XML Schema support have no HTML parser.
@@ -6660,7 +6660,7 @@ void test_cache_hit( Fixture const &f ) {
   // A query that can apply updates does not use the cache.
   DocumentCache::Stats const before = server.cache_stats();
   v = query_text( server, dir_import +
-    "declare namespace an = \"http://zorba.io/annotations\";\n"
+    "declare namespace an = \"https://zorba-processor.github.io/zorba/annotations\";\n"
     "declare %an:sequential function local:f() "
     "{ dir:open($dir:root, \"a.json\")(\"content\")(\"v\") };\n"
     "local:f()" );
@@ -6941,7 +6941,7 @@ void test_cache_policy( Fixture const &f ) {
 
   std::string const dc(
     "import module namespace dc = "
-    "\"http://zorba.io/modules/directory-cache\";\n" );
+    "\"https://zorba-processor.github.io/zorba/modules/directory-cache\";\n" );
   // More than once: a second hit is what would admit a document.
   for ( int i = 0; i < 3; ++i ) {
     v = query_text( server, dir_import + dc +
@@ -6975,7 +6975,7 @@ void test_cache_inject( Fixture const &f ) {
 
   std::string const dc(
     "import module namespace dc = "
-    "\"http://zorba.io/modules/directory-cache\";\n" );
+    "\"https://zorba-processor.github.io/zorba/modules/directory-cache\";\n" );
   std::string const forged(
     "{ \"path\" : \"a.json\", \"format\" : \"json\", "
     "\"content\" : { \"v\" : \"FORGED\" } }" );
@@ -6990,7 +6990,7 @@ void test_cache_inject( Fixture const &f ) {
          "the hook module has no dc:put", v );
 
   v = query_text( server,
-    "declare namespace dc = \"http://zorba.io/modules/directory-cache\";\n"
+    "declare namespace dc = \"https://zorba-processor.github.io/zorba/modules/directory-cache\";\n"
     "declare function dc:put($root as xs:string, $path as xs:string, "
     "$record as object()) as object() external;\n"
     "dc:put(\"" + t.root + "\", \"b.json\", " + forged + ")" );
@@ -7548,7 +7548,7 @@ void test_error_canonicalize_input( Fixture const &f ) {
 
   std::string const input( "<a>" + repeated( "0123456789", 300 ) );
   std::string const message( message_of( server,
-    "import module namespace x = \"http://zorba.io/modules/xml\";\n"
+    "import module namespace x = \"https://zorba-processor.github.io/zorba/modules/xml\";\n"
     "x:canonicalize(\"" + input + "\")" ) );
   std::cout << "x:canonicalize: " << message.substr( 0, 400 ) << std::endl;
   check( message == "invalid content passed to x:canonicalize(): \"" +
@@ -8804,12 +8804,12 @@ void test_cache_updates_bypass( Fixture const &f ) {
          stats_text( held ) );
 
   std::string const refl(
-    "import module namespace refl = \"http://zorba.io/modules/reflection\";\n" );
+    "import module namespace refl = \"https://zorba-processor.github.io/zorba/modules/reflection\";\n" );
   std::string const seq(
-    "declare namespace an = \"http://zorba.io/annotations\";\n" );
+    "declare namespace an = \"https://zorba-processor.github.io/zorba/annotations\";\n" );
   // Text for a string literal: a query that reads the file itself.
   std::string const inner(
-    "import module namespace dir = \"\"http://zorba.io/modules/directory\"\"; " );
+    "import module namespace dir = \"\"https://zorba-processor.github.io/zorba/modules/directory\"\"; " );
   auto inner_open = [&]( std::string const &name ) {
     return "dir:open(\"\"" + t.root + "\"\", \"\"" + name +
       "\"\")(\"\"content\"\")";
@@ -9108,7 +9108,7 @@ void test_read_functions( Fixture const &f ) {
   Server server( f.zorba, config, std::cerr );
   std::string const r( t.root ), o( t.base + "/outside" );
   std::string const fetch_import(
-    "import module namespace fetch = \"http://zorba.io/modules/fetch\";\n" );
+    "import module namespace fetch = \"https://zorba-processor.github.io/zorba/modules/fetch\";\n" );
 
   // Controls: the same functions read a file under the root.
   std::string const allowed[] = {
@@ -9163,7 +9163,7 @@ void test_read_functions( Fixture const &f ) {
           "unparsed-text-lines(\"http://127.0.0.1:9/a.txt\")",
           "doc(\"https://127.0.0.1:9/a.xml\")",
           "doc(\"ftp://127.0.0.1:9/a.xml\")",
-          "import module namespace fetch = \"http://zorba.io/modules/fetch\";\n"
+          "import module namespace fetch = \"https://zorba-processor.github.io/zorba/modules/fetch\";\n"
           "fetch:content(\"http://127.0.0.1:9/a.txt\")" } ) {
     Json const n = run_query( server, q );
     check( is_tool_error( n ) &&
@@ -9182,11 +9182,11 @@ void test_native_import( Fixture const &f ) {
   config.root = f.tree;
   Server server( f.zorba, config, std::cerr );
   for ( char const *const ns : {
-          "http://zorba.io/modules/http-client",
+          "https://zorba-processor.github.io/zorba/modules/http-client",
           "http://www.zorba-xquery.com/modules/http-client",
-          "http://zorba.io/modules/http-client-wrapper",
-          "http://zorba.io/modules/ftp-client",
-          "http://zorba.io/modules/sleep" } ) {
+          "https://zorba-processor.github.io/zorba/modules/http-client-wrapper",
+          "https://zorba-processor.github.io/zorba/modules/ftp-client",
+          "https://zorba-processor.github.io/zorba/modules/sleep" } ) {
     Json const r = run_query( server, std::string( "import module namespace m = \"" ) +
                                       ns + "\";\n\"loaded\"" );
     check( is_tool_error( r ) && !contains( result_text( r ), "loaded" ),
@@ -9215,8 +9215,8 @@ void test_reflection_random( Fixture const &f ) {
   std::string const r( t.root ), o( t.base + "/outside" );
   std::string const before( snapshot( t.base ) );
   std::string const imp(
-    "import module namespace refl = \"http://zorba.io/modules/reflection\";\n"
-    "import module namespace rnd = \"http://zorba.io/modules/random\";\n" +
+    "import module namespace refl = \"https://zorba-processor.github.io/zorba/modules/reflection\";\n"
+    "import module namespace rnd = \"https://zorba-processor.github.io/zorba/modules/random\";\n" +
     file_import );
 
   // Controls: both modules work.
@@ -9241,8 +9241,8 @@ void test_reflection_random( Fixture const &f ) {
     fi + "file:delete('" + r + "/keep.txt')",
     "unparsed-text('http://127.0.0.1:9/a.txt')",
     "doc('http://127.0.0.1:9/a.xml')",
-    "import module namespace h = 'http://zorba.io/modules/http-client'; 1",
-    "import module namespace s = 'http://zorba.io/modules/sleep'; 1",
+    "import module namespace h = 'https://zorba-processor.github.io/zorba/modules/http-client'; 1",
+    "import module namespace s = 'https://zorba-processor.github.io/zorba/modules/sleep'; 1",
     "put(<a/>, 'file://" + r + "/put.xml')"
   };
   for ( char const *const fn : { "eval", "eval-n", "eval-s" } ) {

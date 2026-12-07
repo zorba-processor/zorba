@@ -25,7 +25,7 @@ namespace query_hints {
 namespace {
 
 char const math_ns[] = "http://www.w3.org/2005/xpath-functions/math";
-char const zorba_math_ns[] = "http://zorba.io/modules/math";
+char const zorba_math_ns[] = "https://zorba-processor.github.io/zorba/modules/math";
 
 bool is_name_char( char c ) {
   return ( c >= 'a' && c <= 'z' ) || ( c >= 'A' && c <= 'Z' ) ||

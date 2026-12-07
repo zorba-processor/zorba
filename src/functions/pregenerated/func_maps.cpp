@@ -127,7 +127,7 @@ void populate_context_maps(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_unordered_maps_create,
-        (createQName("http://zorba.io/modules/unordered-maps","","create"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/unordered-maps","","create"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
@@ -140,7 +140,7 @@ void populate_context_maps(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_unordered_maps_create,
-        (createQName("http://zorba.io/modules/unordered-maps","","create"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/unordered-maps","","create"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.JSON_OBJECT_TYPE_ONE, 
@@ -154,7 +154,7 @@ void populate_context_maps(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_unordered_maps_drop,
-        (createQName("http://zorba.io/modules/unordered-maps","","drop"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/unordered-maps","","drop"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
         FunctionConsts::ZORBA_STORE_UNORDERED_MAPS_DROP_1);
@@ -166,7 +166,7 @@ void populate_context_maps(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_unordered_maps_get,
-        (createQName("http://zorba.io/modules/unordered-maps","","get"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/unordered-maps","","get"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.ITEM_TYPE_STAR),
@@ -179,7 +179,7 @@ void populate_context_maps(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_unordered_maps_insert,
-        (createQName("http://zorba.io/modules/unordered-maps","","insert"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/unordered-maps","","insert"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.ITEM_TYPE_STAR, 
@@ -193,7 +193,7 @@ void populate_context_maps(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_unordered_maps_delete,
-        (createQName("http://zorba.io/modules/unordered-maps","","delete"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/unordered-maps","","delete"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
@@ -206,7 +206,7 @@ void populate_context_maps(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_unordered_maps_keys,
-        (createQName("http://zorba.io/modules/unordered-maps","","keys"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/unordered-maps","","keys"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.JSON_ARRAY_TYPE_STAR),
         FunctionConsts::ZORBA_STORE_UNORDERED_MAPS_KEYS_1);
@@ -218,7 +218,7 @@ void populate_context_maps(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_unordered_maps_size,
-        (createQName("http://zorba.io/modules/unordered-maps","","size"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/unordered-maps","","size"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.INTEGER_TYPE_ONE),
         FunctionConsts::ZORBA_STORE_UNORDERED_MAPS_SIZE_1);
@@ -230,7 +230,7 @@ void populate_context_maps(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_unordered_maps_available_maps,
-        (createQName("http://zorba.io/modules/unordered-maps","","available-maps"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/unordered-maps","","available-maps"), 
         GENV_TYPESYSTEM.STRING_TYPE_STAR),
         FunctionConsts::ZORBA_STORE_UNORDERED_MAPS_AVAILABLE_MAPS_0);
 
@@ -241,7 +241,7 @@ void populate_context_maps(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_unordered_maps_options,
-        (createQName("http://zorba.io/modules/unordered-maps","","options"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/unordered-maps","","options"), 
         GENV_TYPESYSTEM.STRING_TYPE_ONE, 
         GENV_TYPESYSTEM.JSON_OBJECT_TYPE_ONE),
         FunctionConsts::ZORBA_STORE_UNORDERED_MAPS_OPTIONS_1);

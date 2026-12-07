@@ -64,13 +64,13 @@
   <namespace prefix="zwarn" uri="ZORBA_WARN_NS"
              class-prefix="ZorbaWarning" kind-function="standard"/>
 
-  <namespace prefix="csv" uri="http://zorba.io/modules/json-csv"
+  <namespace prefix="csv" uri="https://zorba-processor.github.io/zorba/modules/json-csv"
              class-prefix="ZorbaCSVError" kind-function="unknown"/>
              
-  <namespace prefix="dt" uri="http://zorba.io/modules/datetime"
+  <namespace prefix="dt" uri="https://zorba-processor.github.io/zorba/modules/datetime"
              class-prefix="ZorbaDateTimeError" kind-function="unknown"/>
              
-  <namespace prefix="zuri" uri="http://zorba.io/modules/uri"
+  <namespace prefix="zuri" uri="https://zorba-processor.github.io/zorba/modules/uri"
              class-prefix="ZorbaURIError" kind-function="unknown"/>
 
 </diagnostic-namespaces>

@@ -18,6 +18,6 @@ PROJECT(ZorbaUtilTestsModule)
 
 DECLARE_ZORBA_MODULE(
   FILE util-tests.xq
-  URI "http://zorba.io/modules/util-tests"
+  URI "https://zorba-processor.github.io/zorba/modules/util-tests"
   VERSION 1.0  
 )

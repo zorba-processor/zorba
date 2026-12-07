@@ -1,6 +1,6 @@
 jsoniq version "1.0";
 (: Input: dir:documents over JSON, JSON Lines and CSV files, a window per file. :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 declare variable $rbktPath as string external;
 [
   for $d in dir:documents($rbktPath || "/Queries/zorba/jsoniq-windows/data/tree")

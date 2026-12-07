@@ -13,30 +13,30 @@
 # limitations under the License.
 
 DECLARE_ZORBA_MODULE(FILE unordered-maps.xq VERSION 1.0
-  URI "http://zorba.io/modules/unordered-maps")
+  URI "https://zorba-processor.github.io/zorba/modules/unordered-maps")
 
 DECLARE_ZORBA_MODULE(FILE documents.xq VERSION 2.0
-  URI "http://zorba.io/modules/store/documents")
+  URI "https://zorba-processor.github.io/zorba/modules/store/documents")
 
 DECLARE_ZORBA_MODULE(FILE dynamic/collections/ddl.xq VERSION 2.0
-  URI "http://zorba.io/modules/store/dynamic/collections/ddl")
+  URI "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl")
 DECLARE_ZORBA_MODULE(FILE dynamic/collections/dml.xq VERSION 2.0
-  URI "http://zorba.io/modules/store/dynamic/collections/dml")
+  URI "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml")
 DECLARE_ZORBA_MODULE(FILE dynamic/collections/w3c/ddl.xq VERSION 2.0
-  URI "http://zorba.io/modules/store/dynamic/collections/w3c/ddl")
+  URI "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/ddl")
 DECLARE_ZORBA_MODULE(FILE dynamic/collections/w3c/dml.xq VERSION 2.0
-  URI "http://zorba.io/modules/store/dynamic/collections/w3c/dml")
+  URI "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/dml")
 DECLARE_ZORBA_MODULE(FILE static/collections/ddl.xq VERSION 2.0
-  URI "http://zorba.io/modules/store/static/collections/ddl")
+  URI "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl")
 DECLARE_ZORBA_MODULE(FILE static/collections/dml.xq VERSION 2.0
-  URI "http://zorba.io/modules/store/static/collections/dml")
+  URI "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml")
 DECLARE_ZORBA_MODULE(FILE static/indexes/ddl.xq VERSION 2.0
-  URI "http://zorba.io/modules/store/static/indexes/ddl")
+  URI "https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl")
 DECLARE_ZORBA_MODULE(FILE static/indexes/dml.xq VERSION 2.0
-  URI "http://zorba.io/modules/store/static/indexes/dml")
+  URI "https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml")
 DECLARE_ZORBA_MODULE(FILE static/integrity-constraints/ddl.xq VERSION 2.0
-  URI "http://zorba.io/modules/store/static/integrity-constraints/ddl")
+  URI "https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/ddl")
 DECLARE_ZORBA_MODULE(FILE static/integrity-constraints/dml.xq VERSION 2.0
-  URI "http://zorba.io/modules/store/static/integrity-constraints/dml")
+  URI "https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/dml")
 
 # vim:set et sw=2 ts=2:

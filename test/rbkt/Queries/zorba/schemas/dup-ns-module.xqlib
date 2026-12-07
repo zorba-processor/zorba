@@ -1,6 +1,6 @@
-module namespace dm = "http://zorba.io/test/dup-ns/module";
+module namespace dm = "https://zorba-processor.github.io/zorba/test/dup-ns/module";
 
-import schema namespace m = "http://zorba.io/test/dup-ns/m" at "dup-ns-m1.xsd";
+import schema namespace m = "https://zorba-processor.github.io/zorba/test/dup-ns/m" at "dup-ns-m1.xsd";
 
 declare function dm:head()
 {

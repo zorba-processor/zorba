@@ -1,5 +1,5 @@
-declare namespace zann = "http://zorba.io/annotations";
-declare namespace zwarn = "http://zorba.io/options/warnings";
+declare namespace zann = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace zwarn = "https://zorba-processor.github.io/zorba/options/warnings";
 declare option zwarn:enable "all";
 declare option zwarn:error "ZWST0003";
 

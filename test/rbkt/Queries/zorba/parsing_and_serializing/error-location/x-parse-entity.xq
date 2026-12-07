@@ -1,8 +1,8 @@
 (: The line and column of a parser error are its position in the string, as
    for a document; the message names no element the string does not have. :)
-import module namespace x = "http://zorba.io/modules/xml";
-import schema namespace opt = "http://zorba.io/modules/xml-options";
-declare namespace zerr = "http://zorba.io/errors";
+import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
+import schema namespace opt = "https://zorba-processor.github.io/zorba/modules/xml-options";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 declare function local:error($input as xs:string) as xs:string

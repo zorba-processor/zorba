@@ -1,1 +1,1 @@
-Error: http://zorba.io/errors:ZDST0001
+Error: https://zorba-processor.github.io/zorba/errors:ZDST0001

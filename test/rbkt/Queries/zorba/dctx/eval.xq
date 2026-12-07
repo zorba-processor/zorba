@@ -1,5 +1,5 @@
-import module namespace dctx = "http://zorba.io/modules/dctx";
-import module namespace reflection = "http://zorba.io/modules/reflection";
+import module namespace dctx = "https://zorba-processor.github.io/zorba/modules/dctx";
+import module namespace reflection = "https://zorba-processor.github.io/zorba/modules/reflection";
 
 rename node <a/> as "b";
 variable $out := dctx:snapshot-id();

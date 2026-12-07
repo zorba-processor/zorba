@@ -1,5 +1,5 @@
-import module namespace p = "http://zorba.io/modules/xml";
-import schema namespace opt = "http://zorba.io/modules/xml-options";
+import module namespace p = "https://zorba-processor.github.io/zorba/modules/xml";
+import schema namespace opt = "https://zorba-processor.github.io/zorba/modules/xml-options";
 
 (: A string is already decoded: the encoding its XML or text declaration
    names does not apply (F&O 3.1, 14.7.1, Notes). Each é stays one character,

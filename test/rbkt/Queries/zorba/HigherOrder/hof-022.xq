@@ -3,9 +3,9 @@ xquery version "3.0";
 (: Name and arity of a user-defined function :)
 (: Author - Michael Kay, Saxonica :)
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
-declare namespace o = "http://zorba.io/options/features";
+declare namespace o = "https://zorba-processor.github.io/zorba/options/features";
 
 declare %ann:sequential function local:scramble(
     $x as function(xs:string) as xs:string,

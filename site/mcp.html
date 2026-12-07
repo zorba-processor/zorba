@@ -39,7 +39,7 @@
 <h2 id="what">What it is</h2>
 <p><code>zorba-mcp</code> is a <a href="https://modelcontextprotocol.io">Model Context Protocol</a> server that speaks JSON-RPC over standard input and output. The agent's client starts it, and the agent gets tools to list the files in the folder and to run JSONiq or XQuery over them. The files stay where they are: every query reads them as they are on disk. A background scan keeps a listing, top-level field names and short previews in memory for <code>list_documents</code> only (see <a href="#scan">the scan</a>), and a few small documents read repeatedly stay parsed between calls while their files are unchanged (see <a href="#limits">limits</a>).</p>
 <p>The same engine and the same restrictions are available without an agent as <code>zorba --directory</code> (see <a href="#cli">below</a>). The server implements MCP 2026-07-28 (<code>server/discover</code>) and also answers clients that start with the earlier <code>initialize</code> handshake (2025-11-25, 2025-06-18, 2025-03-26).</p>
-<p>The folder is read through the <a href="zorba.html#modules">directory module</a>, <code>http://zorba.io/modules/directory</code>. A file is a record <code>{ "path", "format", "content" }</code>: <code>content</code> is a document node for XML, the parsed value for JSON (an array if a file holds several top-level values, as in JSON Lines) and an array of row objects for CSV, with the first line as column names (numbers and the words <code>true</code>, <code>false</code> and <code>null</code> are typed; the single letters <code>T</code>, <code>Y</code>, <code>F</code> and <code>N</code> stay strings, so a <code>D</code>/<code>N</code> column is not turned into booleans). A file that does not parse yields <code>{ "path", "format", "error" }</code> instead, so one bad file does not stop a query over the whole folder. HTML files (<code>.html</code>, <code>.htm</code>) are parsed with <code>x:parse-html</code> and <code>content</code> is the document node; a build without XML Schema support reports them as an unsupported format.</p>
+<p>The folder is read through the <a href="zorba.html#modules">directory module</a>, <code>https://zorba-processor.github.io/zorba/modules/directory</code>. A file is a record <code>{ "path", "format", "content" }</code>: <code>content</code> is a document node for XML, the parsed value for JSON (an array if a file holds several top-level values, as in JSON Lines) and an array of row objects for CSV, with the first line as column names (numbers and the words <code>true</code>, <code>false</code> and <code>null</code> are typed; the single letters <code>T</code>, <code>Y</code>, <code>F</code> and <code>N</code> stay strings, so a <code>D</code>/<code>N</code> column is not turned into booleans). A file that does not parse yields <code>{ "path", "format", "error" }</code> instead, so one bad file does not stop a query over the whole folder. HTML files (<code>.html</code>, <code>.htm</code>) are parsed with <code>x:parse-html</code> and <code>content</code> is the document node; a build without XML Schema support reports them as an unsupported format.</p>
 
 <h2 id="docker">Try it with Docker</h2>
 <p>No build is needed. The container image includes <code>zorba-mcp</code>; mount the folder you want to query at <code>/data</code>, read-only:</p>
@@ -109,7 +109,7 @@ cmake --install build/full-release
 </div>
 <p>A predefined query is an ordinary query. With the folder from the next section, this file as <code>queries/customer_name.jq</code> gives the agent a tool <code>customer_name</code> with one parameter, <code>id</code> (mount the folder with <code>-v /abs/path/to/queries:/queries:ro</code> and add <code>--queries /queries</code>):</p>
 <pre class="code"><code>(: Returns the name of the customer with the given id. :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 
 declare variable $id external;
 
@@ -152,7 +152,7 @@ orders/2026/q2.xml       order o3 (acme, 75)
 payments/payments.json   [ {"order": "o1", ...}, {"order": "o3", ...} ], both "paid"</code></pre>
 
 <h3>Revenue per customer, from XML</h3>
-<pre class="code"><code>import module namespace dir = "http://zorba.io/modules/directory";
+<pre class="code"><code>import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 
 for $o in dir:documents($dir:root, "xml")("content")//order
 let $customer := string($o/@customer)
@@ -167,7 +167,7 @@ return {
 { "customer" : "globex", "orders" : 1, "total" : 250 }</code></pre>
 
 <h3>Orders with no payment, joining XML with JSON</h3>
-<pre class="code"><code>import module namespace dir = "http://zorba.io/modules/directory";
+<pre class="code"><code>import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 
 let $paid :=
   for $p in dir:open($dir:root, "payments/payments.json")("content")()
@@ -183,7 +183,7 @@ return {
 <pre class="output"><code>{ "order" : "o2", "customer" : "globex", "total" : 250 }</code></pre>
 
 <h3>Order totals per customer name, joining XML with CSV</h3>
-<pre class="code"><code>import module namespace dir = "http://zorba.io/modules/directory";
+<pre class="code"><code>import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 
 let $orders := dir:documents($dir:root, "xml")("content")//order
 for $c in dir:open($dir:root, "customers.csv")("content")()

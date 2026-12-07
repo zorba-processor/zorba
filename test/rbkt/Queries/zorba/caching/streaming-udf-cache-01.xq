@@ -1,6 +1,6 @@
-declare namespace an = "http://zorba.io/annotations";
-import module namespace debug = "http://zorba.io/modules/util-tests";
-import module namespace http = "http://zorba.io/modules/http-client";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
+import module namespace debug = "https://zorba-processor.github.io/zorba/modules/util-tests";
+import module namespace http = "https://zorba-processor.github.io/zorba/modules/http-client";
 
 declare %an:cache function local:test-04-cache($x, $y)
 {

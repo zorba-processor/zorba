@@ -1,5 +1,5 @@
 (: Returns the name of the customer with the given id (from customers.csv). :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 
 declare variable $id external;
 

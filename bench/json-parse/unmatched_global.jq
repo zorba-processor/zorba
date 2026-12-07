@@ -2,7 +2,7 @@ jsoniq version "1.0";
 (: unmatched.jq with the distinct user ids of the successful requests in a
  : global variable instead of a let clause. :)
 import module namespace file = "http://expath.org/ns/file";
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare variable $log as string external;
 
 (: Each call parses the log again, streaming. :)

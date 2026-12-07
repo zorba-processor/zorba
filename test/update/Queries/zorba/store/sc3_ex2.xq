@@ -1,4 +1,4 @@
-import module namespace doc = "http://zorba.io/modules/store/documents";
+import module namespace doc = "https://zorba-processor.github.io/zorba/modules/store/documents";
 
 let $doc := doc:document("meat_poultry.xml")
 let $first-row := $doc/root/row[1]

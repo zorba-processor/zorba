@@ -202,13 +202,13 @@ const char TEXT_AVAILABLE[] =
   "declare variable $uri as xs:string external; "
   "fn:unparsed-text-available($uri)";
 const char HTML_DOC[] =
-  "import module namespace x = \"http://zorba.io/modules/xml\";\n"
+  "import module namespace x = \"https://zorba-processor.github.io/zorba/modules/xml\";\n"
   "declare variable $uri as xs:string external; x:html-doc($uri)//p/string()";
 const char FETCH[] =
-  "import module namespace f = \"http://zorba.io/modules/fetch\";\n"
+  "import module namespace f = \"https://zorba-processor.github.io/zorba/modules/fetch\";\n"
   "declare variable $uri as xs:string external; f:content($uri)";
 const char FETCH_AS_MODULE[] =
-  "import module namespace f = \"http://zorba.io/modules/fetch\";\n"
+  "import module namespace f = \"https://zorba-processor.github.io/zorba/modules/fetch\";\n"
   "declare variable $uri as xs:string external; f:content($uri, \"MODULE\")";
 
 StaticContext_t context(Zorba* z, const SecurityPolicy& p)
@@ -570,7 +570,7 @@ void test_imports(Zorba* z, const Files& f)
 
   // Modules from the trusted URI path need no capability.
   CHECK(allowed(run(z, sec,
-      "import module namespace f = \"http://zorba.io/modules/fetch\";\n"
+      "import module namespace f = \"https://zorba-processor.github.io/zorba/modules/fetch\";\n"
       "1"), "1"));
 
   // A module from a file elsewhere needs FileRead.

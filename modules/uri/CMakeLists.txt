@@ -13,6 +13,6 @@
 # limitations under the License.
 
 DECLARE_ZORBA_MODULE(FILE uri.xq VERSION 1.0
-  URI "http://zorba.io/modules/uri")
+  URI "https://zorba-processor.github.io/zorba/modules/uri")
 DECLARE_ZORBA_MODULE(FILE fetch.xq VERSION 1.0
-  URI "http://zorba.io/modules/fetch")
+  URI "https://zorba-processor.github.io/zorba/modules/fetch")

@@ -1,4 +1,4 @@
-import module namespace ref = "http://zorba.io/modules/reflection";
+import module namespace ref = "https://zorba-processor.github.io/zorba/modules/reflection";
 
 declare function local:plus($param as xs:integer*) as xs:integer*
 {

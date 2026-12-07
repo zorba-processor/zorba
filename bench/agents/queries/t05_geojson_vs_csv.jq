@@ -1,5 +1,5 @@
 (: Ground truth of t05_geojson_vs_csv (see tasks/tasks.json). :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 import module namespace jn = "http://jsoniq.org/functions";
 
 let $g :=

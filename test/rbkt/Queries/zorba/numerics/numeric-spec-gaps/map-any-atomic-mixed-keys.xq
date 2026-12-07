@@ -2,7 +2,7 @@
    F&O 3.0 op:numeric-equal: 5 eq 5.5e0 is false, 5 eq 5e0 is true. Many keys, so that
    integers, fractional doubles and strings meet in the same hash bucket; values of
    types eq does not compare are not equal. :)
-import module namespace map = "http://zorba.io/modules/unordered-maps";
+import module namespace map = "https://zorba-processor.github.io/zorba/modules/unordered-maps";
 variable $r := ();
 map:create("msg-mix", xs:QName("xs:anyAtomicType"));
 for $i in 1 to 3000

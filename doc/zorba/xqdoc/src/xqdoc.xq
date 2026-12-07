@@ -15,13 +15,13 @@
 :)
 import module namespace file = "http://expath.org/ns/file";
 
-import module namespace xqdoc       = "http://zorba.io/modules/xqdoc";
+import module namespace xqdoc       = "https://zorba-processor.github.io/zorba/modules/xqdoc";
 import module namespace batch       = "http://www.zorba-xquery.com/modules/xqdoc/batch" at "batch.xq";
-import module namespace fetch = "http://zorba.io/modules/fetch";
+import module namespace fetch = "https://zorba-processor.github.io/zorba/modules/fetch";
 import module namespace xqdoc-html  = "http://www.zorba-xquery.com/xqdoc-html" at "xqdoc-html.xq";
 
 declare namespace xqd = "http://www.xqdoc.org/1.0";
-declare namespace z   = "http://zorba.io/manifest";
+declare namespace z   = "https://zorba-processor.github.io/zorba/manifest";
 declare namespace xs  = "http://www.w3.org/2001/XMLSchema";
 
 declare variable $zorbaManifestPath   as xs:string external;

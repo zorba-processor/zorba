@@ -23,10 +23,10 @@ xquery version "3.0";
  : @project Zorba/XML and JSON Data Model/Atomic/URI
  :
  :)
-module namespace uri = "http://zorba.io/modules/uri";
+module namespace uri = "https://zorba-processor.github.io/zorba/modules/uri";
 
-declare namespace zerr = "http://zorba.io/errors";
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (:~

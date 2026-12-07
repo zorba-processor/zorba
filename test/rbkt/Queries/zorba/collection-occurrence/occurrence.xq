@@ -1,11 +1,11 @@
 (: The occurrence indicator of a collection declaration is checked when the
    collection is read: dml:collection raises err:XPTY0004 when the number of
    nodes in the collection does not match it. Inserting is not checked. :)
-import module namespace ddl = "http://zorba.io/modules/store/static/collections/ddl";
-import module namespace dml = "http://zorba.io/modules/store/static/collections/dml";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 import module namespace o = "http://example.org/occurrence" at "occurrence.xqdata";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 declare function local:error($code, $description, $line) as xs:string

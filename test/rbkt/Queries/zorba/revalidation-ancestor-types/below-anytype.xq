@@ -1,4 +1,4 @@
-import schema namespace t = "http://zorba.io/test/revalidation-ancestor-types" at "ancestor-types.xsd";
+import schema namespace t = "https://zorba-processor.github.io/zorba/test/revalidation-ancestor-types" at "ancestor-types.xsd";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 declare revalidation skip;
 

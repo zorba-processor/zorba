@@ -1,5 +1,5 @@
-import module namespace debug = "http://zorba.io/modules/util-tests";
-import module namespace doc = "http://zorba.io/modules/store/documents";
+import module namespace debug = "https://zorba-processor.github.io/zorba/modules/util-tests";
+import module namespace doc = "https://zorba-processor.github.io/zorba/modules/store/documents";
 
 variable $x := debug:test-03-sd();
 doc:put("advance", document { <snapshot/> });

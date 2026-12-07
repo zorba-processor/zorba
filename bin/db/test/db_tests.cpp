@@ -95,7 +95,7 @@ DatabaseConfig config_of( Fixture const &f ) {
 }
 
 std::string const dir_import(
-  "import module namespace dir = \"http://zorba.io/modules/directory\";\n" );
+  "import module namespace dir = \"https://zorba-processor.github.io/zorba/modules/directory\";\n" );
 
 void test_run_query( Fixture const &f ) {
   std::ostringstream log;

@@ -1,6 +1,6 @@
 (: count() and subsequence() over one call site that parses inputs with
  : different headers: each input's header line is not a record. :)
-import module namespace csv = "http://zorba.io/modules/json-csv";
+import module namespace csv = "https://zorba-processor.github.io/zorba/modules/json-csv";
 
 string-join(
   for $s in ( "a,b\n1,2\n3,4\n", "x,y,z\n5,6,7\n8,9,10\n" )

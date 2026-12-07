@@ -1,4 +1,4 @@
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare function local:h($x) { $x + 1 };
 declare %an:nondeterministic function local:g($x) { local:h($x) };

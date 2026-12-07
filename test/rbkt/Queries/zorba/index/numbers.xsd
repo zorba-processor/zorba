@@ -1,6 +1,6 @@
 <xs:schema  xmlns:xs="http://www.w3.org/2001/XMLSchema"
-            targetNamespace="http://zorba.io/numbers.xsd"
-            xmlns="http://zorba.io/numbers.xsd"
+            targetNamespace="https://zorba-processor.github.io/zorba/numbers.xsd"
+            xmlns="https://zorba-processor.github.io/zorba/numbers.xsd"
             elementFormDefault="qualified">
 
 

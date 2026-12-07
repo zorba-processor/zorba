@@ -55,7 +55,7 @@ getMapURI(
     const static_context* sctx,
     const QueryLoc& aLoc)
 {
-  return "http://zorba.io/maps";
+  return "https://zorba-processor.github.io/zorba/maps";
 }
 
 /*******************************************************************************

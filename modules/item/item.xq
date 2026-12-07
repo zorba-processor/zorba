@@ -24,9 +24,9 @@ xquery version "1.0";
  : @author Matthias Brantner
  : @project Zorba/XML and JSON Data Model/Item/Item
  :)
-module namespace item = "http://zorba.io/modules/item";
+module namespace item = "https://zorba-processor.github.io/zorba/modules/item";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (:~

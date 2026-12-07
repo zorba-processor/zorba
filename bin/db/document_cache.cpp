@@ -42,16 +42,16 @@ namespace db {
 
 namespace {
 
-char const cache_ns[] = "http://zorba.io/modules/directory-cache";
+char const cache_ns[] = "https://zorba-processor.github.io/zorba/modules/directory-cache";
 char const cache_url[] = "urn:zorba-mcp:directory-cache";
 
 // The module text served instead of the installed (non-caching) module:
 // the same function, implemented by DocumentCache.
 char const cache_module_source[] =
   "xquery version \"3.0\";\n"
-  "module namespace dc = \"http://zorba.io/modules/directory-cache\";\n"
-  "declare namespace an = \"http://zorba.io/annotations\";\n"
-  "declare namespace ver = \"http://zorba.io/options/versioning\";\n"
+  "module namespace dc = \"https://zorba-processor.github.io/zorba/modules/directory-cache\";\n"
+  "declare namespace an = \"https://zorba-processor.github.io/zorba/annotations\";\n"
+  "declare namespace ver = \"https://zorba-processor.github.io/zorba/options/versioning\";\n"
   "declare option ver:module-version \"1.0\";\n"
   "declare %an:nondeterministic function dc:get(\n"
   "  $root as xs:string, $path as xs:string ) as object()? external;\n";
@@ -61,7 +61,7 @@ char const cache_module_source[] =
 // dir:open reads and parses the file itself, with every check it applies to
 // a user's dir:open, under the server's policy.
 char const reader_source[] =
-  "import module namespace dir = \"http://zorba.io/modules/directory\";\n"
+  "import module namespace dir = \"https://zorba-processor.github.io/zorba/modules/directory\";\n"
   "declare variable $root as xs:string external;\n"
   "declare variable $path as xs:string external;\n"
   "dir:open( $root, $path )\n";
