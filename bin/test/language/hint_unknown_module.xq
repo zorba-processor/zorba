@@ -1,2 +1,2 @@
-import module namespace m = "http://www.zorba.io/modules/math";
+import module namespace m = "http://example.com/modules/math";
 m:pi()

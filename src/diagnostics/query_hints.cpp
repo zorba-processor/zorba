@@ -457,9 +457,13 @@ bool is_math_uri( std::string const &uri ) {
   return is_w3c_math_uri( uri ) || is_zorba_math_uri( uri );
 }
 
-std::string unknown_module( std::string const &uri, bool fetch_denied ) {
+std::string unknown_module( std::string const &uri, bool fetch_denied,
+                            bool never_fetched ) {
   std::string hint;
-  if ( fetch_denied )
+  if ( never_fetched )
+    hint = "This module is not installed. Zorba never fetches a module under "
+      "zorba.io over the network.";
+  else if ( fetch_denied )
     hint = "Zorba could not load this module from any location it may read, "
       "and the security policy denies fetching it from this URI, which may "
       "hold no module at all. Check the URI.";
