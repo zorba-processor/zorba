@@ -1252,10 +1252,13 @@ void test_hints_unknown_module( Fixture const &f ) {
     return "import module namespace m = \"" + uri + "\";\nm:pi()";
   };
 
-  // The namespaces of the agent benchmark, which misspell the Zorba module.
-  std::string const zorba_math( "http://zorba.io/modules/math" );
-  for ( char const *const uri : { "http://www.zorba.io/modules/math",
-                                  "https://www.zorba.io/modules/math",
+  // Misspellings of the Zorba module namespace (some from the agent
+  // benchmark). http://zorba.io/ and http://www.zorba.io/ are not among them:
+  // they are the former namespaces, aliases of the current one.
+  std::string const zorba_math(
+    "https://zorba-processor.github.io/zorba/modules/math" );
+  for ( char const *const uri : { "https://www.zorba.io/modules/math",
+                                  "https://zorba.io/modules/math",
                                   "http://www.zorba-xquery.com/modules/math" } ) {
     check_error( server, import( uri ), "XQST0059", zorba_math,
                  std::string( uri ) + ": where the module is" );
@@ -1270,7 +1273,7 @@ void test_hints_unknown_module( Fixture const &f ) {
   check_error( server, import( "http://w3.org/2005/xpath-functions/math" ),
                "XQST0059", math_ns, "the W3C namespace without www" );
   // These two find the module by their path, and the message says all of it.
-  for ( char const *const uri : { "https://zorba.io/modules/math",
+  for ( char const *const uri : { "http://zorba-processor.github.io/zorba/modules/math",
                                   "https://www.w3.org/2005/xpath-functions/math" } ) {
     check_error( server, import( uri ), "XQST0059", "",
                  std::string( uri ) + ": no hint" );

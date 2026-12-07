@@ -700,6 +700,19 @@ bool static_context::is_reserved_module(const zstring& ns)
 /***************************************************************************//**
   Static method
 ********************************************************************************/
+store::Item_t static_context::zorba_qname(const store::Item* qname)
+{
+  store::Item_t result(const_cast<store::Item*>(qname));
+  zstring const ns(uri::zorba_ns(qname->getNamespace()));
+  if (ns != qname->getNamespace())
+    GENV_ITEMFACTORY->createQName(result, ns, qname->getPrefix(), qname->getLocalName());
+  return result;
+}
+
+
+/***************************************************************************//**
+  Static method
+********************************************************************************/
 zstring static_context::var_name(const store::Item* aVarName)
 {
   zstring lVarName = aVarName->getStringValue();
@@ -3902,6 +3915,15 @@ store::Iterator_t static_context::ic_names() const
 
 
 /***************************************************************************//**
+  The absolute URI of a collation, the old Zorba namespaces mapped to the new.
+********************************************************************************/
+std::string static_context::resolve_collation_uri(const std::string& uri) const
+{
+  return uri::zorba_ns(resolve_relative_uri(uri)).str();
+}
+
+
+/***************************************************************************//**
   This method may be called only on the the zorba root sctx or an application-
   created sctx.
 ********************************************************************************/
@@ -3911,7 +3933,7 @@ void static_context::add_collation(const std::string& uri, const QueryLoc& loc)
   if (is_known_collation(uri))
     return;
 
-  std::string resolvedURI = resolve_relative_uri(uri).str();
+  std::string resolvedURI = resolve_collation_uri(uri);
 
   XQPCollator* collator = CollationFactory::createCollator(resolvedURI);
 
@@ -3934,7 +3956,7 @@ void static_context::add_collation(const std::string& uri, const QueryLoc& loc)
 ********************************************************************************/
 bool static_context::is_known_collation(const std::string& uri) const
 {
-  std::string resolvedURI = resolve_relative_uri(uri).str();
+  std::string resolvedURI = resolve_collation_uri(uri);
 
   const static_context* sctx = this;
 
@@ -3960,7 +3982,7 @@ XQPCollator* static_context::get_collator(
      const std::string& uri,
      const QueryLoc& loc) const
 {
-  std::string resolvedURI = resolve_relative_uri(uri).str();
+  std::string resolvedURI = resolve_collation_uri(uri);
 
   const static_context* sctx = this;
 
@@ -4005,7 +4027,7 @@ void static_context::set_default_collation(
       ERROR_PARAMS(ZED(XQST0038_UnknownCollation_2), uri),
       ERROR_LOC(loc));
 
-  zstring const resolvedUri( resolve_relative_uri(uri) );
+  std::string const resolvedUri( resolve_collation_uri(uri) );
 
   theDefaultCollation = new std::string(resolvedUri.c_str());
   theDefaultCollator = get_collator(*theDefaultCollation, loc);
@@ -4111,7 +4133,8 @@ void static_context::bind_option(
    * When updating the value of an option, we must either update the current key or
    * the smart pointer inside the value.
    */
-  store::Item* qname2 = const_cast<store::Item*>(qname);
+  store::Item_t const lName(zorba_qname(qname));
+  store::Item* qname2 = lName.getp();
 
   OptionMap::iterator lIt = theOptionMap->find(qname2);
   if (lIt != theOptionMap->end())
@@ -4262,7 +4285,7 @@ store::Item_t static_context::parse_and_expand_qname(
   store::Item_t lQName;
   expand_qname( lQName, default_ns, lPrefix, lLocalName, loc );
 
-  return lQName;
+  return zorba_qname( lQName );
 }
 
 
@@ -4396,7 +4419,8 @@ bool static_context::lookup_option(
     const store::Item* qname,
     zstring& value) const
 {
-  store::Item* qname2 = const_cast<store::Item*>(qname);
+  store::Item_t const lName(zorba_qname(qname));
+  store::Item* qname2 = lName.getp();
   PrologOption option;
   const static_context* sctx = this;
   while (sctx != NULL)

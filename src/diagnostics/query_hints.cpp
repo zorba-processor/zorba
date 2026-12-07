@@ -444,10 +444,11 @@ bool is_w3c_math_uri( std::string const &uri ) {
   return without_scheme( uri ) == "w3.org/2005/xpath-functions/math";
 }
 
-// The Zorba math module, and its old namespace.
+// The Zorba math module, and its old namespaces.
 bool is_zorba_math_uri( std::string const &uri ) {
   std::string const name( without_scheme( uri ) );
-  return name == "zorba.io/modules/math" ||
+  return name == "zorba-processor.github.io/zorba/modules/math" ||
+    name == "zorba.io/modules/math" ||
     name == "zorba-xquery.com/modules/math";
 }
 
@@ -462,7 +463,8 @@ std::string unknown_module( std::string const &uri, bool fetch_denied,
   std::string hint;
   if ( never_fetched )
     hint = "This module is not installed. Zorba never fetches a module under "
-      "zorba.io over the network.";
+      "its own namespaces (zorba-processor.github.io/zorba, zorba.io) over the "
+      "network.";
   else if ( fetch_denied )
     hint = "Zorba could not load this module from any location it may read, "
       "and the security policy denies fetching it from this URI, which may "

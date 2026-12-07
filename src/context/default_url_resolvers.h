@@ -45,7 +45,8 @@ public:
 
   /**
    * Whether the URL is one that HTTPURLResolver never fetches as a module or
-   * schema: its host is zorba.io or www.zorba.io.
+   * schema: its host is zorba.io or www.zorba.io, or it is under
+   * zorba-processor.github.io/zorba (the Zorba namespaces).
    */
   static bool isZorbaIoUrl(zstring const& aUrl);
 

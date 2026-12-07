@@ -26,6 +26,7 @@
 #include <zorba/util/error_util.h>
 #include "fs_util.h"
 #include "stl_util.h"
+#include "zorbatypes/zstring.h"
 
 namespace zorba {
 namespace uri {
@@ -201,6 +202,20 @@ encode( StringType &s, bool encode_slash = true ) {
   encode( s, &temp, encode_slash );
   s = temp;
 }
+
+////////// Zorba namespaces ////////////////////////////////////////////////
+
+/**
+ * Maps a URI under a former base of the Zorba namespaces
+ * (ZORBA_LEGACY_NS_BASE, ZORBA_LEGACY_WWW_NS_BASE) to the same path under
+ * ZORBA_NS_BASE. Every place that looks up a Zorba namespace a user wrote
+ * calls it, so that queries written for the old namespaces keep working.
+ *
+ * @param uri The URI.
+ * @return Returns the URI under ZORBA_NS_BASE, or \a uri itself if it is not
+ * under a former base.
+ */
+zstring zorba_ns( zstring const &uri );
 
 ///////////////////////////////////////////////////////////////////////////////
 

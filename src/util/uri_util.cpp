@@ -23,6 +23,7 @@
 
 
 #include "diagnostics/xquery_diagnostics.h"
+#include "zorbamisc/ns_consts.h"
 #include "zorbatypes/zstring.h"
 
 #include "fs_util.h"
@@ -117,6 +118,18 @@ scheme get_scheme( char const *uri, char const **ppcolon ) {
       static_cast<scheme>( entry - begin ) : unknown;
   }
   return none;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+
+zstring zorba_ns( zstring const &uri ) {
+  for ( char const *const legacy_base :
+        { ZORBA_LEGACY_NS_BASE, ZORBA_LEGACY_WWW_NS_BASE } ) {
+    zstring::size_type const n = ::strlen( legacy_base );
+    if ( uri.compare( 0, n, legacy_base ) == 0 )
+      return ZORBA_NS_BASE + uri.substr( n );
+  }
+  return uri;
 }
 
 ///////////////////////////////////////////////////////////////////////////////

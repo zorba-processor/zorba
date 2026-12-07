@@ -17,6 +17,7 @@
 #include <cassert>
 
 #include "util/stl_util.h"
+#include "util/uri_util.h"
 #include "diagnostics/assert.h"
 #include "diagnostics/util_macros.h"
 #include "diagnostics/xquery_diagnostics.h"
@@ -353,7 +354,7 @@ ModuleDecl::ModuleDecl(
   :
   XQDocumentable(loc),
   thePrefix(prefix->get_localname()),
-  theTargetNamespace(target_namespace)
+  theTargetNamespace(uri::zorba_ns(target_namespace))
 {
   delete prefix;
 }
@@ -700,7 +701,7 @@ SchemaImport::SchemaImport(
   :
   XQDocumentable(loc),
   thePrefix(prefix),
-  theUri(uri),
+  theUri(uri::zorba_ns(uri)),
   theAtList(at_list)
 {
 }
@@ -792,7 +793,7 @@ ModuleImport::ModuleImport(
     rchandle<URILiteralList> atlist)
   :
   XQDocumentable(loc),
-  theUri(uri),
+  theUri(uri::zorba_ns(uri)),
   theAtList(atlist)
 {
 }
@@ -806,7 +807,7 @@ ModuleImport::ModuleImport(
   :
   XQDocumentable(loc),
   thePrefix(prefix),
-  theUri(uri),
+  theUri(uri::zorba_ns(uri)),
   theAtList(atlist)
 {
 }
@@ -820,7 +821,7 @@ ModuleImport::ModuleImport(
   :
   XQDocumentable(loc),
   thePrefix(prefix->get_localname()),
-  theUri(uri),
+  theUri(uri::zorba_ns(uri)),
   theAtList(atlist)
 {
   delete prefix;

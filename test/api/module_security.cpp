@@ -320,6 +320,11 @@ void test_native_module_list(Zorba* z)
   CHECK(allowed(run(z, lBoth, lFile), lSep));
   CHECK(allowed(run(z, lBoth, lZq), "2"));
 
+  // A module listed under its former namespace is the module.
+  StaticContext_t lLegacy = context(z, SecurityPolicy(lFileOnly)
+      .addNativeModule("http://zorba.io/modules/zorba-query"));
+  CHECK(allowed(run(z, lLegacy, lZq), "2"));
+
   // A query prepared through zorba-query inherits the list: the inner query
   // cannot load a native module that the caller's policy does not list.
   std::string const lInner = std::string(ZQ_NS) +

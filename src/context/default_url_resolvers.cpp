@@ -59,7 +59,9 @@ HTTPURLResolver::isHTTPScheme(zstring const& aUrl)
 
 /**
  * The domain zorba.io has no DNS and expires in 2027: whoever registers it next
- * could serve code under the namespaces of the Zorba modules.
+ * could serve code under the former namespaces of the Zorba modules. The
+ * current namespaces, under zorba-processor.github.io/zorba/, name modules
+ * that come with Zorba, so they are not fetched either.
  */
 bool
 HTTPURLResolver::isZorbaIoUrl(zstring const& aUrl)
@@ -71,14 +73,21 @@ HTTPURLResolver::isZorbaIoUrl(zstring const& aUrl)
   if (lAuthority == std::string::npos)
     return false;
   lHost = lHost.substr(lAuthority + 3);
-  lHost = lHost.substr(0, lHost.find_first_of("/?#"));
+  std::string::size_type const lPathStart = lHost.find_first_of("/?#");
+  std::string const lPath =
+    lPathStart == std::string::npos ? "" : lHost.substr(lPathStart);
+  lHost = lHost.substr(0, lPathStart);
   lHost = lHost.substr(lHost.rfind('@') + 1);
   lHost = lHost.substr(0, lHost.find(':'));
   if (!lHost.empty() && lHost.back() == '.')
     lHost.pop_back();
   for (char& lChar : lHost)
     lChar = static_cast<char>(std::tolower(static_cast<unsigned char>(lChar)));
-  return lHost == "zorba.io" || lHost == "www.zorba.io";
+  if (lHost == "zorba.io" || lHost == "www.zorba.io")
+    return true;
+  return lHost == "zorba-processor.github.io" &&
+    lPath.compare(0, 6, "/zorba") == 0 &&
+    (lPath.size() == 6 || std::strchr("/?#", lPath[6]) != nullptr);
 }
 
 /******
@@ -106,7 +115,8 @@ HTTPURLResolver::resolveURL
   if (!isHTTPScheme(aUrl)) {
     return nullptr;
   }
-  // Modules and schemas under zorba.io are never fetched, whatever the policy.
+  // Modules and schemas under the Zorba namespaces are never fetched,
+  // whatever the policy.
   if ((aEntityData->getKind() == EntityData::MODULE ||
        aEntityData->getKind() == EntityData::SCHEMA) && isZorbaIoUrl(aUrl)) {
     return nullptr;

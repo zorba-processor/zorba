@@ -4043,6 +4043,8 @@ void preprocessVFOList(const VFO_DeclList& v)
         {
           RAISE_ERROR(err::XPST0081, loc, ERROR_PARAMS(qnameItem->getStringValue()));
         }
+
+        qnameItem = static_context::zorba_qname(qnameItem);
       }
 
       if (qnameItem->getNamespace() == static_context::XQUERY_NS)
@@ -5138,6 +5140,7 @@ void end_visit(const AnnotationParsenode& v, void* /*visit_state*/)
                         v.get_qname()->get_prefix(),
                         v.get_qname()->get_localname(),
                         loc);
+  expandedQName = static_context::zorba_qname(expandedQName);
 
   zstring annotNS = expandedQName->getNamespace();
 

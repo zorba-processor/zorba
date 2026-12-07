@@ -46,6 +46,9 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 #define ZORBA_NS_BASE           "https://zorba-processor.github.io/zorba/"
+// Former bases of the Zorba namespaces, accepted as aliases of ZORBA_NS_BASE.
+#define ZORBA_LEGACY_NS_BASE     "http://zorba.io/"
+#define ZORBA_LEGACY_WWW_NS_BASE "http://www.zorba.io/"
 #define ZORBA_COLLATION_NS_BASE ZORBA_NS_BASE "collations/"
 
 #define ZORBA_DEF_COLLATION_NS  ZORBA_COLLATION_NS_BASE "IDENTICAL/en/US"

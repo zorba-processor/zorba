@@ -105,8 +105,9 @@ Zorba Version 2.0
 * The Scripting Extension's features break and continue are not
   implemented if used within a FLWOR Statement.
 
-* Zorba never fetches a module or schema from a URL whose host is zorba.io or
-  www.zorba.io over http, https or ftp, under any security policy: the domain
-  has no DNS and expires on 2027-02-15. Such a module must be installed
-  locally (module path, URI mapper or bundled module); the import otherwise
-  fails with XQST0059.
+* Zorba never fetches a module or schema from a URL under
+  https://zorba-processor.github.io/zorba/ (the Zorba namespaces) or whose
+  host is zorba.io or www.zorba.io (the former ones) over http, https or ftp,
+  under any security policy: zorba.io has no DNS and expires on 2027-02-15.
+  Such a module must be installed locally (module path, URI mapper or bundled
+  module); the import otherwise fails with XQST0059.
