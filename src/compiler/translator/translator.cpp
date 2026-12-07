@@ -75,6 +75,7 @@
 
 #include "annotations/annotations.h"
 
+#include "context/default_url_resolvers.h"
 #include "context/static_context.h"
 #include "context/static_context_consts.h"
 #include "context/namespace_context.h"
@@ -3781,7 +3782,8 @@ void end_visit(const ModuleImport& v, void* /*visit_state*/)
         e.set_hint(query_hints::unknown_module(
           targetNS.str(),
           (lScheme == uri::http || lScheme == uri::https || lScheme == uri::ftp) &&
-          !theSctx->get_security_policy().allows(Capability::RemoteImport)
+          !theSctx->get_security_policy().allows(Capability::RemoteImport),
+          internal::HTTPURLResolver::isZorbaIoUrl(compURI)
           ).c_str());
         throw e;
       }

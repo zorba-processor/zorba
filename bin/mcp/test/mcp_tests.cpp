@@ -1261,7 +1261,9 @@ void test_hints_unknown_module( Fixture const &f ) {
                  std::string( uri ) + ": where the module is" );
     check( !contains( hint_of( server, import( uri ) ), math_ns ),
            std::string( uri ) + ": not the W3C namespace" );
-    check_error( server, import( uri ), "XQST0059", "Check the URI",
+    check_error( server, import( uri ), "XQST0059",
+                 contains( uri, "zorba.io" ) ? "This module is not installed"
+                                             : "Check the URI",
                  std::string( uri ) + ": what to do" );
   }
   // A W3C namespace that is not quite it.

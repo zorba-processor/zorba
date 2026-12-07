@@ -201,6 +201,13 @@ ZORBA_SET_TEST_PROPERTY(bin/zorba_hint_math_function PASS_REGULAR_EXPRESSION "XP
 # --disable-http-resolution denies the fetch, so this test needs no network.
 ZORBA_ADD_TEST(bin/zorba_hint_unknown_module zorbacmd --disable-http-resolution -f -q "${_hintdir}/hint_unknown_module.xq")
 ZORBA_SET_TEST_PROPERTY(bin/zorba_hint_unknown_module PASS_REGULAR_EXPRESSION "XQST0059.*hint: .*may hold no module")
+# Modules under zorba.io are never fetched, under the unrestricted default
+# policy too: the host has no DNS, so the tests assert on the message.
+FOREACH (_zio zorba_io_module zorba_io_module_at zorba_io_module_https)
+  ZORBA_ADD_TEST(bin/zorba_hint_${_zio} zorbacmd -f -q "${_hintdir}/${_zio}.xq")
+  ZORBA_SET_TEST_PROPERTY(bin/zorba_hint_${_zio} PASS_REGULAR_EXPRESSION "XQST0059.*hint: This module is not installed")
+  ZORBA_SET_TEST_PROPERTY(bin/zorba_hint_${_zio} FAIL_REGULAR_EXPRESSION "remote-import")
+ENDFOREACH ()
 # The message of a failed cast shortens the value and keeps its own text. A
 # regression would write megabytes on one line, which ctest copies to the CI log:
 # the lines are cut before ctest reads them. The exit status of zorba, 31 for an

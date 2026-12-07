@@ -100,6 +100,9 @@ enum class Capability : uint32_t {
  * policy and why, e.g. <code>access denied by security policy (requires
  * capability RemoteImport)</code>:
  * - module or schema import: \c err:XQST0059;
+ *   A module or schema whose URL host is zorba.io or www.zorba.io is never
+ *   fetched over the network, under any policy: the import fails as a module
+ *   that is not installed.
  * - fn:doc: \c err:FODC0002 (fn:doc-available returns false);
  * - fn:unparsed-text, fn:unparsed-text-lines: \c err:FOUT1170
  *   (fn:unparsed-text-available returns false);

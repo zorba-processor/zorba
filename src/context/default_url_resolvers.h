@@ -43,6 +43,12 @@ public:
 
   static bool isHTTPScheme(zstring const& aUrl);
 
+  /**
+   * Whether the URL is one that HTTPURLResolver never fetches as a module or
+   * schema: its host is zorba.io or www.zorba.io.
+   */
+  static bool isZorbaIoUrl(zstring const& aUrl);
+
   virtual Resource* resolveURL(zstring const& aUrl,
     EntityData const* aEntityData);
 

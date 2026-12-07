@@ -94,7 +94,8 @@ std::string key_on_array( std::string const &key, bool jsoniq );
  * @param uri The namespace of the module.
  * @param fetch_denied Whether the security policy denied a network fetch.
  */
-std::string unknown_module( std::string const &uri, bool fetch_denied );
+std::string unknown_module( std::string const &uri, bool fetch_denied,
+                            bool never_fetched );
 
 /**
  * Whether a namespace is a math module, or a misspelling of one seen in practice:

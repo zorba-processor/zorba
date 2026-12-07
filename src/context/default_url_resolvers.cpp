@@ -28,7 +28,9 @@
 #include "store/api/item.h"
 #include "system/globalenv.h"
 #include <context/static_context.h>
+#include <cctype>
 #include <cstring>
+#include <string>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -55,6 +57,30 @@ HTTPURLResolver::isHTTPScheme(zstring const& aUrl)
   }
 }
 
+/**
+ * The domain zorba.io has no DNS and expires in 2027: whoever registers it next
+ * could serve code under the namespaces of the Zorba modules.
+ */
+bool
+HTTPURLResolver::isZorbaIoUrl(zstring const& aUrl)
+{
+  if (!isHTTPScheme(aUrl))
+    return false;
+  std::string lHost(aUrl.c_str());
+  std::string::size_type const lAuthority = lHost.find("://");
+  if (lAuthority == std::string::npos)
+    return false;
+  lHost = lHost.substr(lAuthority + 3);
+  lHost = lHost.substr(0, lHost.find_first_of("/?#"));
+  lHost = lHost.substr(lHost.rfind('@') + 1);
+  lHost = lHost.substr(0, lHost.find(':'));
+  if (!lHost.empty() && lHost.back() == '.')
+    lHost.pop_back();
+  for (char& lChar : lHost)
+    lChar = static_cast<char>(std::tolower(static_cast<unsigned char>(lChar)));
+  return lHost == "zorba.io" || lHost == "www.zorba.io";
+}
+
 /******
  * http: (and https: and ftp:) URL resolver.
  ******/
@@ -78,6 +104,11 @@ HTTPURLResolver::resolveURL
   }
 
   if (!isHTTPScheme(aUrl)) {
+    return nullptr;
+  }
+  // Modules and schemas under zorba.io are never fetched, whatever the policy.
+  if ((aEntityData->getKind() == EntityData::MODULE ||
+       aEntityData->getKind() == EntityData::SCHEMA) && isZorbaIoUrl(aUrl)) {
     return nullptr;
   }
   // The request runs under the policy of the context that asked, so that
