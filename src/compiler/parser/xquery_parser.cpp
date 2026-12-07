@@ -41,6 +41,8 @@
 #define XQUERY_PARSER
 
 
+#include <exception>
+
 #include "common/common.h"
 
 #include "compiler/api/compilercb.h"
@@ -104,6 +106,21 @@ template<typename T> inline void release_hack( T *ref ) {
 template<typename... T> inline void release_hack_all( T*... refs ) {
     ( release_hack( refs ), ... );
 }
+template<typename T> class pending_node {
+    T* const theNode;
+    int const theExceptions = std::uncaught_exceptions();
+public:
+    explicit pending_node( T *node ) : theNode( node ) {}
+    ~pending_node() {
+        if ( std::uncaught_exceptions() > theExceptions )
+            release_hack( theNode );
+    }
+    pending_node( const pending_node& ) = delete;
+    pending_node& operator=( const pending_node& ) = delete;
+    T* get() const { return theNode; }
+    T* operator->() const { return theNode; }
+    operator T*() const { return theNode; }
+};
 
 namespace {
 bool convert_postfix_to_target_and_selector(
@@ -1935,24 +1952,24 @@ namespace zorba {
 
   case 15: // MainModule: SIND_DeclList "';'" QueryBody
     {
-      Prolog* prolog = new Prolog(LOC(yylhs.location), static_cast<SIND_DeclList*>((yystack_[2].value.node)), NULL);
-      (yylhs.value.node) = new MainModule(LOC(yylhs.location), static_cast<QueryBody*>((yystack_[0].value.expr)), prolog);
+      pending_node<Prolog> prolog(new Prolog(LOC(yylhs.location), static_cast<SIND_DeclList*>((yystack_[2].value.node)), NULL));
+      (yylhs.value.node) = new MainModule(LOC(yylhs.location), static_cast<QueryBody*>((yystack_[0].value.expr)), prolog.get());
     }
     break;
 
   case 16: // MainModule: VFO_DeclList "';'" QueryBody
     {
-      Prolog* prolog = new Prolog(LOC(yylhs.location), NULL, static_cast<VFO_DeclList*>((yystack_[2].value.node)));
-      (yylhs.value.node) = new MainModule(LOC(yylhs.location), static_cast<QueryBody*>((yystack_[0].value.expr)), prolog);
+      pending_node<Prolog> prolog(new Prolog(LOC(yylhs.location), NULL, static_cast<VFO_DeclList*>((yystack_[2].value.node))));
+      (yylhs.value.node) = new MainModule(LOC(yylhs.location), static_cast<QueryBody*>((yystack_[0].value.expr)), prolog.get());
     }
     break;
 
   case 17: // MainModule: SIND_DeclList "';'" VFO_DeclList "';'" QueryBody
     {
-      Prolog* prolog = new Prolog(LOC(yylhs.location),
+      pending_node<Prolog> prolog(new Prolog(LOC(yylhs.location),
                                   static_cast<SIND_DeclList*>((yystack_[4].value.node)),
-                                  static_cast<VFO_DeclList*>((yystack_[2].value.node)));
-      (yylhs.value.node) = new MainModule(LOC(yylhs.location), static_cast<QueryBody*>((yystack_[0].value.expr)), prolog);
+                                  static_cast<VFO_DeclList*>((yystack_[2].value.node))));
+      (yylhs.value.node) = new MainModule(LOC(yylhs.location), static_cast<QueryBody*>((yystack_[0].value.expr)), prolog.get());
     }
     break;
 
@@ -2016,24 +2033,24 @@ namespace zorba {
 
   case 24: // LibraryModule: ModuleDecl SIND_DeclList "';'"
     {
-      Prolog* prolog = new Prolog(LOC(yylhs.location), static_cast<SIND_DeclList*>((yystack_[1].value.node)), NULL);
-      (yylhs.value.node) = new LibraryModule(LOC(yylhs.location), static_cast<ModuleDecl*>((yystack_[2].value.node)), prolog);
+      pending_node<Prolog> prolog(new Prolog(LOC(yylhs.location), static_cast<SIND_DeclList*>((yystack_[1].value.node)), NULL));
+      (yylhs.value.node) = new LibraryModule(LOC(yylhs.location), static_cast<ModuleDecl*>((yystack_[2].value.node)), prolog.get());
     }
     break;
 
   case 25: // LibraryModule: ModuleDecl VFO_DeclList "';'"
     {
-      Prolog* prolog = new Prolog(LOC(yylhs.location), NULL, static_cast<VFO_DeclList*>((yystack_[1].value.node)));
-      (yylhs.value.node) = new LibraryModule(LOC(yylhs.location), static_cast<ModuleDecl*>((yystack_[2].value.node)), prolog);
+      pending_node<Prolog> prolog(new Prolog(LOC(yylhs.location), NULL, static_cast<VFO_DeclList*>((yystack_[1].value.node))));
+      (yylhs.value.node) = new LibraryModule(LOC(yylhs.location), static_cast<ModuleDecl*>((yystack_[2].value.node)), prolog.get());
     }
     break;
 
   case 26: // LibraryModule: ModuleDecl SIND_DeclList "';'" VFO_DeclList "';'"
     {
-      Prolog* prolog = new Prolog(LOC(yylhs.location),
+      pending_node<Prolog> prolog(new Prolog(LOC(yylhs.location),
                                   static_cast<SIND_DeclList*>((yystack_[3].value.node)),
-                                  static_cast<VFO_DeclList*>((yystack_[1].value.node)));
-      (yylhs.value.node) = new LibraryModule(LOC(yylhs.location), static_cast<ModuleDecl*>((yystack_[4].value.node)), prolog);
+                                  static_cast<VFO_DeclList*>((yystack_[1].value.node))));
+      (yylhs.value.node) = new LibraryModule(LOC(yylhs.location), static_cast<ModuleDecl*>((yystack_[4].value.node)), prolog.get());
     }
     break;
 
@@ -2047,7 +2064,7 @@ namespace zorba {
 
   case 28: // SIND_DeclList: SIND_Decl
     {
-      SIND_DeclList *sdl = new SIND_DeclList( LOC(yylhs.location) );
+      pending_node<SIND_DeclList> sdl(new SIND_DeclList( LOC(yylhs.location) ));
       sdl->push_back( (yystack_[0].value.node) );
       (yylhs.value.node) = sdl;
     }
@@ -2258,7 +2275,7 @@ namespace zorba {
 
   case 65: // URILiteralList: URI_LITERAL
     {
-      URILiteralList *ull = new URILiteralList( LOC(yylhs.location));
+      pending_node<URILiteralList> ull(new URILiteralList( LOC(yylhs.location)));
       ull->push_back( SYMTAB((yystack_[0].value.sval)) );
       (yylhs.value.node) = ull;
     }
@@ -2345,7 +2362,7 @@ namespace zorba {
 
   case 76: // VFO_DeclList: VFO_Decl
     {
-      VFO_DeclList *vdl = new VFO_DeclList( LOC(yylhs.location));
+      pending_node<VFO_DeclList> vdl(new VFO_DeclList( LOC(yylhs.location)));
       vdl->push_back( (yystack_[0].value.node) );
       (yylhs.value.node) = vdl;
     }
@@ -2743,7 +2760,7 @@ namespace zorba {
                             static_cast<QName*>((yystack_[2].value.expr)),
                             (yystack_[1].value.fnsig)->theParams.getp(),
                             (yystack_[1].value.fnsig)->theReturnType.getp(),
-                            (yystack_[0].value.expr),
+                            body,
                             true,
                             false);
       delete (yystack_[1].value.fnsig);
@@ -2789,7 +2806,7 @@ namespace zorba {
 
   case 139: // ParamList: Param
     {
-      ParamList *pl = new ParamList( LOC(yylhs.location) );
+      pending_node<ParamList> pl(new ParamList( LOC(yylhs.location) ));
       pl->push_back( dynamic_cast<Param*>((yystack_[0].value.node)) );
       (yylhs.value.node) = pl;
     }
@@ -2909,7 +2926,7 @@ namespace zorba {
 
   case 153: // IndexKeyList: IndexKeySpec
     {
-      IndexKeyList* keyList = new IndexKeyList(LOC(yylhs.location));
+      pending_node<IndexKeyList> keyList(new IndexKeyList(LOC(yylhs.location)));
       keyList->addKeySpec(dynamic_cast<IndexKeySpec*>((yystack_[0].value.node)));
       (yylhs.value.node) = keyList;
     }
@@ -3066,7 +3083,7 @@ namespace zorba {
 
   case 172: // Statements: Statement
     {
-      BlockBody* blk = new BlockBody(LOC(yylhs.location));
+      pending_node<BlockBody> blk(new BlockBody(LOC(yylhs.location)));
       blk->add((yystack_[0].value.expr));
       (yylhs.value.expr) = blk;
     }
@@ -3167,7 +3184,7 @@ namespace zorba {
       }
       else if (block == NULL)
       {
-        BlockBody* blk = new BlockBody(LOC(yylhs.location));
+        pending_node<BlockBody> blk(new BlockBody(LOC(yylhs.location)));
         blk->add((yystack_[1].value.expr));
         (yylhs.value.expr) = blk;
       }
@@ -3200,7 +3217,7 @@ namespace zorba {
 
   case 194: // BlockVarDeclList: "'variable'" BlockVarDecl
     {
-      VarDeclStmt* vdecl = new VarDeclStmt(LOC(yylhs.location), NULL);
+      pending_node<VarDeclStmt> vdecl(new VarDeclStmt(LOC(yylhs.location), NULL));
       vdecl->add((yystack_[0].value.node));
       (yylhs.value.expr) = vdecl;
     }
@@ -3208,8 +3225,8 @@ namespace zorba {
 
   case 195: // BlockVarDeclList: AnnotationList "'variable'" BlockVarDecl
     {
-      VarDeclStmt* vdecl = new VarDeclStmt(LOC(yylhs.location),
-                                           static_cast<AnnotationListParsenode*>((yystack_[2].value.node)));
+      pending_node<VarDeclStmt> vdecl(new VarDeclStmt(LOC(yylhs.location),
+                                           static_cast<AnnotationListParsenode*>((yystack_[2].value.node))));
       vdecl->add((yystack_[0].value.node));
       (yylhs.value.expr) = vdecl;
     }
@@ -3279,13 +3296,16 @@ namespace zorba {
 
   case 203: // WhileStatement: "'while'" "'('" Expr "')'" Statement
     {
-      BlockBody* bb = dynamic_cast<BlockBody *>((yystack_[0].value.expr));
-      if (bb == NULL)
+      if (BlockBody* bb = dynamic_cast<BlockBody *>((yystack_[0].value.expr)))
       {
-        bb = new BlockBody((yystack_[0].value.expr)->get_location());
-        bb->add((yystack_[0].value.expr));
+        (yylhs.value.expr) = new WhileExpr(LOC(yylhs.location), (yystack_[2].value.expr), bb);
       }
-      (yylhs.value.expr) = new WhileExpr(LOC(yylhs.location), (yystack_[2].value.expr), bb);
+      else
+      {
+        pending_node<BlockBody> blk(new BlockBody((yystack_[0].value.expr)->get_location()));
+        blk->add((yystack_[0].value.expr));
+        (yylhs.value.expr) = new WhileExpr(LOC(yylhs.location), (yystack_[2].value.expr), blk.get());
+      }
     }
     break;
 
@@ -3318,7 +3338,7 @@ namespace zorba {
       exprnode* retExpr = (yystack_[0].value.expr);
       if (dynamic_cast<VarDeclStmt*>(retExpr) != NULL)
       {
-        BlockBody* blk = new BlockBody(LOC(yylhs.location));
+        pending_node<BlockBody> blk(new BlockBody(LOC(yylhs.location)));
         blk->add(retExpr);
         retExpr = blk;
       }
@@ -3332,13 +3352,13 @@ namespace zorba {
       exprnode* elseExpr = (yystack_[0].value.expr);
       if (dynamic_cast<VarDeclStmt*>(thenExpr) != NULL)
       {
-        BlockBody* blk = new BlockBody(LOC(yylhs.location));
+        pending_node<BlockBody> blk(new BlockBody(LOC(yylhs.location)));
         blk->add(thenExpr);
         thenExpr = blk;
       }
       if (dynamic_cast<VarDeclStmt*>(elseExpr) != NULL)
       {
-        BlockBody* blk = new BlockBody(LOC(yylhs.location));
+        pending_node<BlockBody> blk(new BlockBody(LOC(yylhs.location)));
         blk->add(elseExpr);
         elseExpr = blk;
       }
@@ -3354,7 +3374,7 @@ namespace zorba {
 
   case 210: // CatchListStatement: CatchStatement
     {
-      CatchListExpr* cle = new CatchListExpr( LOC(yylhs.location) );
+      pending_node<CatchListExpr> cle(new CatchListExpr( LOC(yylhs.location) ));
       cle->push_back( static_cast<CatchExpr*>((yystack_[0].value.expr)) );
       (yylhs.value.expr) = cle;
     }
@@ -3390,14 +3410,18 @@ namespace zorba {
 
   case 215: // Expr: Expr "','" ExprSingle
     {
-      Expr* expr = dynamic_cast<Expr*>((yystack_[2].value.expr));
-      if ( !expr )
+      if ( Expr* expr = dynamic_cast<Expr*>((yystack_[2].value.expr)) )
       {
-        expr = new Expr( LOC(yylhs.location) );
-        expr->push_back( (yystack_[2].value.expr) );
+        expr->push_back( (yystack_[0].value.expr) );
+        (yylhs.value.expr) = expr;
       }
-      expr->push_back( (yystack_[0].value.expr) );
-      (yylhs.value.expr) = expr;
+      else
+      {
+        pending_node<Expr> created(new Expr( LOC(yylhs.location) ));
+        created->push_back( (yystack_[2].value.expr) );
+        created->push_back( (yystack_[0].value.expr) );
+        (yylhs.value.expr) = created;
+      }
     }
     break;
 
@@ -3621,7 +3645,7 @@ namespace zorba {
 
   case 256: // FLWORClauseList: ForLetWinClause
     {
-      FLWORClauseList *fcl = new FLWORClauseList( LOC(yylhs.location) );
+      pending_node<FLWORClauseList> fcl(new FLWORClauseList( LOC(yylhs.location) ));
       fcl->push_back( dynamic_cast<FLWORClause*>((yystack_[0].value.node)) );
       (yylhs.value.node) = fcl;
     }
@@ -3666,7 +3690,7 @@ namespace zorba {
 
   case 262: // VarInDeclList: VarInDecl
     {
-      VarInDeclList* vdl = new VarInDeclList( LOC(yylhs.location) );
+      pending_node<VarInDeclList> vdl(new VarInDeclList( LOC(yylhs.location) ));
       vdl->push_back( dynamic_cast<VarInDecl*>((yystack_[0].value.node)) );
       (yylhs.value.node) = vdl;
     }
@@ -3854,7 +3878,7 @@ namespace zorba {
 
   case 280: // VarGetsDeclList: VarGetsDecl
         {
-            VarGetsDeclList *vgdl = new VarGetsDeclList( LOC(yylhs.location) );
+            pending_node<VarGetsDeclList> vgdl(new VarGetsDeclList( LOC(yylhs.location) ));
             vgdl->push_back( dynamic_cast<VarGetsDecl*>((yystack_[0].value.node)) );
             (yylhs.value.node) = vgdl;
         }
@@ -3991,7 +4015,7 @@ namespace zorba {
 
   case 299: // GroupSpecList: GroupSpec
     {
-      GroupSpecList* gsl = new GroupSpecList(LOC(yylhs.location));
+      pending_node<GroupSpecList> gsl(new GroupSpecList(LOC(yylhs.location)));
       gsl->push_back(static_cast<GroupSpec*>((yystack_[0].value.node)));
       (yylhs.value.node) = gsl;
     }
@@ -4085,7 +4109,7 @@ namespace zorba {
 
   case 310: // OrderSpecList: OrderSpec
         {
-            OrderSpecList *osl = new OrderSpecList( LOC(yylhs.location) );
+            pending_node<OrderSpecList> osl(new OrderSpecList( LOC(yylhs.location) ));
             osl->push_back( dynamic_cast<OrderSpec*>((yystack_[0].value.node)) );
             (yylhs.value.node) = osl;
         }
@@ -4239,7 +4263,7 @@ namespace zorba {
 
   case 328: // QVarInDeclList: QVarInDecl
     {
-      QVarInDeclList *qvidl = new QVarInDeclList( LOC(yylhs.location) );
+      pending_node<QVarInDeclList> qvidl(new QVarInDeclList( LOC(yylhs.location) ));
       qvidl->push_back( dynamic_cast<QVarInDecl*>((yystack_[0].value.node)) );
       (yylhs.value.node) = qvidl;
     }
@@ -4276,7 +4300,7 @@ namespace zorba {
 
   case 333: // SwitchCaseClauseList: SwitchCaseClause
     {
-      SwitchCaseClauseList* scc_list_p = new SwitchCaseClauseList(LOC(yylhs.location));
+      pending_node<SwitchCaseClauseList> scc_list_p(new SwitchCaseClauseList(LOC(yylhs.location)));
       scc_list_p->push_back(static_cast<SwitchCaseClause*>((yystack_[0].value.node)));
       (yylhs.value.node) = scc_list_p;
     }
@@ -4298,7 +4322,7 @@ namespace zorba {
 
   case 336: // SwitchCaseOperandList: "'case'" ExprSingle
     {
-      SwitchCaseOperandList* sco_list_p = new SwitchCaseOperandList(LOC(yylhs.location));
+      pending_node<SwitchCaseOperandList> sco_list_p(new SwitchCaseOperandList(LOC(yylhs.location)));
       sco_list_p->push_back((yystack_[0].value.expr));
       (yylhs.value.node) = sco_list_p;
     }
@@ -4320,7 +4344,7 @@ namespace zorba {
 
   case 339: // SwitchCaseStatementList: SwitchCaseStatement
     {
-      SwitchCaseClauseList* scc_list_p = new SwitchCaseClauseList(LOC(yylhs.location));
+      pending_node<SwitchCaseClauseList> scc_list_p(new SwitchCaseClauseList(LOC(yylhs.location)));
       scc_list_p->push_back(static_cast<SwitchCaseClause*>((yystack_[0].value.node)));
       (yylhs.value.node) = scc_list_p;
     }
@@ -4380,7 +4404,7 @@ namespace zorba {
 
   case 346: // CaseClauseList: CaseClause
     {
-      CaseClauseList* cc_list_p = new CaseClauseList(LOC (yylhs.location));
+      pending_node<CaseClauseList> cc_list_p(new CaseClauseList(LOC (yylhs.location)));
       cc_list_p->push_back(static_cast<CaseClause*>((yystack_[0].value.node)));
       (yylhs.value.node) = cc_list_p;
     }
@@ -4413,7 +4437,7 @@ namespace zorba {
 
   case 350: // CaseStatementList: CaseStatement
     {
-      CaseClauseList* cc_list_p = new CaseClauseList(LOC (yylhs.location));
+      pending_node<CaseClauseList> cc_list_p(new CaseClauseList(LOC (yylhs.location)));
       cc_list_p->push_back(static_cast<CaseClause*>((yystack_[0].value.node)));
       (yylhs.value.node) = cc_list_p;
     }
@@ -4446,7 +4470,7 @@ namespace zorba {
 
   case 354: // SequenceTypeList: SequenceType
     {
-      SequenceTypeList* seqList = new SequenceTypeList(LOC(yylhs.location));
+      pending_node<SequenceTypeList> seqList(new SequenceTypeList(LOC(yylhs.location)));
       seqList->push_back(static_cast<SequenceTypeAST*>((yystack_[0].value.node)));
       (yylhs.value.node) = seqList;
     }
@@ -4957,7 +4981,7 @@ namespace zorba {
 
   case 428: // Pragma_list: Pragma
         {
-            PragmaList *pl = new PragmaList( LOC(yylhs.location) );
+            pending_node<PragmaList> pl(new PragmaList( LOC(yylhs.location) ));
             pl->push_back( dynamic_cast<Pragma*>((yystack_[0].value.node)) );
             (yylhs.value.node) = pl;
         }
@@ -4997,21 +5021,19 @@ namespace zorba {
 
   case 434: // PathExpr: LeadingSlash RelativePathExpr
     {
-      RelativePathExpr* rpe;
-      rpe = new RelativePathExpr(LOC(yylhs.location), ParseConstants::st_slash, NULL, (yystack_[0].value.expr), false);
+      pending_node<RelativePathExpr> rpe(new RelativePathExpr(LOC(yylhs.location), ParseConstants::st_slash, NULL, (yystack_[0].value.expr), false));
       (yylhs.value.expr) = new PathExpr(LOC(yylhs.location),
                         ParseConstants::path_leading_slash,
-                        rpe);
+                        rpe.get());
     }
     break;
 
   case 435: // PathExpr: "'//'" RelativePathExpr
     {
-      RelativePathExpr* rpe;
-      rpe = new RelativePathExpr(LOC(yylhs.location), ParseConstants::st_slashslash, NULL, (yystack_[0].value.expr), false);
+      pending_node<RelativePathExpr> rpe(new RelativePathExpr(LOC(yylhs.location), ParseConstants::st_slashslash, NULL, (yystack_[0].value.expr), false));
       (yylhs.value.expr) = new PathExpr(LOC(yylhs.location),
                         ParseConstants::path_leading_slashslash,
-                        rpe);
+                        rpe.get());
     }
     break;
 
@@ -5191,10 +5213,10 @@ namespace zorba {
 
   case 459: // ReverseStep: "'..'"
         {
-            ReverseAxis *ra = new ReverseAxis(
+            pending_node<ReverseAxis> ra(new ReverseAxis(
                 LOC(yylhs.location), ParseConstants::axis_parent
-            );
-            (yylhs.value.node) = new ReverseStep( LOC(yylhs.location), ra, NULL );
+            ));
+            (yylhs.value.node) = new ReverseStep( LOC(yylhs.location), ra.get(), NULL );
         }
     break;
 
@@ -5302,7 +5324,7 @@ namespace zorba {
 
   case 477: // PredicateList: Predicate
     {
-      PredicateList* pl = new PredicateList( LOC(yylhs.location) );
+      pending_node<PredicateList> pl(new PredicateList( LOC(yylhs.location) ));
       pl->push_back(dynamic_cast<exprnode*>((yystack_[0].value.expr)));
       (yylhs.value.node) = pl;
     }
@@ -5465,11 +5487,10 @@ namespace zorba {
       ArgList* argList = dynamic_cast<ArgList*>((yystack_[1].value.node));
       if (argList->has_placeholder())
       {
-        LiteralFunctionItem* lfi =
-        new LiteralFunctionItem(LOC(yylhs.location),
+        pending_node<LiteralFunctionItem> lfi(new LiteralFunctionItem(LOC(yylhs.location),
                                 dynamic_cast<QName*>((yystack_[3].value.expr)),
-                                new Integer(argList->size()));
-        (yylhs.value.expr) = new DynamicFunctionInvocation(LOC(yylhs.location), lfi, argList, true);
+                                new Integer(argList->size())));
+        (yylhs.value.expr) = new DynamicFunctionInvocation(LOC(yylhs.location), lfi.get(), argList, true);
       }
       else
       {
@@ -5480,7 +5501,7 @@ namespace zorba {
 
   case 507: // ArgList: "'?'"
     {
-      ArgList* al = new ArgList(LOC(yylhs.location));
+      pending_node<ArgList> al(new ArgList(LOC(yylhs.location)));
       al->push_back(new ArgumentPlaceholder(LOC(yylhs.location)));
       (yylhs.value.node) = al;
     }
@@ -5496,7 +5517,7 @@ namespace zorba {
 
   case 509: // ArgList: ExprSingle
     {
-      ArgList *al = new ArgList( LOC(yylhs.location) );
+      pending_node<ArgList> al(new ArgList( LOC(yylhs.location) ));
       al->push_back( (yystack_[0].value.expr) );
       (yylhs.value.node) = al;
     }
@@ -5676,7 +5697,7 @@ namespace zorba {
 
   case 527: // DirElemContentList: DirElemContent
     {
-      DirElemContentList *decl = new DirElemContentList( LOC(yylhs.location) );
+      pending_node<DirElemContentList> decl(new DirElemContentList( LOC(yylhs.location) ));
       decl->push_back( dynamic_cast<DirElemContent*>((yystack_[0].value.expr)) );
       (yylhs.value.node) = decl;
     }
@@ -5693,7 +5714,7 @@ namespace zorba {
 
   case 529: // DirAttributeList: DirAttr
     {
-      DirAttributeList *dal = new DirAttributeList( LOC(yylhs.location) );
+      pending_node<DirAttributeList> dal(new DirAttributeList( LOC(yylhs.location) ));
       dal->push_back( dynamic_cast<DirAttr*>((yystack_[0].value.node)) );
       (yylhs.value.node) = dal;
     }
@@ -5744,7 +5765,7 @@ namespace zorba {
 
   case 538: // QuoteAttrContentList: "'\"\"'"
     {
-      QuoteAttrContentList *qacl = new QuoteAttrContentList( LOC(yylhs.location) );
+      pending_node<QuoteAttrContentList> qacl(new QuoteAttrContentList( LOC(yylhs.location) ));
       qacl->push_back( new QuoteAttrValueContent( LOC(yylhs.location), "\"" ) );
       (yylhs.value.node) = qacl;
     }
@@ -5752,7 +5773,7 @@ namespace zorba {
 
   case 539: // QuoteAttrContentList: QuoteAttrValueContent
     {
-      QuoteAttrContentList *qacl = new QuoteAttrContentList( LOC(yylhs.location) );
+      pending_node<QuoteAttrContentList> qacl(new QuoteAttrContentList( LOC(yylhs.location) ));
       qacl->push_back( dynamic_cast<QuoteAttrValueContent*>((yystack_[0].value.node)) );
       (yylhs.value.node) = qacl;
     }
@@ -5790,7 +5811,7 @@ namespace zorba {
 
   case 544: // AposAttrContentList: "''''"
     {
-      AposAttrContentList *aacl = new AposAttrContentList( LOC(yylhs.location) );
+      pending_node<AposAttrContentList> aacl(new AposAttrContentList( LOC(yylhs.location) ));
       aacl->push_back( new AposAttrValueContent( LOC(yylhs.location),"'") );
       (yylhs.value.node) = aacl;
     }
@@ -5798,7 +5819,7 @@ namespace zorba {
 
   case 545: // AposAttrContentList: AposAttrValueContent
     {
-      AposAttrContentList *aacl = new AposAttrContentList( LOC(yylhs.location) );
+      pending_node<AposAttrContentList> aacl(new AposAttrContentList( LOC(yylhs.location) ));
       aacl->push_back( dynamic_cast<AposAttrValueContent*>((yystack_[0].value.node)) );
       (yylhs.value.node) = aacl;
     }
@@ -6138,7 +6159,7 @@ namespace zorba {
 
   case 599: // TypeList: SequenceType
         {
-          TypeList* aTypeList = new TypeList(LOC (yylhs.location));
+          pending_node<TypeList> aTypeList(new TypeList(LOC (yylhs.location)));
           aTypeList->push_back(dynamic_cast<SequenceTypeAST *>((yystack_[0].value.node)));
           (yylhs.value.node) = aTypeList;
         }
@@ -6613,7 +6634,7 @@ namespace zorba {
 
   case 668: // VarNameList: VarNameDecl
     {
-      CopyVarList* lList = new CopyVarList(LOC(yylhs.location));
+      pending_node<CopyVarList> lList(new CopyVarList(LOC(yylhs.location)));
       lList->push_back (dynamic_cast<VarBinding*> ((yystack_[0].value.expr)));
       (yylhs.value.expr) = lList;
     }
@@ -6642,7 +6663,7 @@ namespace zorba {
 
   case 672: // CatchListExpr: CatchExpr
         {
-            CatchListExpr *cle = new CatchListExpr( LOC(yylhs.location) );
+            pending_node<CatchListExpr> cle(new CatchListExpr( LOC(yylhs.location) ));
             cle->push_back( static_cast<CatchExpr*>((yystack_[0].value.expr)) );
             (yylhs.value.expr) = cle;
         }
@@ -7023,7 +7044,7 @@ namespace zorba {
 
   case 728: // FTMatchOptions: "'using'" FTMatchOption
         {
-            FTMatchOptions *mo = new FTMatchOptions( LOC(yylhs.location) );
+            pending_node<FTMatchOptions> mo(new FTMatchOptions( LOC(yylhs.location) ));
             mo->push_back( dynamic_cast<FTMatchOption*>((yystack_[0].value.node)) );
             (yylhs.value.node) = mo;
         }
@@ -7500,7 +7521,7 @@ namespace zorba {
 
   case 797: // JSONPairList: ExprSingle "':'" ExprSingle
         {
-          JSONPairList* jpl = new JSONPairList(LOC(yylhs.location));
+          pending_node<JSONPairList> jpl(new JSONPairList(LOC(yylhs.location)));
           jpl->push_back(new JSONPairConstructor(LOC(yylhs.location), (yystack_[2].value.expr), (yystack_[0].value.expr)));
           (yylhs.value.node) = jpl;
         }
@@ -13559,110 +13580,110 @@ namespace zorba {
   const short
   xquery_parser::yyrline_[] =
   {
-       0,   878,   878,   879,   883,   887,   893,   897,   901,   907,
-     913,   921,   927,   936,   941,   947,   953,   959,   967,   972,
-     982,   992,  1003,  1015,  1020,  1026,  1032,  1041,  1049,  1056,
-    1062,  1073,  1074,  1075,  1076,  1077,  1080,  1081,  1082,  1083,
-    1084,  1085,  1086,  1087,  1090,  1095,  1101,  1107,  1113,  1118,
-    1124,  1129,  1135,  1140,  1146,  1151,  1156,  1161,  1167,  1169,
-    1171,  1179,  1184,  1192,  1200,  1209,  1216,  1224,  1230,  1236,
-    1242,  1249,  1257,  1268,  1275,  1282,  1290,  1297,  1303,  1313,
-    1323,  1324,  1325,  1326,  1327,  1328,  1329,  1330,  1333,  1339,
-    1346,  1353,  1361,  1369,  1370,  1371,  1372,  1373,  1374,  1375,
-    1376,  1377,  1378,  1381,  1395,  1401,  1407,  1414,  1420,  1427,
-    1432,  1438,  1444,  1456,  1468,  1481,  1486,  1494,  1502,  1511,
-    1516,  1523,  1528,  1535,  1540,  1548,  1553,  1560,  1566,  1575,
-    1576,  1579,  1593,  1606,  1621,  1634,  1639,  1644,  1649,  1655,
-    1662,  1670,  1675,  1683,  1691,  1699,  1707,  1717,  1721,  1727,
-    1731,  1738,  1747,  1758,  1764,  1771,  1776,  1783,  1790,  1799,
-    1809,  1819,  1829,  1844,  1860,  1864,  1869,  1874,  1878,  1883,
-    1888,  1893,  1901,  1908,  1915,  1928,  1929,  1930,  1931,  1932,
-    1933,  1934,  1935,  1936,  1937,  1938,  1939,  1940,  1943,  1948,
-    1955,  1975,  1981,  1987,  1994,  2001,  2010,  2019,  2028,  2037,
-    2048,  2054,  2060,  2066,  2078,  2083,  2089,  2101,  2114,  2134,
-    2140,  2147,  2156,  2163,  2169,  2174,  2186,  2198,  2199,  2200,
-    2201,  2202,  2203,  2206,  2207,  2208,  2209,  2210,  2211,  2212,
-    2213,  2214,  2215,  2216,  2217,  2220,  2232,  2238,  2243,  2248,
-    2254,  2259,  2264,  2270,  2279,  2289,  2299,  2310,  2316,  2317,
-    2318,  2321,  2322,  2323,  2324,  2325,  2328,  2335,  2343,  2347,
-    2355,  2363,  2368,  2375,  2382,  2393,  2403,  2413,  2423,  2433,
-    2443,  2453,  2463,  2473,  2482,  2492,  2502,  2514,  2520,  2526,
-    2532,  2538,  2546,  2554,  2562,  2570,  2580,  2586,  2595,  2596,
-    2600,  2607,  2611,  2616,  2619,  2623,  2627,  2633,  2639,  2645,
-    2651,  2659,  2663,  2671,  2679,  2687,  2695,  2705,  2711,  2717,
-    2725,  2731,  2739,  2743,  2751,  2757,  2763,  2769,  2778,  2787,
-    2796,  2807,  2811,  2817,  2823,  2831,  2837,  2846,  2857,  2863,
-    2871,  2875,  2884,  2890,  2896,  2904,  2910,  2916,  2924,  2930,
-    2936,  2944,  2950,  2957,  2967,  2974,  2984,  2990,  2998,  3004,
-    3013,  3019,  3027,  3033,  3042,  3048,  3056,  3062,  3066,  3072,
-    3077,  3083,  3087,  3096,  3102,  3111,  3121,  3120,  3133,  3142,
-    3151,  3162,  3166,  3177,  3181,  3187,  3190,  3196,  3200,  3206,
-    3210,  3214,  3220,  3224,  3230,  3236,  3242,  3250,  3254,  3258,
-    3264,  3268,  3274,  3282,  3286,  3294,  3298,  3306,  3310,  3318,
-    3322,  3330,  3334,  3340,  3344,  3350,  3354,  3358,  3362,  3370,
-    3371,  3372,  3375,  3380,  3386,  3390,  3394,  3398,  3402,  3406,
-    3412,  3416,  3420,  3426,  3430,  3434,  3438,  3447,  3455,  3461,
-    3469,  3473,  3477,  3483,  3487,  3495,  3503,  3523,  3529,  3539,
-    3543,  3549,  3550,  3553,  3559,  3567,  3573,  3583,  3589,  3597,
-    3601,  3605,  3609,  3613,  3619,  3625,  3631,  3635,  3641,  3645,
-    3654,  3658,  3662,  3668,  3672,  3680,  3681,  3684,  3688,  3694,
-    3698,  3702,  3706,  3712,  3716,  3720,  3724,  3730,  3736,  3744,
-    3750,  3751,  3752,  3753,  3754,  3755,  3756,  3757,  3758,  3759,
-    3760,  3761,  3762,  3763,  3766,  3770,  3776,  3783,  3790,  3799,
-    3805,  3809,  3815,  3822,  3828,  3834,  3838,  3856,  3862,  3868,
-    3874,  3882,  3886,  3892,  3898,  3907,  3919,  3920,  3923,  3924,
-    3925,  3928,  3936,  3955,  3963,  3982,  4003,  4026,  4032,  4041,
-    4047,  4056,  4063,  4064,  4066,  4071,  4078,  4081,  4087,  4093,
-    4099,  4106,  4115,  4118,  4124,  4130,  4136,  4143,  4152,  4156,
-    4162,  4166,  4172,  4176,  4180,  4185,  4192,  4196,  4200,  4204,
-    4210,  4215,  4221,  4227,  4234,  4240,  4245,  4250,  4255,  4260,
-    4265,  4270,  4273,  4279,  4283,  4287,  4293,  4297,  4301,  4307,
-    4313,  4319,  4323,  4329,  4333,  4339,  4345,  4349,  4353,  4359,
-    4365,  4371,  4379,  4383,  4387,  4391,  4395,  4399,  4403,  4409,
-    4415,  4423,  4429,  4435,  4439,  4443,  4447,  4451,  4455,  4459,
-    4463,  4467,  4471,  4477,  4483,  4489,  4493,  4497,  4503,  4508,
-    4514,  4520,  4524,  4529,  4535,  4539,  4545,  4551,  4555,  4563,
-    4569,  4573,  4579,  4588,  4597,  4603,  4609,  4617,  4623,  4629,
-    4635,  4641,  4645,  4649,  4655,  4663,  4669,  4673,  4681,  4687,
-    4693,  4699,  4707,  4711,  4717,  4723,  4727,  4733,  4737,  4743,
-    4749,  4756,  4764,  4769,  4775,  4781,  4789,  4795,  4802,  4808,
-    4817,  4823,  4829,  4835,  4844,  4851,  4857,  4863,  4872,  4879,
-    4883,  4889,  4894,  4901,  4905,  4911,  4915,  4921,  4925,  4931,
-    4935,  4943,  4954,  4957,  4963,  4966,  4972,  4978,  4986,  4990,
-    4996,  4999,  5005,  5015,  5018,  5024,  5034,  5040,  5048,  5051,
-    5057,  5061,  5065,  5071,  5074,  5080,  5083,  5089,  5093,  5097,
-    5101,  5105,  5111,  5117,  5127,  5137,  5141,  5145,  5151,  5157,
-    5165,  5169,  5173,  5177,  5181,  5185,  5189,  5193,  5199,  5203,
-    5207,  5211,  5217,  5223,  5231,  5239,  5243,  5249,  5259,  5270,
-    5276,  5280,  5286,  5289,  5295,  5300,  5307,  5315,  5318,  5324,
-    5328,  5334,  5343,  5350,  5358,  5362,  5368,  5374,  5382,  5385,
-    5391,  5396,  5406,  5414,  5424,  5430,  5434,  5440,  5444,  5448,
-    5454,  5460,  5464,  5468,  5472,  5478,  5486,  5496,  5500,  5506,
-    5512,  5516,  5522,  5526,  5532,  5536,  5542,  5549,  5555,  5564,
-    5570,  5580,  5586,  5592,  5610,  5635,  5655,  5659,  5663,  5669,
-    5672,  5673,  5674,  5675,  5676,  5677,  5678,  5679,  5680,  5681,
-    5682,  5683,  5684,  5685,  5686,  5687,  5688,  5689,  5690,  5691,
-    5692,  5693,  5694,  5697,  5698,  5699,  5700,  5701,  5702,  5703,
-    5704,  5705,  5706,  5707,  5708,  5709,  5710,  5711,  5712,  5713,
-    5714,  5715,  5716,  5717,  5718,  5719,  5720,  5721,  5722,  5723,
-    5724,  5725,  5726,  5727,  5728,  5729,  5730,  5731,  5732,  5733,
-    5734,  5735,  5736,  5737,  5738,  5739,  5740,  5741,  5742,  5743,
-    5744,  5745,  5746,  5747,  5748,  5749,  5750,  5751,  5752,  5753,
-    5754,  5755,  5756,  5757,  5758,  5759,  5760,  5761,  5762,  5763,
-    5764,  5765,  5766,  5767,  5768,  5769,  5770,  5771,  5772,  5773,
-    5774,  5775,  5776,  5777,  5778,  5779,  5780,  5781,  5782,  5783,
-    5784,  5785,  5786,  5787,  5788,  5789,  5790,  5791,  5792,  5793,
-    5794,  5795,  5796,  5797,  5798,  5799,  5800,  5801,  5802,  5803,
-    5804,  5805,  5806,  5807,  5808,  5809,  5810,  5811,  5812,  5813,
-    5814,  5815,  5816,  5817,  5818,  5819,  5820,  5821,  5822,  5823,
-    5824,  5825,  5826,  5827,  5828,  5829,  5830,  5831,  5832,  5833,
-    5834,  5835,  5836,  5837,  5838,  5839,  5840,  5841,  5842,  5843,
-    5844,  5845,  5846,  5847,  5848,  5849,  5850,  5851,  5852,  5853,
-    5854,  5855,  5856,  5857,  5858,  5859,  5860,  5861,  5862,  5863,
-    5864,  5865,  5866,  5867,  5868,  5869,  5870,  5871,  5872,  5873,
-    5874,  5875,  5876,  5877,  5878,  5879,  5880,  5881,  5882,  5883,
-    5884,  5885,  5886,  5887,  5888,  5889,  5890,  5891,  5892,  5893,
-    5894,  5895,  5896,  5897,  5900
+       0,   895,   895,   896,   900,   904,   910,   914,   918,   924,
+     930,   938,   944,   953,   958,   964,   970,   976,   984,   989,
+     999,  1009,  1020,  1032,  1037,  1043,  1049,  1058,  1066,  1073,
+    1079,  1090,  1091,  1092,  1093,  1094,  1097,  1098,  1099,  1100,
+    1101,  1102,  1103,  1104,  1107,  1112,  1118,  1124,  1130,  1135,
+    1141,  1146,  1152,  1157,  1163,  1168,  1173,  1178,  1184,  1186,
+    1188,  1196,  1201,  1209,  1217,  1226,  1233,  1241,  1247,  1253,
+    1259,  1266,  1274,  1285,  1292,  1299,  1307,  1314,  1320,  1330,
+    1340,  1341,  1342,  1343,  1344,  1345,  1346,  1347,  1350,  1356,
+    1363,  1370,  1378,  1386,  1387,  1388,  1389,  1390,  1391,  1392,
+    1393,  1394,  1395,  1398,  1412,  1418,  1424,  1431,  1437,  1444,
+    1449,  1455,  1461,  1473,  1485,  1498,  1503,  1511,  1519,  1528,
+    1533,  1540,  1545,  1552,  1557,  1565,  1570,  1577,  1583,  1592,
+    1593,  1596,  1610,  1623,  1638,  1651,  1656,  1661,  1666,  1672,
+    1679,  1687,  1692,  1700,  1708,  1716,  1724,  1734,  1738,  1744,
+    1748,  1755,  1764,  1775,  1781,  1788,  1793,  1800,  1807,  1816,
+    1826,  1836,  1846,  1861,  1877,  1881,  1886,  1891,  1895,  1900,
+    1905,  1910,  1918,  1925,  1932,  1945,  1946,  1947,  1948,  1949,
+    1950,  1951,  1952,  1953,  1954,  1955,  1956,  1957,  1960,  1965,
+    1972,  1992,  1998,  2004,  2011,  2018,  2027,  2036,  2045,  2054,
+    2065,  2071,  2077,  2083,  2098,  2103,  2109,  2121,  2134,  2154,
+    2160,  2167,  2176,  2183,  2189,  2194,  2210,  2222,  2223,  2224,
+    2225,  2226,  2227,  2230,  2231,  2232,  2233,  2234,  2235,  2236,
+    2237,  2238,  2239,  2240,  2241,  2244,  2256,  2262,  2267,  2272,
+    2278,  2283,  2288,  2294,  2303,  2313,  2323,  2334,  2340,  2341,
+    2342,  2345,  2346,  2347,  2348,  2349,  2352,  2359,  2367,  2371,
+    2379,  2387,  2392,  2399,  2406,  2417,  2427,  2437,  2447,  2457,
+    2467,  2477,  2487,  2497,  2506,  2516,  2526,  2538,  2544,  2550,
+    2556,  2562,  2570,  2578,  2586,  2594,  2604,  2610,  2619,  2620,
+    2624,  2631,  2635,  2640,  2643,  2647,  2651,  2657,  2663,  2669,
+    2675,  2683,  2687,  2695,  2703,  2711,  2719,  2729,  2735,  2741,
+    2749,  2755,  2763,  2767,  2775,  2781,  2787,  2793,  2802,  2811,
+    2820,  2831,  2835,  2841,  2847,  2855,  2861,  2870,  2881,  2887,
+    2895,  2899,  2908,  2914,  2920,  2928,  2934,  2940,  2948,  2954,
+    2960,  2968,  2974,  2981,  2991,  2998,  3008,  3014,  3022,  3028,
+    3037,  3043,  3051,  3057,  3066,  3072,  3080,  3086,  3090,  3096,
+    3101,  3107,  3111,  3120,  3126,  3135,  3145,  3144,  3157,  3166,
+    3175,  3186,  3190,  3201,  3205,  3211,  3214,  3220,  3224,  3230,
+    3234,  3238,  3244,  3248,  3254,  3260,  3266,  3274,  3278,  3282,
+    3288,  3292,  3298,  3306,  3310,  3318,  3322,  3330,  3334,  3342,
+    3346,  3354,  3358,  3364,  3368,  3374,  3378,  3382,  3386,  3394,
+    3395,  3396,  3399,  3404,  3410,  3414,  3418,  3422,  3426,  3430,
+    3436,  3440,  3444,  3450,  3454,  3458,  3462,  3471,  3479,  3485,
+    3493,  3497,  3501,  3507,  3511,  3518,  3525,  3545,  3551,  3561,
+    3565,  3571,  3572,  3575,  3581,  3589,  3595,  3605,  3611,  3619,
+    3623,  3627,  3631,  3635,  3641,  3647,  3653,  3657,  3663,  3667,
+    3676,  3680,  3684,  3690,  3694,  3702,  3703,  3706,  3710,  3716,
+    3720,  3724,  3728,  3734,  3738,  3742,  3746,  3752,  3758,  3766,
+    3772,  3773,  3774,  3775,  3776,  3777,  3778,  3779,  3780,  3781,
+    3782,  3783,  3784,  3785,  3788,  3792,  3798,  3805,  3812,  3821,
+    3827,  3831,  3837,  3844,  3850,  3856,  3860,  3877,  3883,  3889,
+    3895,  3903,  3907,  3913,  3919,  3928,  3940,  3941,  3944,  3945,
+    3946,  3949,  3957,  3976,  3984,  4003,  4024,  4047,  4053,  4062,
+    4068,  4077,  4084,  4085,  4087,  4092,  4099,  4102,  4108,  4114,
+    4120,  4127,  4136,  4139,  4145,  4151,  4157,  4164,  4173,  4177,
+    4183,  4187,  4193,  4197,  4201,  4206,  4213,  4217,  4221,  4225,
+    4231,  4236,  4242,  4248,  4255,  4261,  4266,  4271,  4276,  4281,
+    4286,  4291,  4294,  4300,  4304,  4308,  4314,  4318,  4322,  4328,
+    4334,  4340,  4344,  4350,  4354,  4360,  4366,  4370,  4374,  4380,
+    4386,  4392,  4400,  4404,  4408,  4412,  4416,  4420,  4424,  4430,
+    4436,  4444,  4450,  4456,  4460,  4464,  4468,  4472,  4476,  4480,
+    4484,  4488,  4492,  4498,  4504,  4510,  4514,  4518,  4524,  4529,
+    4535,  4541,  4545,  4550,  4556,  4560,  4566,  4572,  4576,  4584,
+    4590,  4594,  4600,  4609,  4618,  4624,  4630,  4638,  4644,  4650,
+    4656,  4662,  4666,  4670,  4676,  4684,  4690,  4694,  4702,  4708,
+    4714,  4720,  4728,  4732,  4738,  4744,  4748,  4754,  4758,  4764,
+    4770,  4777,  4785,  4790,  4796,  4802,  4810,  4816,  4823,  4829,
+    4838,  4844,  4850,  4856,  4865,  4872,  4878,  4884,  4893,  4900,
+    4904,  4910,  4915,  4922,  4926,  4932,  4936,  4942,  4946,  4952,
+    4956,  4964,  4975,  4978,  4984,  4987,  4993,  4999,  5007,  5011,
+    5017,  5020,  5026,  5036,  5039,  5045,  5055,  5061,  5069,  5072,
+    5078,  5082,  5086,  5092,  5095,  5101,  5104,  5110,  5114,  5118,
+    5122,  5126,  5132,  5138,  5148,  5158,  5162,  5166,  5172,  5178,
+    5186,  5190,  5194,  5198,  5202,  5206,  5210,  5214,  5220,  5224,
+    5228,  5232,  5238,  5244,  5252,  5260,  5264,  5270,  5280,  5291,
+    5297,  5301,  5307,  5310,  5316,  5321,  5328,  5336,  5339,  5345,
+    5349,  5355,  5364,  5371,  5379,  5383,  5389,  5395,  5403,  5406,
+    5412,  5417,  5427,  5435,  5445,  5451,  5455,  5461,  5465,  5469,
+    5475,  5481,  5485,  5489,  5493,  5499,  5507,  5517,  5521,  5527,
+    5533,  5537,  5543,  5547,  5553,  5557,  5563,  5570,  5576,  5585,
+    5591,  5601,  5607,  5613,  5631,  5656,  5676,  5680,  5684,  5690,
+    5693,  5694,  5695,  5696,  5697,  5698,  5699,  5700,  5701,  5702,
+    5703,  5704,  5705,  5706,  5707,  5708,  5709,  5710,  5711,  5712,
+    5713,  5714,  5715,  5718,  5719,  5720,  5721,  5722,  5723,  5724,
+    5725,  5726,  5727,  5728,  5729,  5730,  5731,  5732,  5733,  5734,
+    5735,  5736,  5737,  5738,  5739,  5740,  5741,  5742,  5743,  5744,
+    5745,  5746,  5747,  5748,  5749,  5750,  5751,  5752,  5753,  5754,
+    5755,  5756,  5757,  5758,  5759,  5760,  5761,  5762,  5763,  5764,
+    5765,  5766,  5767,  5768,  5769,  5770,  5771,  5772,  5773,  5774,
+    5775,  5776,  5777,  5778,  5779,  5780,  5781,  5782,  5783,  5784,
+    5785,  5786,  5787,  5788,  5789,  5790,  5791,  5792,  5793,  5794,
+    5795,  5796,  5797,  5798,  5799,  5800,  5801,  5802,  5803,  5804,
+    5805,  5806,  5807,  5808,  5809,  5810,  5811,  5812,  5813,  5814,
+    5815,  5816,  5817,  5818,  5819,  5820,  5821,  5822,  5823,  5824,
+    5825,  5826,  5827,  5828,  5829,  5830,  5831,  5832,  5833,  5834,
+    5835,  5836,  5837,  5838,  5839,  5840,  5841,  5842,  5843,  5844,
+    5845,  5846,  5847,  5848,  5849,  5850,  5851,  5852,  5853,  5854,
+    5855,  5856,  5857,  5858,  5859,  5860,  5861,  5862,  5863,  5864,
+    5865,  5866,  5867,  5868,  5869,  5870,  5871,  5872,  5873,  5874,
+    5875,  5876,  5877,  5878,  5879,  5880,  5881,  5882,  5883,  5884,
+    5885,  5886,  5887,  5888,  5889,  5890,  5891,  5892,  5893,  5894,
+    5895,  5896,  5897,  5898,  5899,  5900,  5901,  5902,  5903,  5904,
+    5905,  5906,  5907,  5908,  5909,  5910,  5911,  5912,  5913,  5914,
+    5915,  5916,  5917,  5918,  5921
   };
 
   void

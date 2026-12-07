@@ -406,8 +406,8 @@ jobs:
             --summary "$GITHUB_STEP_SUMMARY"
 
   # ThreadSanitizer on zorba-mcp's background scanner (bin/mcp/scan_* tests).
-  # The tests have a PASS_REGULAR_EXPRESSION, which makes ctest ignore TSan's
-  # exit code, so any report in the logs fails the job here.
+  # A TSan report fails its test (TSan's exit code), and any report in the
+  # logs fails the job here.
   tsan-mcp:
     if: github.event_name != 'workflow_dispatch' || inputs.jobs == 'all' || inputs.jobs == 'tsan'
     runs-on: ubuntu-24.04

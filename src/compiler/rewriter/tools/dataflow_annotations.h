@@ -20,6 +20,10 @@
 #include "compiler/expression/expr_classes.h"
 #include "compiler/rewriter/framework/rewriter_context.h"
 
+#include <map>
+#include <memory>
+#include <vector>
+
 namespace zorba 
 {
 
@@ -70,11 +74,9 @@ class SourceFinder
 {
   friend class MarkNodeCopyProps;
 
-  typedef std::map<var_expr*, std::vector<expr*>* > VarSourcesMap;
-  typedef std::pair<var_expr*, std::vector<expr*>* > VarSourcesPair;
+  typedef std::map<var_expr*, std::unique_ptr<std::vector<expr*> > > VarSourcesMap;
 
-  typedef std::map<user_function*, std::vector<expr*>* > UdfSourcesMap;
-  typedef std::pair<user_function*, std::vector<expr*>* > UdfSourcesPair;
+  typedef std::map<user_function*, std::unique_ptr<std::vector<expr*> > > UdfSourcesMap;
 
 protected:
   VarSourcesMap   theVarSourcesMap;
@@ -91,8 +93,6 @@ protected:
       user_function* currentUdf);
 
 public:
-  ~SourceFinder();
-
   void findNodeSources(expr* inExpr, std::vector<expr*>& sources);
 
   void findLocalNodeSources(expr* inExpr, std::vector<expr*>& sources);

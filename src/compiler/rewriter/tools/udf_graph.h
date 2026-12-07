@@ -21,6 +21,9 @@
 
 #include "zorbautils/hashmap.h"
 
+#include <deque>
+#include <vector>
+
 
 namespace zorba
 {
@@ -89,6 +92,10 @@ public:
   context shared by several queries, or the query that runs an eval) is a leaf
   of the graph: its owner optimized it, and nothing here changes it.
 
+  theNodeStore:
+  -------------
+  Owns the nodes of the graph.
+
   theNodes:
   ---------
   Maps a user_function ptr to the node that represents that udf in the graph.
@@ -113,18 +120,17 @@ class UDFGraph
   typedef HashMap<user_function*, UDFNode*, UDFHashMapCmp> UDFMap;
 
 protected:
-  expr       * theExpr;
-  CompilerCB * theCCB;
-  UDFMap       theNodes;
-  UDFNode    * theRoot;
-  ulong        theVisitId;
+  expr                * theExpr;
+  CompilerCB          * theCCB;
+  std::deque<UDFNode>   theNodeStore;
+  UDFMap                theNodes;
+  UDFNode             * theRoot;
+  ulong                 theVisitId;
 
 public:
   UDFGraph(expr* e);
 
   UDFGraph(user_function* udf);
-
-  ~UDFGraph();
 
   void optimizeUDFs(CompilerCB* ccb);
 

@@ -585,6 +585,10 @@ IF (ZORBA_WITH_FILE_ACCESS)
     TARGET_INCLUDE_DIRECTORIES ("mcp_scan_tests${_mcp_suffix}"
       PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mcp")
 
+    # The test programs below (db_tests, mcp_tests, mcp_scan_tests) exit with a
+    # nonzero status when a check fails. Their tests have no
+    # PASS_REGULAR_EXPRESSION: it would make ctest ignore the exit status,
+    # which is how LeakSanitizer and ThreadSanitizer report.
     # The database used directly, without the protocol (see db/test/db_tests.cpp).
     ZORBA_GENERATE_EXE("db_tests" "db/test/db_tests.cpp"
       "zorba_db${_mcp_suffix}" "" "")
@@ -594,7 +598,6 @@ IF (ZORBA_WITH_FILE_ACCESS)
         COMMAND "db_tests${_mcp_suffix}" ${_t} "${_dirtree}"
           "${CMAKE_CURRENT_SOURCE_DIR}/test/mcp/params_queries")
       SET_TESTS_PROPERTIES (bin/db/${_t} PROPERTIES
-        PASS_REGULAR_EXPRESSION "PASSED: ${_t}"
         FAIL_REGULAR_EXPRESSION "FAILED")
     ENDFOREACH (_t)
 
@@ -673,7 +676,6 @@ IF (ZORBA_WITH_FILE_ACCESS)
         COMMAND "mcp_tests${_mcp_suffix}" ${_t} "${_dirtree}" "${_mcpq}"
           "${_dirq}/join.xq" "$<TARGET_FILE:zorba_mcp${_mcp_suffix}>")
       SET_TESTS_PROPERTIES (bin/mcp/${_t} PROPERTIES
-        PASS_REGULAR_EXPRESSION "PASSED: ${_t}"
         FAIL_REGULAR_EXPRESSION "FAILED|TOP-SECRET|HIDDEN-SECRET")
     ENDFOREACH (_t)
     # A failed update must not keep its target: the store reports the strings
@@ -740,7 +742,6 @@ IF (ZORBA_WITH_FILE_ACCESS)
         COMMAND "mcp_scan_tests${_mcp_suffix}" ${_t}
           "$<TARGET_FILE:zorba_mcp${_mcp_suffix}>")
       SET_TESTS_PROPERTIES (bin/mcp/${_t} PROPERTIES
-        PASS_REGULAR_EXPRESSION "PASSED: ${_t}"
         FAIL_REGULAR_EXPRESSION "FAILED")
     ENDFOREACH (_t)
   ENDIF (UNIX)

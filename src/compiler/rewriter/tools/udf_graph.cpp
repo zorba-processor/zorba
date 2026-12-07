@@ -79,24 +79,10 @@ UDFGraph::UDFGraph(user_function* udf)
 /*******************************************************************************
 
 ********************************************************************************/
-UDFGraph::~UDFGraph()
-{
-  UDFMap::iterator ite = theNodes.begin();
-  UDFMap::iterator end = theNodes.end();
-  for (; ite != end; ++ite)
-  {
-    delete (*ite).second;
-  }
-}
-
-
-/*******************************************************************************
-
-********************************************************************************/
 void UDFGraph::build(const expr* e, user_function* udf)
 {
   user_function* dummy = NULL;
-  theRoot = new UDFNode(NULL);
+  theRoot = &theNodeStore.emplace_back(dummy);
   theNodes.insert(dummy, theRoot);
 
   std::vector<user_function*> callChain;
@@ -206,13 +192,13 @@ void UDFGraph::addEdge(user_function* caller, user_function* callee)
 
   if (!theNodes.get(caller, callerNode))
   {
-    callerNode = new UDFNode(caller);
+    callerNode = &theNodeStore.emplace_back(caller);
     theNodes.insert(caller, callerNode);
   }
 
   if (!theNodes.get(callee, calleeNode))
   {
-    calleeNode = new UDFNode(callee);
+    calleeNode = &theNodeStore.emplace_back(callee);
     theNodes.insert(callee, calleeNode);
   }
 
