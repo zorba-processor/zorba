@@ -55,6 +55,8 @@ typedef std::pair<zorba::zstring,zorba::zstring> string_pair_t;
 
 %{
 
+#include <exception>
+
 #include "common/common.h"
 
 #include "compiler/api/compilercb.h"

@@ -676,24 +676,6 @@ void DataflowAnnotationsComputer::compute_order_expr(order_expr* e)
 ////////////////////////////////////////////////////////////////////////////////
 
 
-SourceFinder::~SourceFinder()
-{
-  UdfSourcesMap::iterator ite1 = theUdfSourcesMap.begin();
-  UdfSourcesMap::iterator end1 = theUdfSourcesMap.end();
-  for (; ite1 != end1; ++ite1)
-  {
-    delete ite1->second;
-  }
-
-  VarSourcesMap::iterator ite2 = theVarSourcesMap.begin();
-  VarSourcesMap::iterator end2 = theVarSourcesMap.end();
-  for (; ite2 != end2; ++ite2)
-  {
-    delete ite2->second;
-  }
-}
-
-
 /*******************************************************************************
   If the result of the given expr may contain costructed nodes, find the node-
   constructor exprs where such nodes may come from.
@@ -774,14 +756,14 @@ void SourceFinder::findNodeSourcesRec(
 
       if (ite == theVarSourcesMap.end())
       {
-        varSources = new std::vector<expr*>;
-        theVarSourcesMap.insert(VarSourcesPair(e, varSources));
+        varSources = theVarSourcesMap.emplace(
+            e, std::make_unique<std::vector<expr*> >()).first->second.get();
 
         findNodeSourcesRec(e->get_domain_expr(), *varSources, currentUdf);
       }
       else
       {
-        varSources = (*ite).second;
+        varSources = (*ite).second.get();
       }
 
       std::vector<expr*>::const_iterator ite2 = (*varSources).begin();
@@ -821,8 +803,8 @@ void SourceFinder::findNodeSourcesRec(
 
       if (ite == theVarSourcesMap.end())
       {
-        varSources = new std::vector<expr*>;;
-        theVarSourcesMap.insert(VarSourcesPair(e, varSources));
+        varSources = theVarSourcesMap.emplace(
+            e, std::make_unique<std::vector<expr*> >()).first->second.get();
 
         var_expr::VarSetExprs::const_iterator ite2 = e->setExprsBegin();
         var_expr::VarSetExprs::const_iterator end2 = e->setExprsEnd();
@@ -839,7 +821,7 @@ void SourceFinder::findNodeSourcesRec(
       }
       else
       {
-        varSources = (*ite).second;
+        varSources = (*ite).second.get();
       }
 
       std::vector<expr*>::const_iterator ite2 = (*varSources).begin();
@@ -863,7 +845,7 @@ void SourceFinder::findNodeSourcesRec(
 
     case var_expr::arg_var:
     {
-      theVarSourcesMap.insert(VarSourcesPair(e, nullptr));
+      theVarSourcesMap.emplace(e, nullptr);
 
       return;
     }
@@ -914,8 +896,8 @@ void SourceFinder::findNodeSourcesRec(
         {
           // must do this before calling findNodeSourcesRec in order to break
           // recursion cycle
-          udfSources = new std::vector<expr*>;
-          theUdfSourcesMap.insert(UdfSourcesPair(udf, udfSources));
+          udfSources = theUdfSourcesMap.emplace(
+              udf, std::make_unique<std::vector<expr*> >()).first->second.get();
 
           findNodeSourcesRec(udf->getBody(), *udfSources, udf);
 
@@ -931,7 +913,7 @@ void SourceFinder::findNodeSourcesRec(
         }
         else
         {
-          udfSources = (*ite).second;
+          udfSources = (*ite).second.get();
         }
 
         csize numUdfSources = udfSources->size();
@@ -1213,14 +1195,14 @@ void SourceFinder::findLocalNodeSources(
 
       if (ite == theVarSourcesMap.end())
       {
-        varSources = new std::vector<expr*>;
-        theVarSourcesMap.insert(VarSourcesPair(e, varSources));
+        varSources = theVarSourcesMap.emplace(
+            e, std::make_unique<std::vector<expr*> >()).first->second.get();
 
         findLocalNodeSources(e->get_domain_expr(), *varSources);
       }
       else
       {
-        varSources = (*ite).second;
+        varSources = (*ite).second.get();
       }
 
       std::vector<expr*>::const_iterator ite2 = (*varSources).begin();
@@ -1265,8 +1247,8 @@ void SourceFinder::findLocalNodeSources(
 
       if (ite == theVarSourcesMap.end())
       {
-        varSources = new std::vector<expr*>;;
-        theVarSourcesMap.insert(VarSourcesPair(e, varSources));
+        varSources = theVarSourcesMap.emplace(
+            e, std::make_unique<std::vector<expr*> >()).first->second.get();
 
         var_expr::VarSetExprs::const_iterator ite2 = e->setExprsBegin();
         var_expr::VarSetExprs::const_iterator end2 = e->setExprsEnd();
@@ -1280,7 +1262,7 @@ void SourceFinder::findLocalNodeSources(
       }
       else
       {
-        varSources = (*ite).second;
+        varSources = (*ite).second.get();
       }
 
       std::vector<expr*>::const_iterator ite2 = (*varSources).begin();

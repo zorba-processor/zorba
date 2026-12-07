@@ -868,6 +868,25 @@ template<typename T> inline void release_hack( T *ref ) {
 template<typename... T> inline void release_hack_all( T*... refs ) {
     ( release_hack( refs ), ... );
 }
+
+// A node an action creates is held by nothing until the action hands it to the
+// parser: when the action throws first, this releases the node (the driver's
+// parsenode::DeferFree frees it); otherwise it leaves the node alone.
+template<typename T> class pending_node {
+    T* const theNode;
+    int const theExceptions = std::uncaught_exceptions();
+public:
+    explicit pending_node( T *node ) : theNode( node ) {}
+    ~pending_node() {
+        if ( std::uncaught_exceptions() > theExceptions )
+            release_hack( theNode );
+    }
+    pending_node( const pending_node& ) = delete;
+    pending_node& operator=( const pending_node& ) = delete;
+    T* get() const { return theNode; }
+    T* operator->() const { return theNode; }
+    operator T*() const { return theNode; }
+};
 %}
 
 
@@ -1217,25 +1236,25 @@ VersionDecl :
 MainModule :
     SIND_DeclList SEMI QueryBody
     {
-      Prolog* prolog = new Prolog(LOC(@$), static_cast<SIND_DeclList*>($1), NULL);
+      pending_node<Prolog> prolog(new Prolog(LOC(@$), static_cast<SIND_DeclList*>($1), NULL));
 
-      $$ = new MainModule(LOC(@$), static_cast<QueryBody*>($3), prolog);
+      $$ = new MainModule(LOC(@$), static_cast<QueryBody*>($3), prolog.get());
     }
   |
     VFO_DeclList SEMI QueryBody
     {
-      Prolog* prolog = new Prolog(LOC(@$), NULL, static_cast<VFO_DeclList*>($1));
+      pending_node<Prolog> prolog(new Prolog(LOC(@$), NULL, static_cast<VFO_DeclList*>($1)));
 
-      $$ = new MainModule(LOC(@$), static_cast<QueryBody*>($3), prolog);
+      $$ = new MainModule(LOC(@$), static_cast<QueryBody*>($3), prolog.get());
     }
   |
     SIND_DeclList SEMI VFO_DeclList SEMI QueryBody
     {
-      Prolog* prolog = new Prolog(LOC(@$),
+      pending_node<Prolog> prolog(new Prolog(LOC(@$),
                                   static_cast<SIND_DeclList*>($1),
-                                  static_cast<VFO_DeclList*>($3));
+                                  static_cast<VFO_DeclList*>($3)));
 
-      $$ = new MainModule(LOC(@$), static_cast<QueryBody*>($5), prolog);
+      $$ = new MainModule(LOC(@$), static_cast<QueryBody*>($5), prolog.get());
     }
   |
     QueryBody
@@ -1301,25 +1320,25 @@ LibraryModule :
   |
     ModuleDecl SIND_DeclList SEMI
     {
-      Prolog* prolog = new Prolog(LOC(@$), static_cast<SIND_DeclList*>($2), NULL);
+      pending_node<Prolog> prolog(new Prolog(LOC(@$), static_cast<SIND_DeclList*>($2), NULL));
 
-      $$ = new LibraryModule(LOC(@$), static_cast<ModuleDecl*>($1), prolog);
+      $$ = new LibraryModule(LOC(@$), static_cast<ModuleDecl*>($1), prolog.get());
     }
   |
     ModuleDecl VFO_DeclList SEMI
     {
-      Prolog* prolog = new Prolog(LOC(@$), NULL, static_cast<VFO_DeclList*>($2));
+      pending_node<Prolog> prolog(new Prolog(LOC(@$), NULL, static_cast<VFO_DeclList*>($2)));
 
-      $$ = new LibraryModule(LOC(@$), static_cast<ModuleDecl*>($1), prolog);
+      $$ = new LibraryModule(LOC(@$), static_cast<ModuleDecl*>($1), prolog.get());
     }
   |
     ModuleDecl SIND_DeclList SEMI VFO_DeclList SEMI
     {
-      Prolog* prolog = new Prolog(LOC(@$),
+      pending_node<Prolog> prolog(new Prolog(LOC(@$),
                                   static_cast<SIND_DeclList*>($2),
-                                  static_cast<VFO_DeclList*>($4));
+                                  static_cast<VFO_DeclList*>($4)));
 
-      $$ = new LibraryModule(LOC(@$), static_cast<ModuleDecl*>($1), prolog);
+      $$ = new LibraryModule(LOC(@$), static_cast<ModuleDecl*>($1), prolog.get());
     }
 ;
 
@@ -1337,7 +1356,7 @@ ModuleDecl :
 SIND_DeclList :
     SIND_Decl
     {
-      SIND_DeclList *sdl = new SIND_DeclList( LOC(@$) );
+      pending_node<SIND_DeclList> sdl(new SIND_DeclList( LOC(@$) ));
       sdl->push_back( $1 );
       $$ = sdl;
     }
@@ -1527,7 +1546,7 @@ SchemaImport :
 URILiteralList :
     URI_LITERAL
     {
-      URILiteralList *ull = new URILiteralList( LOC(@$));
+      pending_node<URILiteralList> ull(new URILiteralList( LOC(@$)));
       ull->push_back( SYMTAB($1) );
       $$ = ull;
     }
@@ -1622,7 +1641,7 @@ DefaultNamespaceDecl :
 VFO_DeclList :
     VFO_Decl
     {
-      VFO_DeclList *vdl = new VFO_DeclList( LOC(@$));
+      pending_node<VFO_DeclList> vdl(new VFO_DeclList( LOC(@$)));
       vdl->push_back( $1 );
       $$ = vdl;
     }
@@ -2001,7 +2020,7 @@ FunctionDeclUpdating :
                             static_cast<QName*>($3),
                             $4->theParams.getp(),
                             $4->theReturnType.getp(),
-                            $5,    // body
+                            body,  // body
                             true,  // updating
                             false);// not external
       delete $4;
@@ -2047,7 +2066,7 @@ FunctionSig :
 ParamList :
     Param
     {
-      ParamList *pl = new ParamList( LOC(@$) );
+      pending_node<ParamList> pl(new ParamList( LOC(@$) ));
       pl->push_back( dynamic_cast<Param*>($1) );
       $$ = pl;
     }
@@ -2166,7 +2185,7 @@ IndexDecl :
 IndexKeyList :
     IndexKeySpec
     {
-      IndexKeyList* keyList = new IndexKeyList(LOC(@$));
+      pending_node<IndexKeyList> keyList(new IndexKeyList(LOC(@$)));
       keyList->addKeySpec(dynamic_cast<IndexKeySpec*>($1));
       $$ = keyList;
     }
@@ -2328,7 +2347,7 @@ StatementsAndExpr :
 Statements :
     Statement
     {
-      BlockBody* blk = new BlockBody(LOC(@$));
+      pending_node<BlockBody> blk(new BlockBody(LOC(@$)));
       blk->add($1);
       $$ = blk;
     }
@@ -2413,7 +2432,7 @@ BlockExpr :
       }
       else if (block == NULL)
       {
-        BlockBody* blk = new BlockBody(LOC(@$));
+        pending_node<BlockBody> blk(new BlockBody(LOC(@$)));
         blk->add($2);
         $$ = blk;
       }
@@ -2451,15 +2470,15 @@ BlockVarDeclList :
   |
     VARIABLE BlockVarDecl
     {
-      VarDeclStmt* vdecl = new VarDeclStmt(LOC(@$), NULL);
+      pending_node<VarDeclStmt> vdecl(new VarDeclStmt(LOC(@$), NULL));
       vdecl->add($2);
       $$ = vdecl;
     }
   |
     AnnotationList VARIABLE BlockVarDecl
     {
-      VarDeclStmt* vdecl = new VarDeclStmt(LOC(@$),
-                                           static_cast<AnnotationListParsenode*>($1));
+      pending_node<VarDeclStmt> vdecl(new VarDeclStmt(LOC(@$),
+                                           static_cast<AnnotationListParsenode*>($1)));
       vdecl->add($3);
       $$ = vdecl;
     }
@@ -2533,14 +2552,16 @@ ExitStatement :
 WhileStatement :
     WHILE LPAR Expr RPAR Statement
     {
-      BlockBody* bb = dynamic_cast<BlockBody *>($5);
-      if (bb == NULL)
+      if (BlockBody* bb = dynamic_cast<BlockBody *>($5))
       {
-        bb = new BlockBody($5->get_location());
-        bb->add($5);
+        $$ = new WhileExpr(LOC(@$), $3, bb);
       }
-
-      $$ = new WhileExpr(LOC(@$), $3, bb);
+      else
+      {
+        pending_node<BlockBody> blk(new BlockBody($5->get_location()));
+        blk->add($5);
+        $$ = new WhileExpr(LOC(@$), $3, blk.get());
+      }
     }
 ;
 
@@ -2579,7 +2600,7 @@ ReturnStatement :
 
       if (dynamic_cast<VarDeclStmt*>(retExpr) != NULL)
       {
-        BlockBody* blk = new BlockBody(LOC(@$));
+        pending_node<BlockBody> blk(new BlockBody(LOC(@$)));
         blk->add(retExpr);
         retExpr = blk;
       }
@@ -2597,14 +2618,14 @@ IfStatement :
 
       if (dynamic_cast<VarDeclStmt*>(thenExpr) != NULL)
       {
-        BlockBody* blk = new BlockBody(LOC(@$));
+        pending_node<BlockBody> blk(new BlockBody(LOC(@$)));
         blk->add(thenExpr);
         thenExpr = blk;
       }
 
       if (dynamic_cast<VarDeclStmt*>(elseExpr) != NULL)
       {
-        BlockBody* blk = new BlockBody(LOC(@$));
+        pending_node<BlockBody> blk(new BlockBody(LOC(@$)));
         blk->add(elseExpr);
         elseExpr = blk;
       }
@@ -2625,7 +2646,7 @@ TryStatement :
 CatchListStatement :
     CatchStatement
     {
-      CatchListExpr* cle = new CatchListExpr( LOC(@$) );
+      pending_node<CatchListExpr> cle(new CatchListExpr( LOC(@$) ));
       cle->push_back( static_cast<CatchExpr*>($1) );
       $$ = cle;
     }
@@ -2665,14 +2686,18 @@ Expr :
   |
     Expr COMMA ExprSingle
     {
-      Expr* expr = dynamic_cast<Expr*>($1);
-      if ( !expr )
+      if ( Expr* expr = dynamic_cast<Expr*>($1) )
       {
-        expr = new Expr( LOC(@$) );
-        expr->push_back( $1 );
+        expr->push_back( $3 );
+        $$ = expr;
       }
-      expr->push_back( $3 );
-      $$ = expr;
+      else
+      {
+        pending_node<Expr> created(new Expr( LOC(@$) ));
+        created->push_back( $1 );
+        created->push_back( $3 );
+        $$ = created;
+      }
     }
   //  ============================ Improved error messages ============================
   | 
@@ -2857,7 +2882,7 @@ FLWORClause :
 FLWORClauseList :
     ForLetWinClause
     {
-      FLWORClauseList *fcl = new FLWORClauseList( LOC(@$) );
+      pending_node<FLWORClauseList> fcl(new FLWORClauseList( LOC(@$) ));
       fcl->push_back( dynamic_cast<FLWORClause*>($1) );
       $$ = fcl;
     }
@@ -2919,7 +2944,7 @@ ForOrFrom :
 VarInDeclList :
     VarInDecl
     {
-      VarInDeclList* vdl = new VarInDeclList( LOC(@$) );
+      pending_node<VarInDeclList> vdl(new VarInDeclList( LOC(@$) ));
       vdl->push_back( dynamic_cast<VarInDecl*>($1) );
       $$ = vdl;
     }
@@ -3099,7 +3124,7 @@ LetClause :
 VarGetsDeclList :
         VarGetsDecl
         {
-            VarGetsDeclList *vgdl = new VarGetsDeclList( LOC(@$) );
+            pending_node<VarGetsDeclList> vgdl(new VarGetsDeclList( LOC(@$) ));
             vgdl->push_back( dynamic_cast<VarGetsDecl*>($1) );
             $$ = vgdl;
         }
@@ -3232,7 +3257,7 @@ GroupByClause :
 GroupSpecList :
     GroupSpec
     {
-      GroupSpecList* gsl = new GroupSpecList(LOC(@$));
+      pending_node<GroupSpecList> gsl(new GroupSpecList(LOC(@$)));
       gsl->push_back(static_cast<GroupSpec*>($1));
       $$ = gsl;
     }
@@ -3320,7 +3345,7 @@ OrderByClause :
 OrderSpecList :
         OrderSpec
         {
-            OrderSpecList *osl = new OrderSpecList( LOC(@$) );
+            pending_node<OrderSpecList> osl(new OrderSpecList( LOC(@$) ));
             osl->push_back( dynamic_cast<OrderSpec*>($1) );
             $$ = osl;
         }
@@ -3466,7 +3491,7 @@ QuantifiedExpr :
 QVarInDeclList :
     QVarInDecl %prec QVARINDECLLIST_REDUCE
     {
-      QVarInDeclList *qvidl = new QVarInDeclList( LOC(@$) );
+      pending_node<QVarInDeclList> qvidl(new QVarInDeclList( LOC(@$) ));
       qvidl->push_back( dynamic_cast<QVarInDecl*>($1) );
       $$ = qvidl;
 
@@ -3508,7 +3533,7 @@ SwitchExpr :
 SwitchCaseClauseList :
     SwitchCaseClause
     {
-      SwitchCaseClauseList* scc_list_p = new SwitchCaseClauseList(LOC(@$));
+      pending_node<SwitchCaseClauseList> scc_list_p(new SwitchCaseClauseList(LOC(@$)));
       scc_list_p->push_back(static_cast<SwitchCaseClause*>($1));
       $$ = scc_list_p;
     }
@@ -3530,7 +3555,7 @@ SwitchCaseClause :
 SwitchCaseOperandList :
     CASE  ExprSingle
     {
-      SwitchCaseOperandList* sco_list_p = new SwitchCaseOperandList(LOC(@$));
+      pending_node<SwitchCaseOperandList> sco_list_p(new SwitchCaseOperandList(LOC(@$)));
       sco_list_p->push_back($2);
       $$ = sco_list_p;
     }
@@ -3554,7 +3579,7 @@ SwitchStatement :
 SwitchCaseStatementList :
     SwitchCaseStatement
     {
-      SwitchCaseClauseList* scc_list_p = new SwitchCaseClauseList(LOC(@$));
+      pending_node<SwitchCaseClauseList> scc_list_p(new SwitchCaseClauseList(LOC(@$)));
       scc_list_p->push_back(static_cast<SwitchCaseClause*>($1));
       $$ = scc_list_p;
     }
@@ -3615,7 +3640,7 @@ TypeswitchStatement :
 CaseClauseList :
     CaseClause
     {
-      CaseClauseList* cc_list_p = new CaseClauseList(LOC (@$));
+      pending_node<CaseClauseList> cc_list_p(new CaseClauseList(LOC (@$)));
       cc_list_p->push_back(static_cast<CaseClause*>($1));
       $$ = cc_list_p;
     }
@@ -3650,7 +3675,7 @@ CaseClause :
 CaseStatementList :
     CaseStatement
     {
-      CaseClauseList* cc_list_p = new CaseClauseList(LOC (@$));
+      pending_node<CaseClauseList> cc_list_p(new CaseClauseList(LOC (@$)));
       cc_list_p->push_back(static_cast<CaseClause*>($1));
       $$ = cc_list_p;
     }
@@ -3684,7 +3709,7 @@ CaseStatement :
 SequenceTypeList :
     SequenceType
     {
-      SequenceTypeList* seqList = new SequenceTypeList(LOC(@$));
+      pending_node<SequenceTypeList> seqList(new SequenceTypeList(LOC(@$)));
       seqList->push_back(static_cast<SequenceTypeAST*>($1));
       $$ = seqList;
     }
@@ -4189,7 +4214,7 @@ ExtensionExpr :
 Pragma_list :
         Pragma
         {
-            PragmaList *pl = new PragmaList( LOC(@$) );
+            pending_node<PragmaList> pl(new PragmaList( LOC(@$) ));
             pl->push_back( dynamic_cast<Pragma*>($1) );
             $$ = pl;
         }
@@ -4255,23 +4280,19 @@ PathExpr :
     }
   | LeadingSlash RelativePathExpr
     {
-      RelativePathExpr* rpe;
-
-      rpe = new RelativePathExpr(LOC(@$), ParseConstants::st_slash, NULL, $2, false);
+      pending_node<RelativePathExpr> rpe(new RelativePathExpr(LOC(@$), ParseConstants::st_slash, NULL, $2, false));
 
       $$ = new PathExpr(LOC(@$),
                         ParseConstants::path_leading_slash,
-                        rpe);
+                        rpe.get());
     }
   | SLASH_SLASH RelativePathExpr
     {
-      RelativePathExpr* rpe;
-
-      rpe = new RelativePathExpr(LOC(@$), ParseConstants::st_slashslash, NULL, $2, false);
+      pending_node<RelativePathExpr> rpe(new RelativePathExpr(LOC(@$), ParseConstants::st_slashslash, NULL, $2, false));
 
       $$ = new PathExpr(LOC(@$),
                         ParseConstants::path_leading_slashslash,
-                        rpe);
+                        rpe.get());
     }
   | RelativePathExpr        /* gn: leading-lone-slashXQ */
     {
@@ -4476,10 +4497,10 @@ ReverseStep :
         }
     |   DOT_DOT
         {
-            ReverseAxis *ra = new ReverseAxis(
+            pending_node<ReverseAxis> ra(new ReverseAxis(
                 LOC(@$), ParseConstants::axis_parent
-            );
-            $$ = new ReverseStep( LOC(@$), ra, NULL );
+            ));
+            $$ = new ReverseStep( LOC(@$), ra.get(), NULL );
         }
     ;
 
@@ -4590,7 +4611,7 @@ PostfixExpr :
   |  PostfixExpr DOT QNAME
      {
        ERROR_IF_QNAME_NOT_NCNAME($3, @3, $1);
-       StringLiteral* sl = new StringLiteral( LOC(@$), static_cast<QName*>($3));
+       pending_node<StringLiteral> sl(new StringLiteral( LOC(@$), static_cast<QName*>($3)));
        $$ = new JSONObjectLookup(LOC(@$), LOC(@2), $1, sl);
      }
   |  PostfixExpr DOT LPAR RPAR
@@ -4624,7 +4645,7 @@ PostfixExpr :
 PredicateList :
     Predicate
     {
-      PredicateList* pl = new PredicateList( LOC(@$) );
+      pending_node<PredicateList> pl(new PredicateList( LOC(@$) ));
       pl->push_back(dynamic_cast<exprnode*>($1));
       $$ = pl;
     }
@@ -4816,12 +4837,11 @@ FunctionCall :
 
       if (argList->has_placeholder())
       {
-        LiteralFunctionItem* lfi = 
-        new LiteralFunctionItem(LOC(@$),
+        pending_node<LiteralFunctionItem> lfi(new LiteralFunctionItem(LOC(@$),
                                 dynamic_cast<QName*>($1),
-                                new Integer(argList->size()));
+                                new Integer(argList->size())));
 
-        $$ = new DynamicFunctionInvocation(LOC(@$), lfi, argList, true);
+        $$ = new DynamicFunctionInvocation(LOC(@$), lfi.get(), argList, true);
       }
       else
       {
@@ -4834,7 +4854,7 @@ FunctionCall :
 ArgList :
     HOOK
     {
-      ArgList* al = new ArgList(LOC(@$));
+      pending_node<ArgList> al(new ArgList(LOC(@$)));
       al->push_back(new ArgumentPlaceholder(LOC(@$)));
       $$ = al;
     }
@@ -4846,7 +4866,7 @@ ArgList :
     }
 |   ExprSingle
     {
-      ArgList *al = new ArgList( LOC(@$) );
+      pending_node<ArgList> al(new ArgList( LOC(@$) ));
       al->push_back( $1 );
       $$ = al;
     }
@@ -5027,7 +5047,7 @@ DirElemConstructor :
 DirElemContentList :
     DirElemContent
     {
-      DirElemContentList *decl = new DirElemContentList( LOC(@$) );
+      pending_node<DirElemContentList> decl(new DirElemContentList( LOC(@$) ));
       decl->push_back( dynamic_cast<DirElemContent*>($1) );
       $$ = decl;
     }
@@ -5044,7 +5064,7 @@ DirElemContentList :
 DirAttributeList :
     DirAttr
     {
-      DirAttributeList *dal = new DirAttributeList( LOC(@$) );
+      pending_node<DirAttributeList> dal(new DirAttributeList( LOC(@$) ));
       dal->push_back( dynamic_cast<DirAttr*>($1) );
       $$ = dal;
     }
@@ -5101,13 +5121,13 @@ opt_QuoteAttrContentList :
 QuoteAttrContentList :
     ESCAPE_QUOTE
     {
-      QuoteAttrContentList *qacl = new QuoteAttrContentList( LOC(@$) );
+      pending_node<QuoteAttrContentList> qacl(new QuoteAttrContentList( LOC(@$) ));
       qacl->push_back( new QuoteAttrValueContent( LOC(@$), "\"" ) );
       $$ = qacl;
     }
   | QuoteAttrValueContent
     {
-      QuoteAttrContentList *qacl = new QuoteAttrContentList( LOC(@$) );
+      pending_node<QuoteAttrContentList> qacl(new QuoteAttrContentList( LOC(@$) ));
       qacl->push_back( dynamic_cast<QuoteAttrValueContent*>($1) );
       $$ = qacl;
     }
@@ -5142,13 +5162,13 @@ opt_AposAttrContentList :
 AposAttrContentList :
     ESCAPE_APOS
     {
-      AposAttrContentList *aacl = new AposAttrContentList( LOC(@$) );
+      pending_node<AposAttrContentList> aacl(new AposAttrContentList( LOC(@$) ));
       aacl->push_back( new AposAttrValueContent( LOC(@$),"'") );
       $$ = aacl;
     }
   | AposAttrValueContent
     {
-      AposAttrContentList *aacl = new AposAttrContentList( LOC(@$) );
+      pending_node<AposAttrContentList> aacl(new AposAttrContentList( LOC(@$) ));
       aacl->push_back( dynamic_cast<AposAttrValueContent*>($1) );
       $$ = aacl;
     }
@@ -5557,7 +5577,7 @@ ItemType :
 TypeList:
         SequenceType
         {
-          TypeList* aTypeList = new TypeList(LOC (@$));
+          pending_node<TypeList> aTypeList(new TypeList(LOC (@$)));
           aTypeList->push_back(dynamic_cast<SequenceTypeAST *>($1));
           $$ = aTypeList;
         }
@@ -6062,7 +6082,7 @@ TransformExpr :
 VarNameList :
     VarNameDecl
     {
-      CopyVarList* lList = new CopyVarList(LOC(@$));
+      pending_node<CopyVarList> lList(new CopyVarList(LOC(@$)));
       lList->push_back (dynamic_cast<VarBinding*> ($1));
       $$ = lList;
     }
@@ -6102,7 +6122,7 @@ TryExpr :
 CatchListExpr :
         CatchExpr
         {
-            CatchListExpr *cle = new CatchListExpr( LOC(@$) );
+            pending_node<CatchListExpr> cle(new CatchListExpr( LOC(@$) ));
             cle->push_back( static_cast<CatchExpr*>($1) );
             $$ = cle;
         }
@@ -6485,7 +6505,7 @@ FTUnit :
 FTMatchOptions :
         USING FTMatchOption
         {
-            FTMatchOptions *mo = new FTMatchOptions( LOC(@$) );
+            pending_node<FTMatchOptions> mo(new FTMatchOptions( LOC(@$) ));
             mo->push_back( dynamic_cast<FTMatchOption*>($2) );
             $$ = mo;
         }
@@ -6950,8 +6970,8 @@ JSONPairList :
           // this warning will be added only if common-language is enabled
           driver.addCommonLanguageWarning(@1, ZED(ZWST0009_OBJECT_KEY_NOT_QUOTED));
           
-          StringLiteral* sl = new StringLiteral( LOC(@$), static_cast<QName*>($1) );
-          JSONPairList* jpl = new JSONPairList(LOC(@$));
+          pending_node<StringLiteral> sl(new StringLiteral( LOC(@$), static_cast<QName*>($1) ));
+          pending_node<JSONPairList> jpl(new JSONPairList(LOC(@$)));
           jpl->push_back(new JSONPairConstructor(LOC(@$), sl, $3));
           $$ = jpl;
         }
@@ -6959,7 +6979,7 @@ JSONPairList :
 #endif
         ExprSingle COLON ExprSingle
         {
-          JSONPairList* jpl = new JSONPairList(LOC(@$));
+          pending_node<JSONPairList> jpl(new JSONPairList(LOC(@$)));
           jpl->push_back(new JSONPairConstructor(LOC(@$), $1, $3));
           $$ = jpl;
         }
@@ -6977,7 +6997,7 @@ JSONPairList :
           ERROR_IF_QNAME_NOT_NCNAME($3, @3, $1, $5);
           JSONPairList* jpl = dynamic_cast<JSONPairList*>($1);
           assert(jpl);
-          StringLiteral* sl = new StringLiteral( LOC(@$), static_cast<QName*>($3) );
+          pending_node<StringLiteral> sl(new StringLiteral( LOC(@$), static_cast<QName*>($3) ));
           jpl->push_back(new JSONPairConstructor(LOC(@$), sl, $5));
           $$ = jpl;
         }
