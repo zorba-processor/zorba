@@ -45,6 +45,14 @@
       }
     },
     {
+      "name": "multithread-debug",
+      "displayName": "Full, multithreaded engine (ZORBA_FOR_ONE_THREAD_ONLY=OFF), Debug",
+      "inherits": "full-debug",
+      "cacheVariables": {
+        "ZORBA_FOR_ONE_THREAD_ONLY": "OFF"
+      }
+    },
+    {
       "name": "asan",
       "displayName": "Full, AddressSanitizer + LeakSanitizer + UBSan (Linux)",
       "inherits": "base",
@@ -177,6 +185,10 @@
       "configurePreset": "full-debug"
     },
     {
+      "name": "multithread-debug",
+      "configurePreset": "multithread-debug"
+    },
+    {
       "name": "asan",
       "configurePreset": "asan",
       "environment": {
@@ -255,6 +267,12 @@
       "execution": {
         "timeout": 300
       }
+    },
+    {
+      "name": "multithread-debug",
+      "displayName": "All tests, Debug (needs the HTTP test server)",
+      "inherits": "full-debug",
+      "configurePreset": "multithread-debug"
     },
     {
       "name": "asan",

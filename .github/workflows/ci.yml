@@ -23,6 +23,7 @@ jobs:
   #   change                          linux x3 + macos   profile jobs
   #   ------------------------------  -----------------  -------------------
   #   docs, changelog, site, scripts  skipped            skipped
+  #   (the linux-debug job runs with the linux jobs and is skipped with them)
   #   src/, include/, modules/, bin/, run                see the table below
   #   test/, schemas/, cmake/, ...
   #   CMake files, cmake/, workflow,  run                all five
@@ -398,6 +399,73 @@ jobs:
           path: |
             build/${{ matrix.preset }}/junit.xml
             build/${{ matrix.preset }}/Testing/Temporary/LastTest.log
+            build/ctest.log
+
+  # Debug build of the multithreaded engine: Release jobs compile out the
+  # assertions and the debug-only checks (lock-holder assertions, the
+  # static-context setter check), and some -Werror failures only show in Debug.
+  linux-debug:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    name: linux-amd64-debug (Arch, multithreaded, Debug)
+    runs-on: ubuntu-24.04
+    # The first run, without ccache, takes about 40 minutes.
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Builder image
+        uses: ./.github/actions/builder-image
+        with:
+          context: docker/builder-latest
+          cache-scope: linux-amd64-latest
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Build the HTTP test server image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/http-test-server/Dockerfile
+          load: true
+          tags: zorba-http-test:ci
+          cache-from: type=gha,scope=http-test-linux-amd64-latest
+          cache-to: type=gha,mode=max,scope=http-test-linux-amd64-latest
+
+      - uses: actions/cache@v6
+        with:
+          path: .ccache
+          key: ccache-v2-linux-amd64-debug-${{ github.sha }}
+          restore-keys: ccache-v2-linux-amd64-debug-
+
+      - name: Build and test
+        run: |
+          docker network create --internal zorba-test
+          docker run -d --name zorba-http-test --network zorba-test zorba-http-test:ci
+          docker run --rm --network zorba-test \
+            -e ZORBA_HTTP_TEST_SERVER=zorba-http-test:8080 \
+            -e CCACHE_DIR=/src/.ccache \
+            -e CCACHE_SLOPPINESS=pch_defines,time_macros -e CCACHE_DEPEND=1 \
+            -v "$PWD":/src -w /src zorba-builder:ci sh -ec '
+              cmake --preset multithread-debug -DZORBA_WERROR=ON
+              cmake --build --preset multithread-debug
+              ccache -s
+              rc=0
+              ctest --preset multithread-debug -j"$(nproc)" \
+                --output-junit junit.xml > build/ctest.log 2>&1 || rc=$?
+              cut -c1-1000 build/ctest.log \
+                | grep -Ev "^ *[0-9]+/[0-9]+ Test +#[0-9]+: .* Passed " \
+                | tail -n 2000
+              exit $rc'
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-linux-amd64-debug
+          path: |
+            build/multithread-debug/junit.xml
+            build/multithread-debug/Testing/Temporary/LastTest.log
             build/ctest.log
 
   macos:
