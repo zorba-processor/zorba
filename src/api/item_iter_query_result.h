@@ -19,7 +19,9 @@
 
 #include "zorba/iterator.h"
 #include <zorba/api_shared_types.h>
+#include "common/common.h"
 #include "common/shared_types.h"
+#include "zorbautils/runnable.h"
 
 namespace zorba {
 
@@ -42,6 +44,7 @@ protected:
   PlanWrapper_t    thePlan;         
   bool             theIsOpen;
   bool             theHaveLock;
+  SYNC_CODE(ThreadId theLockHolder;)
 
   ResultIteratorImpl(XQueryImpl*, const PlanWrapper_t&);
 
@@ -58,6 +61,10 @@ public:
 
 protected:
   void closeInternal();
+
+  void lockStore();
+
+  void releaseStoreLock();
 };
 
 

@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#include <cassert>
+
 #include <zorba/item.h>
 
 #include "diagnostics/xquery_diagnostics.h"
@@ -42,12 +44,7 @@ namespace zorba {
 #define RESULT_ITER_CATCH                                           \
 catch (ZorbaException const &e)                                     \
 {                                                                   \
-  SYNC_CODE(                                                        \
-  if (theHaveLock)                                                  \
-  {                                                                 \
-    GENV_STORE.getGlobalLock().unlock();                            \
-    theHaveLock = false;                                            \
-  })                                                                \
+  releaseStoreLock();                                               \
                                                                     \
   if (theQuery == NULL)                                             \
     throw;                                                          \
@@ -55,12 +52,7 @@ catch (ZorbaException const &e)                                     \
 }                                                                   \
 catch (std::exception const& e)                                     \
 {                                                                   \
-  SYNC_CODE(                                                        \
-  if (theHaveLock)                                                  \
-  {                                                                 \
-    GENV_STORE.getGlobalLock().unlock();                            \
-    theHaveLock = false;                                            \
-  })                                                                \
+  releaseStoreLock();                                               \
                                                                     \
   if (theQuery == NULL)                                             \
     throw;                                                          \
@@ -68,12 +60,7 @@ catch (std::exception const& e)                                     \
 }                                                                   \
 catch (...)                                                         \
 {                                                                   \
-  SYNC_CODE(                                                        \
-  if (theHaveLock)                                                  \
-  {                                                                 \
-    GENV_STORE.getGlobalLock().unlock();                            \
-    theHaveLock = false;                                            \
-  })                                                                \
+  releaseStoreLock();                                               \
                                                                     \
   if (theQuery == NULL)                                             \
     throw;                                                          \
@@ -111,12 +98,10 @@ ResultIteratorImpl::~ResultIteratorImpl()
         theQuery->dispose(thePlan);
       }
 
-      SYNC_CODE(
-      if (theHaveLock)
-      {
-        GENV_STORE.getGlobalLock().unlock();
-        theHaveLock = false;
-      })
+      releaseStoreLock();
+
+      // An iterator that holds the store lock is destroyed on its own thread.
+      SYNC_CODE(assert(!theHaveLock);)
 
       if (theQuery)
       {
@@ -146,12 +131,7 @@ void ResultIteratorImpl::open()
     if (theIsOpen)  
       throw ZORBA_EXCEPTION(zerr::ZAPI0041_ITERATOR_ALREADY_OPEN);
 
-    SYNC_CODE(
-    if (!theHaveLock)
-    {
-      GENV_STORE.getGlobalLock().lock(theQuery->executionLockMode());
-      theHaveLock = true;
-    })
+    lockStore();
 
     thePlan->open();
 
@@ -176,12 +156,7 @@ bool ResultIteratorImpl::next(Item& aItem)
     if (!theIsOpen)  
       throw ZORBA_EXCEPTION(zerr::ZAPI0040_ITERATOR_NOT_OPEN);
 
-    SYNC_CODE(
-    if (!theHaveLock)
-    {
-      GENV_STORE.getGlobalLock().lock(theQuery->executionLockMode());
-      theHaveLock = true;
-    })
+    lockStore();
 
     store::Item_t lItem;
 
@@ -213,14 +188,41 @@ void ResultIteratorImpl::close()
 
     theQuery->dispose(thePlan);
 
-    SYNC_CODE(
-    if (theHaveLock)
-    {
-      GENV_STORE.getGlobalLock().unlock();
-      theHaveLock = false;
-    })
+    releaseStoreLock();
   }
   RESULT_ITER_CATCH
+}
+
+
+/*******************************************************************************
+  Unless it holds it already, the iterator takes the store lock for its
+  query's execution, until it is closed: on the thread that opens it.
+********************************************************************************/
+void ResultIteratorImpl::lockStore()
+{
+  SYNC_CODE(
+  if (!theHaveLock)
+  {
+    GENV_STORE.getGlobalLock().lock(theQuery->executionLockMode());
+    theHaveLock = true;
+    theLockHolder = Runnable::self();
+  })
+}
+
+
+/*******************************************************************************
+  Only the thread that holds the store lock can release it: if the query is
+  closed on another thread, the iterator keeps it until its own thread calls
+  the iterator (which then raises ZAPI0042) or destroys it.
+********************************************************************************/
+void ResultIteratorImpl::releaseStoreLock()
+{
+  SYNC_CODE(
+  if (theHaveLock && theLockHolder == Runnable::self())
+  {
+    GENV_STORE.getGlobalLock().unlock();
+    theHaveLock = false;
+  })
 }
 
 
@@ -240,12 +242,7 @@ void ResultIteratorImpl::closeInternal()
     theIsOpen = false;
   }
 
-  SYNC_CODE(
-  if (theHaveLock)
-  {
-    GENV_STORE.getGlobalLock().unlock();
-    theHaveLock = false;
-  })
+  releaseStoreLock();
 
   assert(theQuery);
   theQuery = NULL;

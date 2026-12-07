@@ -28,6 +28,9 @@
 //                  the writer (writer preference); the iterator's thread
 //                  closes the query and waits for the mutex.
 //
+// Closing the query on another thread does not release the iterator's store
+// lock: its own thread releases it when it next calls the iterator.
+//
 // The iterator's thread waits a moment before it closes the query so that the
 // other threads are blocked on their locks by then. A scenario that does not
 // finish within the time limit is a deadlock: the test reports it and exits
@@ -216,6 +219,43 @@ mt_iterator_close(int, char*[])
                       run(lZorba, lShared,
                           "count(dml:collection(xs:QName('local:log')))"),
                       "2");
+    }
+
+    // The query is closed on another thread than its open iterator's: the
+    // iterator's thread keeps the store lock until it calls the iterator,
+    // which raises ZAPI0042; then the lock is free for a writer.
+    {
+      Signal lOpened;
+      Signal lClosed;
+      XQuery_t lQuery = lZorba->compileQuery("1 to 3", &lHandler);
+      XQuery_t lInsert = lZorba->compileQuery(
+        "dml:insert-last(xs:QName('local:log'), <entry/>)", lShared);
+      std::string lNextError;
+      run_scenario("close on another thread",
+                   [&]()
+                   {
+                     Iterator_t lIter = lQuery->iterator();
+                     lIter->open();
+                     Item lItem;
+                     lIter->next(lItem);
+                     lOpened.raise();
+                     lClosed.wait();
+                     lNextError = error_of([&]() { lIter->next(lItem); });
+                   },
+                   [&]()
+                   {
+                     lOpened.wait();
+                     lQuery->close();
+                     lClosed.raise();
+                   });
+      lChecker.expect("close on another thread: next", 0, lNextError,
+                      "ZAPI0042");
+      run_scenario("close on another thread, then a writer",
+                   [&]() { lInsert->execute(); });
+      lChecker.expect("close on another thread: inserted", 0,
+                      run(lZorba, lShared,
+                          "count(dml:collection(xs:QName('local:log')))"),
+                      "3");
     }
   }
   catch (ZorbaException const& e)
