@@ -18,7 +18,6 @@
 #include "api/staticcontextimpl.h"
 
 #include <algorithm>
-#include <set>
 #include <vector>
 
 #include <zorba/error.h>
@@ -57,7 +56,6 @@
 #include "compiler/expression/var_expr.h"
 
 #include "functions/function.h"
-#include "functions/udf.h"
 
 #include "system/globalenv.h"
 
@@ -1178,6 +1176,11 @@ void StaticContextImpl::loadProlog(
   LoadedProlog* lProlog = theProlog.getp();
   ZORBA_ASSERT(lProlog->theCompilerCB == NULL);
 
+  // A failed load leaves theCtx as it was before it.
+  static_context_t lSaved = theCtx->save_prolog_state();
+  TypeManager* const lTypeManager = theCtx->get_local_typemanager();
+  bool const lHadSchema = lTypeManager && lTypeManager->getSchema();
+
   // Create and compile an internal query whose prolog is the given prolog and
   // its body is just the emtpy sequence expression: "()".
   XQueryImpl impl;
@@ -1187,23 +1190,17 @@ void StaticContextImpl::loadProlog(
   }
   catch (...)
   {
-    // The declarations bound before the error stay in theCtx: their exprs
-    // must outlive impl.
-    rchandle<LoadedProlog> lFailed = new LoadedProlog(NULL);
-    adoptCompilation(*lFailed, impl);
-    lProlog->theFailedPrologs.push_back(lFailed);
+    theCtx->restore_prolog_state(*lSaved);
+    // The exprs of the failed ccb refer to the declarations the holder now
+    // has: the ccb frees the holder after them, as it frees its own sctxs.
+    CompilerCB::SctxMap& lSctxMap = impl.theCompilerCB->theSctxMap;
+    lSctxMap[lSctxMap.size() + 1] = lSaved;
+    lSaved = NULL;
+    impl.close();
 
-    // Except the functions: they were neither optimized nor generated
-    // (XQueryCompiler::seal()), so no query may call them.
-    std::vector<function*> lUdfs;
-    std::set<const static_context*> lVisited;
-    theCtx->get_udfs(lUdfs, lVisited);
-    for (function* lUdf : lUdfs)
-    {
-      if (static_cast<user_function*>(lUdf)->getCCB() ==
-          lFailed->theCompilerCB.get())
-        theCtx->unbind_fn(lUdf->getName(), lUdf->getArity());
-    }
+    // A failed schema import registered its grammars into the type manager.
+    if (!lHadSchema && lTypeManager && lTypeManager->getSchema())
+      lTypeManager->terminateSchema();
     throw;
   }
 

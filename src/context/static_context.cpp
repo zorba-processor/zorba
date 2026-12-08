@@ -1237,6 +1237,169 @@ static_context* static_context::create_child_context()
 }
 
 
+namespace {
+
+template <class Map>
+Map* copy_item_map(const Map* aMap)
+{
+  if (aMap == NULL)
+    return NULL;
+
+  std::unique_ptr<Map> lCopy = std::make_unique<Map>(
+      HashMapItemPointerCmp(0, NULL), aMap->capacity(), false);
+  for (typename Map::iterator ite = aMap->begin(); ite != aMap->end(); ++ite)
+  {
+    auto lValue = (*ite).second;
+    lCopy->insert(ite.getKey(), lValue);
+  }
+  return lCopy.release();
+}
+
+}
+
+
+/***************************************************************************//**
+  The holder is a sctx that nothing looks up. It owns copies of the members,
+  so its destructor frees what it holds: after restore_prolog_state(), the
+  state the failed prolog left.
+********************************************************************************/
+static_context_t static_context::save_prolog_state() const
+{
+  static_context_t s(theParent->create_child_context());
+
+  if (theNamespaceBindings != NULL)
+  {
+    s->theNamespaceBindings = std::make_unique<NamespaceBindings>(
+        theNamespaceBindings->capacity(), false).release();
+    NamespaceBindings::iterator ite = theNamespaceBindings->begin();
+    for (; ite != theNamespaceBindings->end(); ++ite)
+    {
+      zstring lNs = (*ite).second;
+      s->theNamespaceBindings->insert(ite.getKey(), lNs);
+    }
+  }
+
+  s->theDefaultElementNamespace = theDefaultElementNamespace;
+  s->theHaveDefaultElementNamespace = theHaveDefaultElementNamespace;
+  s->theDefaultFunctionNamespaces = theDefaultFunctionNamespaces;
+  s->theContextItemType = theContextItemType;
+
+  s->theVariablesMap = copy_item_map(theVariablesMap);
+  s->theImportedPrivateVariablesMap =
+    copy_item_map(theImportedPrivateVariablesMap);
+  s->theFunctionMap = copy_item_map(theFunctionMap);
+
+  if (theFunctionArityMap != NULL)
+  {
+    s->theFunctionArityMap = std::make_unique<FunctionArityMap>(
+        HashMapItemPointerCmp(0, NULL), theFunctionArityMap->capacity(),
+        false).release();
+    FunctionArityMap::iterator ite = theFunctionArityMap->begin();
+    for (; ite != theFunctionArityMap->end(); ++ite)
+    {
+      std::vector<FunctionInfo>* fv =
+        std::make_unique<std::vector<FunctionInfo> >(*(*ite).second).release();
+      s->theFunctionArityMap->insert(ite.getKey(), fv);
+    }
+  }
+
+  s->theCollectionMap = copy_item_map(theCollectionMap);
+  s->theIndexMap = copy_item_map(theIndexMap);
+  s->theICMap = copy_item_map(theICMap);
+  s->theOptionMap = copy_item_map(theOptionMap);
+  s->theDecimalFormats = theDecimalFormats;
+
+  if (theBaseUriInfo != NULL)
+    s->theBaseUriInfo = std::make_unique<BaseUriInfo>(*theBaseUriInfo).release();
+
+  // Shared: a failed schema import is undone by StaticContextImpl::loadProlog.
+  s->theTypeManager = theTypeManager;
+
+  if (theDefaultCollation != NULL)
+    s->theDefaultCollation =
+      std::make_unique<std::string>(*theDefaultCollation).release();
+  s->theDefaultCollator = theDefaultCollator;
+
+#ifndef ZORBA_NO_FULL_TEXT
+  if (theFTMatchOptions != NULL)
+  {
+    expr::substitution_t lSubst;
+    s->theFTMatchOptions =
+      static_cast<ftmatch_options*>(theFTMatchOptions->clone(NULL, lSubst));
+  }
+#endif /* ZORBA_NO_FULL_TEXT */
+
+  s->theQueryExpr = theQueryExpr;
+  s->theImportedBuiltinModules = theImportedBuiltinModules;
+  s->theLanguageKind = theLanguageKind;
+  s->theXQueryVersion = theXQueryVersion;
+  s->theJSONiqVersion = theJSONiqVersion;
+  s->theXPathCompatibility = theXPathCompatibility;
+  s->theConstructionMode = theConstructionMode;
+  s->theInheritNamespaces = theInheritNamespaces;
+  s->thePreserveNamespaces = thePreserveNamespaces;
+  s->theOrderingMode = theOrderingMode;
+  s->theEmptyOrderMode = theEmptyOrderMode;
+  s->theBoundarySpaceMode = theBoundarySpaceMode;
+  s->theValidationMode = theValidationMode;
+  s->theAllWarningsDisabled = theAllWarningsDisabled;
+  s->theAllWarningsErrors = theAllWarningsErrors;
+  s->theWarningsAreErrors = theWarningsAreErrors;
+  s->theDisabledWarnings = theDisabledWarnings;
+  s->theFeatures = theFeatures;
+  return s;
+}
+
+
+/***************************************************************************//**
+
+********************************************************************************/
+void static_context::restore_prolog_state(static_context& saved)
+{
+  std::swap(theNamespaceBindings, saved.theNamespaceBindings);
+  std::swap(theDefaultElementNamespace, saved.theDefaultElementNamespace);
+  std::swap(theHaveDefaultElementNamespace,
+            saved.theHaveDefaultElementNamespace);
+  std::swap(theDefaultFunctionNamespaces, saved.theDefaultFunctionNamespaces);
+  std::swap(theContextItemType, saved.theContextItemType);
+  std::swap(theVariablesMap, saved.theVariablesMap);
+  std::swap(theImportedPrivateVariablesMap,
+            saved.theImportedPrivateVariablesMap);
+  std::swap(theFunctionMap, saved.theFunctionMap);
+  std::swap(theFunctionArityMap, saved.theFunctionArityMap);
+  std::swap(theCollectionMap, saved.theCollectionMap);
+  std::swap(theIndexMap, saved.theIndexMap);
+  std::swap(theICMap, saved.theICMap);
+  std::swap(theOptionMap, saved.theOptionMap);
+  std::swap(theDecimalFormats, saved.theDecimalFormats);
+  std::swap(theBaseUriInfo, saved.theBaseUriInfo);
+  std::swap(theTypeManager, saved.theTypeManager);
+  std::swap(theDefaultCollation, saved.theDefaultCollation);
+  std::swap(theDefaultCollator, saved.theDefaultCollator);
+#ifndef ZORBA_NO_FULL_TEXT
+  std::swap(theFTMatchOptions, saved.theFTMatchOptions);
+#endif /* ZORBA_NO_FULL_TEXT */
+  std::swap(theQueryExpr, saved.theQueryExpr);
+  std::swap(theImportedBuiltinModules, saved.theImportedBuiltinModules);
+  std::swap(theLanguageKind, saved.theLanguageKind);
+  std::swap(theXQueryVersion, saved.theXQueryVersion);
+  std::swap(theJSONiqVersion, saved.theJSONiqVersion);
+  std::swap(theXPathCompatibility, saved.theXPathCompatibility);
+  std::swap(theConstructionMode, saved.theConstructionMode);
+  std::swap(theInheritNamespaces, saved.theInheritNamespaces);
+  std::swap(thePreserveNamespaces, saved.thePreserveNamespaces);
+  std::swap(theOrderingMode, saved.theOrderingMode);
+  std::swap(theEmptyOrderMode, saved.theEmptyOrderMode);
+  std::swap(theBoundarySpaceMode, saved.theBoundarySpaceMode);
+  std::swap(theValidationMode, saved.theValidationMode);
+  std::swap(theAllWarningsDisabled, saved.theAllWarningsDisabled);
+  std::swap(theAllWarningsErrors, saved.theAllWarningsErrors);
+  std::swap(theWarningsAreErrors, saved.theWarningsAreErrors);
+  std::swap(theDisabledWarnings, saved.theDisabledWarnings);
+  std::swap(theFeatures, saved.theFeatures);
+}
+
+
 #ifndef ZORBA_FOR_ONE_THREAD_ONLY
 /***************************************************************************//**
   A sctx that queries were compiled against may be read by queries on other

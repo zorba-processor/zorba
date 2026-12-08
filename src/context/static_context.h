@@ -782,6 +782,12 @@ public:
 
   static_context* create_child_context();
 
+  // A copy of the members a prolog compiled into "this" can change, which
+  // restore_prolog_state() puts back when the compilation fails.
+  static_context_t save_prolog_state() const;
+
+  void restore_prolog_state(static_context& saved);
+
 #ifdef ZORBA_FOR_ONE_THREAD_ONLY
   void set_shared() {}
 
