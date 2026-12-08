@@ -1025,6 +1025,11 @@ public:
         const zstring& ns,
         const QueryLoc& loc);
 
+  void rebind_ns(
+        const zstring& prefix,
+        const zstring& ns,
+        const QueryLoc& loc);
+
   bool lookup_ns(
         zstring& ns,
         const zstring& prefix,
@@ -1168,6 +1173,8 @@ protected:
 public:
 
   void set_default_collation(const std::string& uri, const QueryLoc& loc);
+
+  void replace_default_collation(const std::string& uri, const QueryLoc& loc);
 
   const std::string& get_default_collation(const QueryLoc& loc) const;
 

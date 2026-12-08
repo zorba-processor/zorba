@@ -437,6 +437,13 @@ public:
   If this translator is working on a library module, theModulePrefix is the
   prefix associated with the ns uri of that module.
 
+  thePrologNsPrefixes :
+  ---------------------
+  The prefixes bound by the prolog of this module (namespace decls, module and
+  schema imports, module decl). Used to check that the prolog binds a prefix at
+  most once [err:XQST0033]. A prolog binding replaces a binding that the module's
+  root sctx got through the API.
+
   theImportedSchemas :
   --------------------
    Set of ns uris for all schemas directly imported by this module. Used to
@@ -621,6 +628,8 @@ public:
                          to check that such a decl does not appear more than once.
   hadCopyNSDecl        : Set to true if prolog has copy namespaces decl. Used to
                          check that such a decl does not appear more than once.
+  hadDefCollationDecl  : Set to true if prolog has default collation decl. Used
+                         to check that such a decl does not appear more than once.
   hadEmptyOrdDecl      : Set to true if prolog has empty seq order decl. Used to
                          check that such a decl does not appear more than once.
   hadOrdModeDecl       : Set to true if prolog has doc order decl. Used to
@@ -659,6 +668,8 @@ protected:
   std::set<std::string>                  theImportedModules;
   zstring                                theModuleNamespace;
   zstring                                theModulePrefix;
+
+  std::set<zstring>                      thePrologNsPrefixes;
 
   std::set<std::string>                  theImportedSchemas;
 
@@ -723,6 +734,7 @@ protected:
   bool                                   hadBUriDecl;
   bool                                   hadConstrDecl;
   bool                                   hadCopyNSDecl;
+  bool                                   hadDefCollationDecl;
   bool                                   hadDefNSDecl;
   bool                                   hadEmptyOrdDecl;
   bool                                   hadOrdModeDecl;
@@ -778,6 +790,7 @@ TranslatorImpl(
   hadBUriDecl(false),
   hadConstrDecl(false),
   hadCopyNSDecl(false),
+  hadDefCollationDecl(false),
   hadDefNSDecl(false),
   hadEmptyOrdDecl(false),
   hadOrdModeDecl(false),
@@ -2362,7 +2375,7 @@ void* import_schema(
       theSctx->set_default_elem_type_ns(targetNS, true, loc);
 
     if (! pfx.empty())
-      theSctx->bind_ns(pfx, targetNS, loc);
+      bind_prolog_ns(pfx, targetNS, loc);
   }
 
   if (targetNS == static_context::W3C_XML_SCHEMA_NS)
@@ -2995,7 +3008,7 @@ void end_visit(const ModuleDecl& v, void* /*visit_state*/)
     ERROR_PARAMS(ZED(XQST0070_ReservedPrefixInModule_2), theModulePrefix));
   }
 
-  theSctx->bind_ns(theModulePrefix, theModuleNamespace, loc);
+  bind_prolog_ns(theModulePrefix, theModuleNamespace, loc);
 
   zstring uri;
   bool found = theSctx->get_entity_retrieval_uri(uri);
@@ -3307,7 +3320,13 @@ void* begin_visit(DefaultCollationDecl const& v)
 {
   TRACE_VISIT();
 
-  theSctx->set_default_collation(v.get_collation().str(), loc);
+  if (hadDefCollationDecl)
+    RAISE_ERROR(err::XQST0038, loc,
+    ERROR_PARAMS(ZED(XQST0038_MultipleDefaultCollations)));
+
+  hadDefCollationDecl = true;
+
+  theSctx->replace_default_collation(v.get_collation().str(), loc);
   return NULL;
 }
 
@@ -3396,6 +3415,18 @@ void end_visit(const RevalidationDecl& v, void* /*visit_state*/)
 
 
 /*******************************************************************************
+  Bind a prefix declared by the prolog of this module.
+********************************************************************************/
+void bind_prolog_ns(const zstring& prefix, const zstring& ns, const QueryLoc& loc)
+{
+  if (!thePrologNsPrefixes.insert(prefix).second)
+    RAISE_ERROR(err::XQST0033, loc, ERROR_PARAMS(prefix, ns));
+
+  theSctx->rebind_ns(prefix, ns, loc);
+}
+
+
+/*******************************************************************************
   NamespaceDecl ::= ::= DECLARE_NAMESPACE  NCNAME  EQ  URI_LITERAL
 ********************************************************************************/
 void* begin_visit(const NamespaceDecl& v)
@@ -3416,7 +3447,7 @@ void* begin_visit(const NamespaceDecl& v)
     ERROR_PARAMS(ZED(XQST0070_ReservedURI_23), pre, uri));
   }
 
-  theSctx->bind_ns(pre, uri, loc);
+  bind_prolog_ns(pre, uri, loc);
 
   return NULL;
 }
@@ -3951,7 +3982,7 @@ void bindModuleImportPrefix(
       ! (pfx == theModulePrefix &&
          targetNS == theModuleNamespace))
   {
-    theSctx->bind_ns(pfx, targetNS, loc);
+    bind_prolog_ns(pfx, targetNS, loc);
   }
 }
 

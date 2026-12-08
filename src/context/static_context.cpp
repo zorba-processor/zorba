@@ -2637,6 +2637,21 @@ void static_context::bind_ns(
 
 
 /***************************************************************************//**
+  Bind the given prefix to the given namespace uri in "this", replacing the
+  binding that "this" may already have for the prefix.
+********************************************************************************/
+void static_context::rebind_ns(
+    const zstring& prefix,
+    const zstring& ns,
+    const QueryLoc& loc)
+{
+  check_not_shared();
+  if (theNamespaceBindings == NULL || !theNamespaceBindings->update(prefix, ns))
+    bind_ns(prefix, ns, loc);
+}
+
+
+/***************************************************************************//**
   Search the static-context tree, starting from "this" and moving upwards,
   looking for the 1st namespace binding for the given prefix. If no such
   binding is found, either raise an error (if the given error code is not
@@ -4021,6 +4036,19 @@ void static_context::set_default_collation(
       ERROR_PARAMS(ZED(XQST0038_MultipleDefaultCollations)),
       ERROR_LOC(loc));
 
+  replace_default_collation(uri, loc);
+}
+
+
+/***************************************************************************//**
+  Set the default collation of "this", replacing the one "this" may already
+  have.
+********************************************************************************/
+void static_context::replace_default_collation(
+    const std::string& uri,
+    const QueryLoc& loc)
+{
+  check_not_shared();
   if (!is_known_collation(uri))
     throw XQUERY_EXCEPTION(
       err::XQST0038,
@@ -4028,6 +4056,13 @@ void static_context::set_default_collation(
       ERROR_LOC(loc));
 
   std::string const resolvedUri( resolve_collation_uri(uri) );
+
+  if (theDefaultCollation != NULL)
+  {
+    *theDefaultCollation = resolvedUri;
+    theDefaultCollator = get_collator(*theDefaultCollation, loc);
+    return;
+  }
 
   theDefaultCollation = new std::string(resolvedUri.c_str());
   theDefaultCollator = get_collator(*theDefaultCollation, loc);

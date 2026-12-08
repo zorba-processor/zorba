@@ -89,6 +89,11 @@ class ZORBA_DLL_PUBLIC StaticContext : public SmartObject
    *
    *  See http://www.w3.org/TR/xquery/#static_context.
    *
+   *  A prolog that declares the same prefix (one loaded with loadProlog() or
+   *  the prolog of a query compiled against this context) overrides the
+   *  binding. A prefix that a prolog loaded into this context already declared
+   *  cannot be added (XQST0033).
+   *
    *  @param aPrefix the prefix String.
    *  @param aURI the URI String.
    *  @return true if the pair was added to the set of statically known namespaces,
@@ -183,6 +188,11 @@ class ZORBA_DLL_PUBLIC StaticContext : public SmartObject
 
   /** \brief Set the URI of the default collation.
    *         (see http://www.w3.org/TR/xquery/#static_context)
+   *
+   * A prolog that declares a default collation (one loaded with loadProlog()
+   * or the prolog of a query compiled against this context) overrides it.
+   * Setting it twice on one context, or after a prolog loaded into this
+   * context declared one, raises XQST0038.
    *
    * @param aURI URI of the default collation.
    * @throw ZorbaException if an error occured (e.g., the URI does not
