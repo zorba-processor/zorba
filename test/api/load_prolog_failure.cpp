@@ -108,6 +108,15 @@ std::string query(Zorba* z, StaticContext_t const& aSctx,
   }
 }
 
+// A query compiled against a context that a prolog is then loaded into, as
+// a child created now sees it: a context must not change once a query was
+// compiled against it (debug multithreaded builds assert it).
+std::string query_before_load(Zorba* z, StaticContext_t const& aSctx,
+                              std::string const& aQuery)
+{
+  return query(z, aSctx->createChildContext(), aQuery);
+}
+
 std::string load(StaticContext_t const& aSctx, std::string const& aProlog)
 {
   try
@@ -241,10 +250,10 @@ void test_declaration(Zorba* z, Declaration const& aDecl)
   CHECK_EQ(load(lSctx, std::string(aDecl.theProlog) + FAILING_TAIL),
            "error: XPST0008");
   StaticContext_t lLateChild = lSctx->createChildContext();
-  CHECK_EQ(query(z, lSctx, lQuery), lBefore);
+  CHECK_EQ(query_before_load(z, lSctx, lQuery), lBefore);
   CHECK_EQ(query(z, lEarlyChild, lQuery), lBefore);
   CHECK_EQ(query(z, lLateChild, lQuery), lBefore);
-  CHECK_EQ(query(z, lSctx, "local:fail()"), "error: XPST0017");
+  CHECK_EQ(query_before_load(z, lSctx, "local:fail()"), "error: XPST0017");
 
   CHECK_EQ(load(lSctx, std::string(aDecl.theProlog) + CORRECTED_TAIL),
            "loaded");
@@ -262,8 +271,8 @@ void test_failed_module(Zorba* z)
   StaticContext_t lSctx = create_context(z);
   CHECK_EQ(load(lSctx, "import module namespace b = 'urn:bad';\n"),
            "error: XPST0008");
-  CHECK_EQ(query(z, lSctx, "$Q{urn:bad}x"), "error: XPST0008");
-  CHECK_EQ(query(z, lSctx, "b:f()"), "error: XPST0081");
+  CHECK_EQ(query_before_load(z, lSctx, "$Q{urn:bad}x"), "error: XPST0008");
+  CHECK_EQ(query_before_load(z, lSctx, "b:f()"), "error: XPST0081");
   CHECK_EQ(load(lSctx, "import module namespace m = 'urn:m';\n"), "loaded");
   CHECK_EQ(query(z, lSctx, "m:f(), $m:x"), "f x");
 }
@@ -305,8 +314,8 @@ void test_child_of_loaded_parent(Zorba* z)
   CHECK_EQ(load(lChild, std::string("declare variable $cv := 'c';\n")
                         + FAILING_TAIL),
            "error: XPST0008");
-  CHECK_EQ(query(z, lChild, "$pv, local:pf()"), "p pf");
-  CHECK_EQ(query(z, lChild, "$cv"), "error: XPST0008");
+  CHECK_EQ(query_before_load(z, lChild, "$pv, local:pf()"), "p pf");
+  CHECK_EQ(query_before_load(z, lChild, "$cv"), "error: XPST0008");
   CHECK_EQ(query(z, lParent, "$pv, local:pf()"), "p pf");
   CHECK_EQ(load(lChild, "declare variable $cv := 'c';\n"
                         "declare function local:cf() { $pv, $cv };\n"),
@@ -326,7 +335,7 @@ void test_child_outlives_parent(Zorba* z)
                            + FAILING_TAIL),
              "error: XPST0008");
   }
-  CHECK_EQ(query(z, lChild, "$v"), "error: XPST0008");
+  CHECK_EQ(query_before_load(z, lChild, "$v"), "error: XPST0008");
   CHECK_EQ(load(lChild, "declare variable $v := 'v';\n"), "loaded");
   CHECK_EQ(query(z, lChild, "$v"), "v");
 }
