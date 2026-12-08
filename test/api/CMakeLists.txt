@@ -49,6 +49,7 @@ CREATE_TEST_SOURCELIST(APITests
   invoke_module_globals.cpp
   load_prolog_child_context.cpp
   load_prolog_failure.cpp
+  load_prolog_overrides_api.cpp
   function_item_lifetime.cpp
   json_parse_members.cpp
   window_running_query.cpp
