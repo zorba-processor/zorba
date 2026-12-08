@@ -1191,8 +1191,10 @@ void StaticContextImpl::loadProlog(
   catch (...)
   {
     theCtx->restore_prolog_state(*lSaved);
-    // The functions of the failed prolog go before the exprs of its ccb, which
-    // their plans refer to.
+    // The exprs of the failed ccb refer to the declarations the holder now
+    // has: the ccb frees the holder after them, as it frees its own sctxs.
+    CompilerCB::SctxMap& lSctxMap = impl.theCompilerCB->theSctxMap;
+    lSctxMap[lSctxMap.size() + 1] = lSaved;
     lSaved = NULL;
     impl.close();
 
