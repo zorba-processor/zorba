@@ -69,7 +69,7 @@ only `libxerces-c-3.3.so`. The macOS CI job (Homebrew) and the CodeQL workflow
 The three images also build ICU and libxml2 from the
 [zorba-processor/icu](https://github.com/zorba-processor/icu) and
 [zorba-processor/libxml2](https://github.com/zorba-processor/libxml2) forks
-(branch `zorba-patches`, tags `release-78.3-zorba.1` and `v2.15.4-zorba.1`,
+(branch `zorba-patches`, tags `release-78.3-zorba.2` and `v2.15.4-zorba.1`,
 pinned to commits in each Dockerfile; keep the three in sync): stock ICU
 crashes and stock libxml2's canonicalization drops content when an allocation
 fails (see `doc/KNOWN_ISSUES.txt`). Each process loads one copy of each

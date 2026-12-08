@@ -842,6 +842,15 @@ static void check_regex_status( UErrorCode status ) {
       zerr::ZXQP0001_DYNAMIC_RUNTIME_ERROR,
       ERROR_PARAMS( "regular expression match exceeded the time limit" )
     );
+  // ICU also reports a failed allocation of its backtrack stack as an overflow.
+  if ( status == U_REGEX_STACK_OVERFLOW )
+    throw XQUERY_EXCEPTION(
+      zerr::ZXQP0001_DYNAMIC_RUNTIME_ERROR,
+      ERROR_PARAMS( "regular expression match exceeded the backtrack stack "
+                    "limit, or memory ran out" )
+    );
+  if ( status == U_MEMORY_ALLOCATION_ERROR )
+    throw std::bad_alloc();
 }
 
 regex::~regex() {

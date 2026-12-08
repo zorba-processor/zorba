@@ -3776,6 +3776,28 @@ void test_sweep_arithmetic( Fixture const &f ) {
   (void)f;
 #endif
 }
+// Regular expressions with a character class and a class subtraction, compiled
+// and run: a failed allocation while ICU compiles or matches is an error, never a
+// class or a match that silently gives a false (or a true for "bad").
+void test_sweep_regex_set( Fixture const &f ) {
+#if defined(__linux__)
+  auto const query = []( std::string const &word, std::string const &vowel ) {
+    return "string-join((string(matches(\"" + word + "\", \"^[a-z]+$\")), "
+           "string(matches(\"" + word + "\", \"^[a-z-[aeiou]]+$\")), "
+           "string(matches(\"" + vowel + "\", \"^[a-z-[aeiou]]+$\"))), ' ')";
+  };
+  Sweep s;
+  s.query = query( "bcd", "bad" );
+  s.before.push_back( query( "xyz", "xaz" ) );
+  s.expected = "\"true true false\"";
+  s.lenient = true;                 // the compilation is swept too
+  s.points = 100000;                // all of them
+  s.compiles = true;
+  exhaust_sweep( f, "regular expression with a character class", s );
+#else
+  (void)f;
+#endif
+}
 // While a query compiles: errors of the compiler are allowed, for now.
 void test_sweep_compile( Fixture const &f ) {
 #if defined(__linux__)
@@ -9416,6 +9438,7 @@ Test const tests[] = {
   { "exhaust_sweep_csv", test_sweep_csv },
   { "exhaust_sweep_casts", test_sweep_casts },
   { "exhaust_sweep_arithmetic", test_sweep_arithmetic },
+  { "exhaust_sweep_regex_set", test_sweep_regex_set },
   { "exhaust_sweep_decimal_thread", test_sweep_decimal_thread },
   { "exhaust_sweep_cache", test_sweep_cache },
   { "exhaust_json_array_growth", test_json_array_growth_out_of_memory },
