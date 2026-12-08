@@ -1,6 +1,6 @@
 (: Compile a few queries at run time and report what Zorba accepts. :)
-import module namespace zq = "https://zorba-processor.github.io/zorba/modules/zorba-query";
-declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
+import module namespace zq = "http://zorba.io/modules/zorba-query";
+declare namespace an = "http://zorba.io/annotations";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 declare %an:sequential function local:compile($query as xs:string) as xs:string

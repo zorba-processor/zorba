@@ -72,9 +72,7 @@ namespace zorba {
 ********************************************************************************/
 XmlDataManagerImpl::XmlDataManagerImpl()
   :
-  theDocManager(0),
-  theColManager(0),
-  theW3CColManager(0)
+  theDocManager(0)
 #ifndef ZORBA_NO_FULL_TEXT
   , theStemmerProviderWrapper(0)
 #endif /* ZORBA_NO_FULL_TEXT */
@@ -130,8 +128,8 @@ XmlDataManagerImpl::~XmlDataManagerImpl()
     delete theDiagnosticHandler;
 
   delete theDocManager;
-  delete theColManager;
-  delete theW3CColManager;
+  theColManager.reset();
+  theW3CColManager.reset();
 }
 
 
@@ -156,14 +154,14 @@ CollectionManager* XmlDataManagerImpl::getCollectionManager() const
 {
   if (!theColManager)
   {
-    theColManager = new CollectionManagerImpl(
+    theColManager.reset(new CollectionManagerImpl(
         theContext,
         theFactory,
         theDiagnosticHandler,
         "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl",
-        "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml");
+        "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml"));
   }
-  return theColManager;
+  return theColManager.get();
 }
 
 
@@ -174,14 +172,14 @@ CollectionManager* XmlDataManagerImpl::getW3CCollectionManager() const
 {
   if (!theW3CColManager)
   {
-    theW3CColManager = new CollectionManagerImpl(
+    theW3CColManager.reset(new CollectionManagerImpl(
         theContext,
         theFactory,
         theDiagnosticHandler,
         "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/ddl",
-        "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/dml");
+        "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/dml"));
   }
-  return theW3CColManager;
+  return theW3CColManager.get();
 }
 
 

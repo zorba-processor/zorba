@@ -186,6 +186,10 @@ class Selection(unittest.TestCase):
             'import module namespace m = "x";\n1': "module-import",
             'declare namespace z = "https://zorba-processor.github.io/zorba/modules/x"; 1':
                 "zorba-specific",
+            'declare namespace z = "http://zorba.io/modules/x"; 1':
+                "zorba-specific",
+            'declare namespace z = "http://www.zorba.io/modules/x"; 1':
+                "zorba-specific",
             "jn:keys({})": "jsoniq",
             "#!/usr/bin/zorba -q\n1": "zorba-specific",
             '{ "a" : 1 }': "jsoniq",

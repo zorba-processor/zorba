@@ -1,8 +1,8 @@
 module namespace shop = "http://example.org/shop";
 
-import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
+import module namespace dml = "http://zorba.io/modules/store/static/collections/dml";
 
-declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace an = "http://zorba.io/annotations";
 
 (: A statically declared collection of <product> elements :)
 declare collection shop:products as element(product)*;

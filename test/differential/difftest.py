@@ -139,7 +139,8 @@ CONTENT_RULES = [
                           r"\{\||\{\s*\"[^\"\n]*\"\s*:(?!=)")),
     ("xquery-3.1", re.compile(r"\bxquery\s+version\s+[\"']3\.1[\"']")),
     ("zorba-specific", re.compile(
-        r"http://zorba\.io/|http://www\.zorba-xquery\.com/|"
+        r"https://zorba-processor\.github\.io/zorba/|"
+        r"http://(?:www\.)?zorba\.io/|http://www\.zorba-xquery\.com/|"
         r"http://expath\.org/|http://www\.28msec\.com/|"
         r"%\s*(?:an|zann):|\b(?:zerr|zwarn):[A-Za-z]|"
         r"\A\s*#!")),  # shebang line, a Zorba extension

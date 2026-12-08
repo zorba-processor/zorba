@@ -1,7 +1,7 @@
-import module namespace string = "https://zorba-processor.github.io/zorba/modules/string";
-import module namespace math = "https://zorba-processor.github.io/zorba/modules/math";
-import module namespace seq = "https://zorba-processor.github.io/zorba/modules/sequence";
-import module namespace ft = "https://zorba-processor.github.io/zorba/modules/full-text";
+import module namespace string = "http://zorba.io/modules/string";
+import module namespace math = "http://zorba.io/modules/math";
+import module namespace seq = "http://zorba.io/modules/sequence";
+import module namespace ft = "http://zorba.io/modules/full-text";
 
 (
   <split>{ string:split("a,b,,c", ",") ! concat("[", ., "]") }</split>,
