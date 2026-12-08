@@ -37,6 +37,7 @@
 #include "util/xml_parser_security.h"
 
 #include "types/schema/schema.h"
+#include "types/root_typemanager.h"
 #include "types/schema/validate.h"
 
 #include <libxml/tree.h>
