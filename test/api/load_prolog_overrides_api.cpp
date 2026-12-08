@@ -23,6 +23,7 @@
 #include <iostream>
 #include <string>
 
+#include <zorba/config.h>
 #include <zorba/item.h>
 #include <zorba/iterator.h>
 #include <zorba/static_context.h>
@@ -53,6 +54,14 @@ const char CODEPOINT[] =
   "http://www.w3.org/2005/xpath-functions/collation/codepoint";
 const char SECONDARY[] =
   "https://zorba-processor.github.io/zorba/collations/SECONDARY/en/EN";
+
+// 'a' = 'A' under SECONDARY. Without ICU a collation has no strengths and
+// compares code points, so the default collation is also observed by its URI.
+#ifndef ZORBA_NO_ICU
+const char SECONDARY_A_EQ_UPPER_A[] = "true";
+#else
+const char SECONDARY_A_EQ_UPPER_A[] = "false";
+#endif /* ZORBA_NO_ICU */
 
 std::string error_code(ZorbaException const& e)
 {
@@ -138,14 +147,14 @@ const char NS_PROLOG[] =
 const char COLLATION_PROLOG[] =
   "declare default collation "
   "'http://www.w3.org/2005/xpath-functions/collation/codepoint';\n"
-  "declare function local:eq() { 'a' = 'A' };\n";
+  "declare function local:collation() { default-collation(), 'a' = 'A' };\n";
 
 const char NS_AND_COLLATION_PROLOG[] =
   "declare namespace p = 'urn:prolog';\n"
   "declare default collation "
   "'http://www.w3.org/2005/xpath-functions/collation/codepoint';\n"
   "declare function local:ns() { namespace-uri(<p:e/>) };\n"
-  "declare function local:eq() { 'a' = 'A' };\n";
+  "declare function local:collation() { default-collation(), 'a' = 'A' };\n";
 
 void test_loaded_prolog_overrides_api_namespace(Zorba* z)
 {
@@ -175,10 +184,10 @@ void test_loaded_prolog_overrides_api_collation(Zorba* z)
 {
   StaticContext_t lSctx = z->createStaticContext();
   lSctx->setDefaultCollation(SECONDARY);
-  CHECK_EQ(query(z, lSctx, "'a' = 'A'"), "true");
+  CHECK_EQ(query(z, lSctx, "'a' = 'A'"), SECONDARY_A_EQ_UPPER_A);
   CHECK_EQ(load(lSctx, COLLATION_PROLOG), "loaded");
-  CHECK_EQ(query(z, lSctx, "default-collation(), 'a' = 'A', local:eq()"),
-           std::string(CODEPOINT) + " false false");
+  CHECK_EQ(query(z, lSctx, "default-collation(), 'a' = 'A', local:collation()"),
+           std::string(CODEPOINT) + " false " + CODEPOINT + " false");
   CHECK_EQ(lSctx->getDefaultCollation().str(), CODEPOINT);
   // The API cannot set it again once the loaded prolog declared it.
   CHECK_EQ(set_default_collation(lSctx, SECONDARY), "error: XQST0038");
@@ -235,10 +244,12 @@ void test_child_contexts(Zorba* z)
 
   StaticContext_t lChild = lParent->createChildContext();
   CHECK_EQ(load(lChild, NS_AND_COLLATION_PROLOG), "loaded");
-  CHECK_EQ(query(z, lChild, "namespace-uri(<p:e/>), 'a' = 'A'"),
-           "urn:prolog false");
-  CHECK_EQ(query(z, lParent, "namespace-uri(<p:e/>), 'a' = 'A'"),
-           "urn:api true");
+  CHECK_EQ(query(z, lChild, "namespace-uri(<p:e/>), default-collation()"),
+           std::string("urn:prolog ") + CODEPOINT);
+  CHECK_EQ(query(z, lChild, "'a' = 'A'"), "false");
+  CHECK_EQ(query(z, lParent, "namespace-uri(<p:e/>), default-collation()"),
+           std::string("urn:api ") + SECONDARY);
+  CHECK_EQ(query(z, lParent, "'a' = 'A'"), SECONDARY_A_EQ_UPPER_A);
 
   StaticContext_t lOwnChild = lParent->createChildContext();
   lOwnChild->addNamespace("p", "urn:child");
@@ -246,8 +257,8 @@ void test_child_contexts(Zorba* z)
   CHECK_EQ(load(lOwnChild, NS_AND_COLLATION_PROLOG),
            "loaded");
   CHECK_EQ(query(z, lOwnChild->createChildContext(),
-                 "namespace-uri(<p:e/>), 'a' = 'A', local:ns(), local:eq()"),
-           "urn:prolog false urn:prolog false");
+                 "namespace-uri(<p:e/>), local:ns(), local:collation()"),
+           std::string("urn:prolog urn:prolog ") + CODEPOINT + " false");
 }
 
 } // namespace
