@@ -161,13 +161,14 @@ void test_loaded_prolog_overrides_api_namespace(Zorba* z)
   StaticContext_t lSctx = z->createStaticContext();
   lSctx->addNamespace("p", "urn:api");
   CHECK_EQ(load(lSctx, NS_PROLOG), "loaded");
+  // The API cannot rebind a prefix that the loaded prolog declared. (It runs
+  // before any query: a context does not change after a compile against it.)
+  CHECK_EQ(add_namespace(lSctx, "p", "urn:api2"), "error: XQST0033");
   CHECK_EQ(query(z, lSctx, "namespace-uri(<p:e/>), local:ns()"),
            "urn:prolog urn:prolog");
   CHECK_EQ(lSctx->getNamespaceURIByPrefix("p").str(), "urn:prolog");
   CHECK_EQ(query(z, lSctx->createChildContext(), "namespace-uri(<p:e/>)"),
            "urn:prolog");
-  // The API cannot rebind a prefix that the loaded prolog declared.
-  CHECK_EQ(add_namespace(lSctx, "p", "urn:api2"), "error: XQST0033");
 }
 
 void test_query_prolog_overrides_api_namespace(Zorba* z)
@@ -184,13 +185,16 @@ void test_loaded_prolog_overrides_api_collation(Zorba* z)
 {
   StaticContext_t lSctx = z->createStaticContext();
   lSctx->setDefaultCollation(SECONDARY);
-  CHECK_EQ(query(z, lSctx, "'a' = 'A'"), SECONDARY_A_EQ_UPPER_A);
+  // Observed through a child: a context does not change after a compile
+  // against it, and the prolog loads into lSctx below.
+  CHECK_EQ(query(z, lSctx->createChildContext(), "'a' = 'A'"),
+           SECONDARY_A_EQ_UPPER_A);
   CHECK_EQ(load(lSctx, COLLATION_PROLOG), "loaded");
+  // The API cannot set it again once the loaded prolog declared it.
+  CHECK_EQ(set_default_collation(lSctx, SECONDARY), "error: XQST0038");
   CHECK_EQ(query(z, lSctx, "default-collation(), 'a' = 'A', local:collation()"),
            std::string(CODEPOINT) + " false " + CODEPOINT + " false");
   CHECK_EQ(lSctx->getDefaultCollation().str(), CODEPOINT);
-  // The API cannot set it again once the loaded prolog declared it.
-  CHECK_EQ(set_default_collation(lSctx, SECONDARY), "error: XQST0038");
 }
 
 void test_query_prolog_overrides_api_collation(Zorba* z)
