@@ -103,10 +103,11 @@ Rules this code depends on:
     images carry the Xerces-C of the zorba-processor fork, which releases a schema
     without allocating; the sweeps allow no such abort.
   - A stock ICU crashes in `RegexPattern::zap()` or `utext_openConstUnicodeString()`
-    (SIGSEGV) if an allocation fails while it compiles a regular expression. The
-    directory module uses some on each call. The Docker images carry the patched
-    ICU of the zorba-processor fork, which reports the failure instead; the sweeps
-    allow no ICU crash.
+    (SIGSEGV), or compiles a character class that matches less with no error, if an
+    allocation fails while it compiles a regular expression. The directory module
+    uses some on each call. The Docker images carry the patched ICU of the
+    zorba-processor fork, which reports the failure instead; the sweeps allow no
+    ICU crash and no wrong match.
   - Running out of memory while the message cannot be parsed (before its id is read,
     and again when it is read once more for its id): the error response has
     `"id": null`, as JSON-RPC 2.0 (section 5) requires when the id cannot be

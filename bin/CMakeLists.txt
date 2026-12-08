@@ -649,7 +649,8 @@ IF (ZORBA_WITH_FILE_ACCESS)
              exhaust_sweep_fragment exhaust_sweep_descendant exhaust_sweep_insert
              exhaust_sweep_delete exhaust_sweep_serialize exhaust_sweep_ic_activation
              exhaust_sweep_html exhaust_sweep_json exhaust_sweep_csv
-             exhaust_sweep_casts exhaust_sweep_arithmetic exhaust_sweep_decimal_thread
+             exhaust_sweep_casts exhaust_sweep_arithmetic exhaust_sweep_regex_set
+             exhaust_sweep_decimal_thread
              exhaust_sweep_cache exhaust_json_array_growth
              exhaust_sweep_kept_malloc exhaust_cache_after_failure exhaust_user_error exhaust_long_line
              exhaust_optimize_after_failure

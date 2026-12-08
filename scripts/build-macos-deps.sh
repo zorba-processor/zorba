@@ -20,8 +20,8 @@ clone() { # repo tag commit dir [git clone options]
   test "$(git -C "$to" rev-parse HEAD)" = "$commit"
 }
 
-clone https://github.com/zorba-processor/icu.git release-78.3-zorba.1 \
-  2ed410f1d6bf3ff218985389538ddad641979af3 "$src/icu" --filter=blob:none --sparse
+clone https://github.com/zorba-processor/icu.git release-78.3-zorba.2 \
+  cbdc9badda285d46e8d35c503f97d31027e56de8 "$src/icu" --filter=blob:none --sparse
 git -C "$src/icu" sparse-checkout set icu4c
 (cd "$src/icu/icu4c/source" \
   && ./runConfigureICU MacOSX --prefix="$prefix" --enable-rpath --disable-samples --disable-tests \

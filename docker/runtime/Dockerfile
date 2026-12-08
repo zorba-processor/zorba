@@ -21,8 +21,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # fails (see doc/KNOWN_ISSUES.txt). Ubuntu's ICU and libxml2 are installed
 # neither in this stage nor in the image, so only the patched copy is loaded.
 ARG ICU_REPO=https://github.com/zorba-processor/icu.git
-ARG ICU_TAG=release-78.3-zorba.1
-ARG ICU_COMMIT=2ed410f1d6bf3ff218985389538ddad641979af3
+ARG ICU_TAG=release-78.3-zorba.2
+ARG ICU_COMMIT=cbdc9badda285d46e8d35c503f97d31027e56de8
 RUN git clone --depth 1 --filter=blob:none --sparse --branch "${ICU_TAG}" "${ICU_REPO}" /tmp/icu \
  && test "$(git -C /tmp/icu rev-parse HEAD)" = "${ICU_COMMIT}" \
  && git -C /tmp/icu sparse-checkout set icu4c \

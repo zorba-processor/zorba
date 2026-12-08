@@ -31,8 +31,8 @@ RUN pacman -Syu --noconfirm --needed \
 
 ARG ICU_REPO=https://github.com/zorba-processor/icu.git
 ARG ICU_VERSION=78.3
-ARG ICU_TAG=release-78.3-zorba.1
-ARG ICU_COMMIT=2ed410f1d6bf3ff218985389538ddad641979af3
+ARG ICU_TAG=release-78.3-zorba.2
+ARG ICU_COMMIT=cbdc9badda285d46e8d35c503f97d31027e56de8
 RUN test "$(pacman -Q icu | cut -d' ' -f2 | cut -d- -f1)" = "${ICU_VERSION}" \
  && git clone --depth 1 --filter=blob:none --sparse --branch "${ICU_TAG}" "${ICU_REPO}" /tmp/icu \
  && test "$(git -C /tmp/icu rev-parse HEAD)" = "${ICU_COMMIT}" \
