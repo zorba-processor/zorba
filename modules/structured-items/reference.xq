@@ -27,20 +27,20 @@ xquery version "1.0";
  : identifier. A item, at any time during its lifetime, can be retrieved by its 
  : identifier.
  :
- : <p>Please see the <a href="http://zorba.io/documentation/latest/zorba/architecture/data_lifecycle">data lifecycle
+ : <p>Please see the <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/data_lifecycle">data lifecycle
  : documentation</a> about details on storing items.</p>
  : 
- : @see <a href="http://zorba.io/documentation/latest/zorba/architecture/data_lifecycle">Data Lifecycle</a>
+ : @see <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/data_lifecycle">Data Lifecycle</a>
  :
  : @author Matthias Brantner
  : @project Zorba/XML and JSON Data Model/Node/Reference
  :
  :)
-module namespace ref = "http://zorba.io/modules/reference";
+module namespace ref = "https://zorba-processor.github.io/zorba/modules/reference";
 
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 
 declare option ver:module-version "1.0";
 

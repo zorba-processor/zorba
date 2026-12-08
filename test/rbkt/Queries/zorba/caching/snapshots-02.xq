@@ -1,4 +1,4 @@
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %an:cache function local:test-03-cache() 
 {

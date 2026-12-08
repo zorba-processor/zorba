@@ -1,4 +1,4 @@
-declare namespace opt = "http://zorba.io/options/optimizer";
+declare namespace opt = "https://zorba-processor.github.io/zorba/options/optimizer";
 
 declare option opt:enable "for-serialization-only";
 

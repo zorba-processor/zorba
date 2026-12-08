@@ -13,4 +13,4 @@
 # limitations under the License.
 
 DECLARE_ZORBA_MODULE(FILE dctx.jq VERSION 1.0
-  URI "http://zorba.io/modules/dctx")
+  URI "https://zorba-processor.github.io/zorba/modules/dctx")

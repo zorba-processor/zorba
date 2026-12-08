@@ -15,10 +15,10 @@
 :)
 
 import module namespace file = "http://expath.org/ns/file";
-declare namespace ann = "http://zorba.io/annotations";
-declare namespace notice = "http://zorba.io/notice";
-declare namespace opt = "http://zorba.io/options/features";
-declare namespace f = "http://zorba.io/features";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace notice = "https://zorba-processor.github.io/zorba/notice";
+declare namespace opt = "https://zorba-processor.github.io/zorba/options/features";
+declare namespace f = "https://zorba-processor.github.io/zorba/features";
 
 declare variable $path-to-zorba as xs:string external; (:PROJECT_SOURCE_DIR:)
 declare variable $path-to-modules as xs:string external; (:ZORBA_MODULES_DIR:)

@@ -1,5 +1,5 @@
-import module namespace x = "http://zorba.io/modules/xml";
-import schema namespace opt = "http://zorba.io/modules/xml-options";
+import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
+import schema namespace opt = "https://zorba-processor.github.io/zorba/modules/xml-options";
 
 x:parse(
 "<!DOCTYPE HTML PUBLIC '-//W3C//DTD HTML 4.01 Transitional//EN' 'http://www.w3.org/TR/html4/loose.dtd'>

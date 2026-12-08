@@ -34,8 +34,8 @@ namespace {
 
 const unsigned ROUNDS = 20;
 
-const char PRIMARY[] = "http://zorba.io/collations/PRIMARY/en/US";
-const char SECONDARY[] = "http://zorba.io/collations/SECONDARY/de/DE";
+const char PRIMARY[] = "https://zorba-processor.github.io/zorba/collations/PRIMARY/en/US";
+const char SECONDARY[] = "https://zorba-processor.github.io/zorba/collations/SECONDARY/de/DE";
 
 struct Case
 {
@@ -53,11 +53,11 @@ const Case CASES[] = {
   { "starts-with('\xC3\x84pfel', 'apf', $p) || ends-with('Strasse', 'SSE', $p)",
     "truetrue" },
   { "string-join(for $w in ('delta', 'Bravo', '\xC3\xA1lpha', 'Charlie')\n"
-    "  order by $w collation 'http://zorba.io/collations/PRIMARY/en/US'\n"
+    "  order by $w collation 'https://zorba-processor.github.io/zorba/collations/PRIMARY/en/US'\n"
     "  return $w, ' ')",
     "\xC3\xA1lpha Bravo Charlie delta" },
   { "string-join(for $w in ('a', 'A', '\xC3\xA1', 'b', 'B')\n"
-    "  group by $k := $w collation 'http://zorba.io/collations/PRIMARY/en/US'\n"
+    "  group by $k := $w collation 'https://zorba-processor.github.io/zorba/collations/PRIMARY/en/US'\n"
     "  order by count($w)\n"
     "  return string(count($w)), ' ')",
     "2 3" },

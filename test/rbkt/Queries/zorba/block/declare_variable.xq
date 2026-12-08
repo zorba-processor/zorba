@@ -1,4 +1,4 @@
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %ann:sequential function local:test2 () as xs:string
 {

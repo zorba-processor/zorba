@@ -13,6 +13,6 @@
 # limitations under the License.
 
 DECLARE_ZORBA_SCHEMA(FILE xml-options.xsd 
-  URI "http://zorba.io/modules/xml-options")
+  URI "https://zorba-processor.github.io/zorba/modules/xml-options")
 DECLARE_ZORBA_MODULE(FILE xml.xq VERSION 1.0
-  URI "http://zorba.io/modules/xml")
+  URI "https://zorba-processor.github.io/zorba/modules/xml")

@@ -1,5 +1,5 @@
-import module namespace schema = "http://zorba.io/modules/schema";
-import module namespace doc = "http://zorba.io/modules/store/documents"; 
+import module namespace schema = "https://zorba-processor.github.io/zorba/modules/schema";
+import module namespace doc = "https://zorba-processor.github.io/zorba/modules/store/documents"; 
 import schema namespace d="http://www.zorba-xquery.org/schema" at "val-inplace-err2.xsd";
 
 declare revalidation lax;

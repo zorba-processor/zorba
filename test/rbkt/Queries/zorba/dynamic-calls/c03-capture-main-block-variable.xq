@@ -1,6 +1,6 @@
 (: A sequential inline function captures a variable declared in the main
    program and declares a local variable of its own. :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 variable $prefix := "v";
 variable $h := %an:sequential function() as xs:string
 {

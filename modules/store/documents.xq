@@ -22,20 +22,20 @@ xquery version "3.0";
  : to put, remove, list, or retrieve documents.
  : <p/>
  : Please refer to
- : <a href="http://zorba.io/documentation/latest/zorba/architecture/data_lifecycle">our documentation</a>
+ : <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/data_lifecycle">our documentation</a>
  : for more information about the lifecycle management and manipulation of
  : documents.
  :
- : @see <a href="http://zorba.io/documentation/latest/zorba/architecture/data_lifecycle">Data Lifecycle</a>
- : @see http://zorba.io/modules/latest/zorba.io/errors
+ : @see <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/data_lifecycle">Data Lifecycle</a>
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/errors
  : @author Matthias Brantner, David Graf, Till Westmann, Markos Zaharioudakis
  : @project Zorba/Data Store/Documents/Documents
  :)
-module namespace doc = "http://zorba.io/modules/store/documents";
+module namespace doc = "https://zorba-processor.github.io/zorba/modules/store/documents";
 
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "2.0";
 
 (:===========================================================================:)

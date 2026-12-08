@@ -11,7 +11,7 @@
 #include <zorba/dynamic_context.h>
 #include <zorba/serialization_callback.h>
 
-#define ZORBA_QUERY_MODULE_NAMESPACE "http://zorba.io/modules/zorba-query"
+#define ZORBA_QUERY_MODULE_NAMESPACE "https://zorba-processor.github.io/zorba/modules/zorba-query"
 
 namespace zorba { namespace zorbaquery {
   

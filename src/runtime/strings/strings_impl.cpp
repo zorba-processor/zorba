@@ -2455,7 +2455,7 @@ bool FnAnalyzeStringIterator::nextImpl(
 /**
  *______________________________________________________________________
  *
- * http://zorba.io/modules/string
+ * https://zorba-processor.github.io/zorba/modules/string
  * string:analyze-string
  */
 
@@ -2686,7 +2686,7 @@ bool StringAnalyzeStringIterator::nextImpl( store::Item_t& result,
 /**
  *______________________________________________________________________
  *
- * http://zorba.io/modules/string
+ * https://zorba-processor.github.io/zorba/modules/string
  * string:materialize
  */
 bool StringMaterializeIterator::nextImpl(
@@ -2718,7 +2718,7 @@ bool StringMaterializeIterator::nextImpl(
 /**
  *______________________________________________________________________
  *
- * http://zorba.io/modules/string
+ * https://zorba-processor.github.io/zorba/modules/string
  * string:materialize
  */
 bool StringIsStreamableIterator::nextImpl(
@@ -2743,7 +2743,7 @@ bool StringIsStreamableIterator::nextImpl(
 /**
  *______________________________________________________________________
  *
- * http://zorba.io/modules/string
+ * https://zorba-processor.github.io/zorba/modules/string
  * string:is-seekable
  */
 bool StringIsSeekableIterator::nextImpl(
@@ -2768,7 +2768,7 @@ bool StringIsSeekableIterator::nextImpl(
 /**
  *______________________________________________________________________
  *
- * http://zorba.io/modules/string
+ * https://zorba-processor.github.io/zorba/modules/string
  * string:split
  */
 bool StringSplitIterator::nextImpl(

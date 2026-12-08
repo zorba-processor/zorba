@@ -64,7 +64,7 @@ std::string instructions( bool jsoniq_default ) {
   return std::string(
   "Queries a directory of XML, JSON, CSV and HTML documents with JSONiq/XQuery "
   "(Zorba). Start with list_documents. In run_query, import the directory "
-  "module (import module namespace dir = \"http://zorba.io/modules/directory\";) "
+  "module (import module namespace dir = \"https://zorba-processor.github.io/zorba/modules/directory\";) "
   "and use $dir:root: dir:documents($dir:root, \"xml\") or "
   "dir:documents($dir:root, (\"json\", \"csv\")) return records "
   "{path, format, content} (or {path, format, error}); "
@@ -390,7 +390,7 @@ Json Server::tools() const {
         { "type", "string" },
         { "description",
           "A JSONiq/XQuery main module. Import the directory module "
-          "(http://zorba.io/modules/directory) and use $dir:root." }
+          "(https://zorba-processor.github.io/zorba/modules/directory) and use $dir:root." }
       } ) }
   } ) );
   Json query_required( Json::array() );
@@ -407,7 +407,7 @@ Json Server::tools() const {
           : "Queries are XQuery by default; start with `jsoniq version "
             "\"1.0\";` for JSONiq." ) +
       " Example: import module namespace dir = "
-      "\"http://zorba.io/modules/directory\"; for $d in "
+      "\"https://zorba-processor.github.io/zorba/modules/directory\"; for $d in "
       "dir:documents($dir:root, \"json\") return $d(\"path\"). " +
       ( theConfig.jsoniq_default ? std::string( query_primer ) + " "
                                  : std::string() ) +

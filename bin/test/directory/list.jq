@@ -17,6 +17,6 @@ jsoniq version "1.0";
 :)
 
 (: Lists the folder given to --directory (JSONiq). :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 
 dir:list($dir:root)

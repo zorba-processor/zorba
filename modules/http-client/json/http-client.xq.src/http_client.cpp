@@ -37,7 +37,7 @@ namespace zorba {
 namespace http_client {
 
 
-HttpClientModule::HttpClientModule() : theModuleUri("http://zorba.io/modules/http-client")
+HttpClientModule::HttpClientModule() : theModuleUri("https://zorba-processor.github.io/zorba/modules/http-client")
 {
   theFunctions["http-sequential-impl"] = std::make_unique<HttpSendFunction>(this);
   theFunctions["http-nondeterministic-impl"] = std::make_unique<HttpNondeterministicFunction>(this);

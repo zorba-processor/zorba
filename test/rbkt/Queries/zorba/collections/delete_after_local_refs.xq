@@ -5,11 +5,11 @@ import module namespace m = "http://www.example.com/delete-after-local-refs" at
                              "delete_after_local_refs.xqlib";
 
 import module namespace ddl =
-  "http://zorba.io/modules/store/static/collections/ddl";
+  "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
 import module namespace dml =
-  "http://zorba.io/modules/store/static/collections/dml";
+  "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 ddl:create(xs:QName("m:c"));

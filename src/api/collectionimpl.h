@@ -49,9 +49,9 @@ namespace zorba {
   theNS:
   ------
   One of the following:
-  http://zorba.io/modules/store/dynamic/collections/dml, or
-  http://zorba.io/modules/store/dynamic/collections/w3c/dml, or
-  http://zorba.io/modules/store/static/collections/dml
+  https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml, or
+  https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/dml, or
+  https://zorba-processor.github.io/zorba/modules/store/static/collections/dml
 
   theDiagnosticHandler:
   ---------------------

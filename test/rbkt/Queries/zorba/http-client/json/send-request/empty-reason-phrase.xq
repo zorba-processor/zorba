@@ -1,4 +1,4 @@
-import module namespace http = "http://zorba.io/modules/http-client";
+import module namespace http = "https://zorba-processor.github.io/zorba/modules/http-client";
 
 (: A status line without a reason phrase ("HTTP/1.1 404 "; HTTP/2 never has
    one) and a header with an empty value used to abort the http-client

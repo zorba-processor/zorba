@@ -16,10 +16,10 @@
 
 module namespace guestbook = "http://test.example.com/templates/guestbook/guestbook";
 
-import module namespace ddl = "http://zorba.io/modules/store/static/collections/ddl";
-import module namespace dml = "http://zorba.io/modules/store/static/collections/dml";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
-declare namespace ann = "http://zorba.io/annotations"; 
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations"; 
 
 declare collection guestbook:entries as node()*;
 declare variable $guestbook:entries as xs:QName := xs:QName("guestbook:entries");

@@ -22,20 +22,20 @@ xquery version "3.0";
  :
  : <p>In order to retrieve such content, the functions use the
  : URI resolution and URL resolver process as documented at
- : <a href="http://zorba.io/documentation/latest/zorba/architecture/uriresolvers">
+ : <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/uriresolvers">
  : URI Resolvers</a>.</p>
  :
  : @author Matthias Brantner
  :
  : @project Zorba/Input Output/Fetch
  :)
-module namespace fetch = "http://zorba.io/modules/fetch";
+module namespace fetch = "https://zorba-processor.github.io/zorba/modules/fetch";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (:~
@@ -52,8 +52,8 @@ declare option ver:module-version "1.0";
  : @error uri:URI_UNRESOLVED_OR_NOSTREAM if the URI could not be resolved
  :   or did not resolve to a <tt>StreamResource</tt>.
  :
- : @see <a href="http://zorba.io/documentation/latest/zorba/architecture/uriresolvers">URI Resolvers</a>.
- : @see <a href="http://zorba.io/documentation/latest/zorba/specifications/options_and_annotations">Documentation of Zorba's annotations</a>.
+ : @see <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/uriresolvers">URI Resolvers</a>.
+ : @see <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/specifications/options_and_annotations">Documentation of Zorba's annotations</a>.
  :)
 declare %an:nondeterministic %an:streamable function fetch:content($uri as xs:string) as xs:string
 {
@@ -75,8 +75,8 @@ declare %an:nondeterministic %an:streamable function fetch:content($uri as xs:st
  : @error uri:URI_NOT_RESOLVED_OR_NOSTREAM if the URI could not be resolved
  :   or did not resolve to a <tt>StreamResource</tt>.
  :
- : @see <a href="http://zorba.io/documentation/latest/zorba/architecture/uriresolvers">URI Resolvers</a>.
- : @see <a href="http://zorba.io/documentation/latest/zorba/specifications/options_and_annotations">Documentation of Zorba's annotations</a>.
+ : @see <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/uriresolvers">URI Resolvers</a>.
+ : @see <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/specifications/options_and_annotations">Documentation of Zorba's annotations</a>.
  :)
 declare %an:nondeterministic %an:streamable function fetch:content($uri as xs:string, $entity-kind as xs:string)
 as xs:string
@@ -99,8 +99,8 @@ as xs:string
  :   or did not resolve to a <tt>StreamResource</tt>.
  : @error uri:CHARSET_UNKNOWN if the given encoding is invalid or not supported.
  :
- : @see <a href="http://zorba.io/documentation/latest/zorba/architecture/uriresolvers">URI Resolvers</a>.
- : @see <a href="http://zorba.io/documentation/latest/zorba/specifications/options_and_annotations">Documentation of Zorba's annotations</a>.
+ : @see <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/uriresolvers">URI Resolvers</a>.
+ : @see <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/specifications/options_and_annotations">Documentation of Zorba's annotations</a>.
  :)
 declare %an:nondeterministic %an:streamable function fetch:content(
   $uri as xs:string,

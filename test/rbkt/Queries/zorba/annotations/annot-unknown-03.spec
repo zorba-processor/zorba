@@ -1,1 +1,1 @@
-Error: http://zorba.io/warnings:ZWST0002
+Error: https://zorba-processor.github.io/zorba/warnings:ZWST0002

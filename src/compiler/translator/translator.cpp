@@ -1585,22 +1585,6 @@ expr* normalize_fo_arg(
 
   switch (func->getKind())
   {
-  case FunctionConsts::FN_ZORBA_XML_PARSE_2:
-  {
-    if (i == 1)
-    {
-      paramType = tm->
-      create_node_type(store::StoreConsts::elementNode,
-                       createQName(static_context::ZORBA_XML_FN_OPTIONS_NS,
-                                   "",
-                                   "options"),
-                       NULL,
-                       SequenceType::QUANT_QUESTION,
-                       false,
-                       false);
-    }
-    break;
-  }
   case FunctionConsts::FN_FOR_EACH_2:
   {
     if (i == 1)
@@ -3559,15 +3543,15 @@ void checkModuleImportCapability(const zstring& targetNS, const QueryLoc& loc)
     // The file module reads and writes; either capability lets it in.
     { "http://expath.org/ns/file",
       Capability::FileRead, Capability::FileWrite },
-    { "http://zorba.io/modules/http-client",
+    { "https://zorba-processor.github.io/zorba/modules/http-client",
       Capability::Network, Capability::Network },
     { "http://www.zorba-xquery.com/modules/http-client",
       Capability::Network, Capability::Network },
-    { "http://zorba.io/modules/http-client-wrapper",
+    { "https://zorba-processor.github.io/zorba/modules/http-client-wrapper",
       Capability::Network, Capability::Network },
     { "http://expath.org/ns/http-client",
       Capability::Network, Capability::Network },
-    { "http://zorba.io/modules/ftp-client",
+    { "https://zorba-processor.github.io/zorba/modules/ftp-client",
       Capability::Network, Capability::Network },
   };
 
@@ -4043,6 +4027,8 @@ void preprocessVFOList(const VFO_DeclList& v)
         {
           RAISE_ERROR(err::XPST0081, loc, ERROR_PARAMS(qnameItem->getStringValue()));
         }
+
+        qnameItem = static_context::zorba_qname(qnameItem);
       }
 
       if (qnameItem->getNamespace() == static_context::XQUERY_NS)
@@ -5138,6 +5124,7 @@ void end_visit(const AnnotationParsenode& v, void* /*visit_state*/)
                         v.get_qname()->get_prefix(),
                         v.get_qname()->get_localname(),
                         loc);
+  expandedQName = static_context::zorba_qname(expandedQName);
 
   zstring annotNS = expandedQName->getNamespace();
 

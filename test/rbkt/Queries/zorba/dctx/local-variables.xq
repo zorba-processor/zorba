@@ -1,4 +1,4 @@
-import module namespace dctx = "http://zorba.io/modules/dctx";
+import module namespace dctx = "https://zorba-processor.github.io/zorba/modules/dctx";
 
 variable $a := dctx:snapshot-id();
 variable $x1 := 0;

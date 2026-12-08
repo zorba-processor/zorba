@@ -60,7 +60,7 @@
 /**
  * This is our "external function parameter" name in the dynamic context.
  */
-#define ZORBA_FTP_CONNECTIONS "http://zorba.io/modules/ftp-client/connections"
+#define ZORBA_FTP_CONNECTIONS "https://zorba-processor.github.io/zorba/modules/ftp-client/connections"
 
 using namespace std;
 

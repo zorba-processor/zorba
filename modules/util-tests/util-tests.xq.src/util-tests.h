@@ -56,7 +56,7 @@ public:
   virtual void destroy();
 
   virtual zorba::String
-  getURI() const { return "http://zorba.io/modules/util-tests"; }
+  getURI() const { return "https://zorba-processor.github.io/zorba/modules/util-tests"; }
 
   virtual zorba::ExternalFunction*
   getExternalFunction(const zorba::String& aLocalname);

@@ -4,10 +4,10 @@ module namespace news-data = "http://www.news.org/data";
 
 import schema namespace news = "http://www.news.org/schemas" at "news-schema.xsd";
 
-import module namespace init = "http://zorba.io/modules/store/static/collections/ddl";
-import module namespace manip = "http://zorba.io/modules/store/static/collections/dml";
+import module namespace init = "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
+import module namespace manip = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare collection news-data:employees
   as schema-element(news:employee)*;

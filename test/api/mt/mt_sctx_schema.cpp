@@ -130,7 +130,7 @@ std::string introspection(std::string const& aNs)
 }
 
 const char MODULE_IMPORT[] =
-  "import module namespace sctx = 'http://zorba.io/modules/sctx';\n";
+  "import module namespace sctx = 'https://zorba-processor.github.io/zorba/modules/sctx';\n";
 
 } // namespace
 

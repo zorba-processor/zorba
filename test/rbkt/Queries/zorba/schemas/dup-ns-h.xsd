@@ -1,10 +1,10 @@
 <xs:schema
   xmlns:xs="http://www.w3.org/2001/XMLSchema"
-  xmlns:m="http://zorba.io/test/dup-ns/m"
-  targetNamespace="http://zorba.io/test/dup-ns/h"
+  xmlns:m="https://zorba-processor.github.io/zorba/test/dup-ns/m"
+  targetNamespace="https://zorba-processor.github.io/zorba/test/dup-ns/h"
   elementFormDefault="qualified">
 
-  <xs:import namespace="http://zorba.io/test/dup-ns/m" schemaLocation="dup-ns-m2.xsd"/>
+  <xs:import namespace="https://zorba-processor.github.io/zorba/test/dup-ns/m" schemaLocation="dup-ns-m2.xsd"/>
 
   <xs:element name="member" type="xs:string" substitutionGroup="m:head"/>
 

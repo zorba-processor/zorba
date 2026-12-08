@@ -18,7 +18,7 @@
  : @author Carlos Lopez
 :)
 
-import module namespace util = "http://zorba.io/diagnostic/util"
+import module namespace util = "https://zorba-processor.github.io/zorba/diagnostic/util"
   at "diagnostic_util.xq";
 
 declare function local:err-doc( $err as element(diagnostic),
@@ -92,9 +92,9 @@ declare function local:getNSURI( $namespace as xs:string )
   else if ( $namespace = "jerr" )
     then "http://jsoniq.org/errors"
   else if ( $namespace = "zerr" )
-    then "http://zorba.io/errors"
+    then "https://zorba-processor.github.io/zorba/errors"
   else if ( $namespace = "zwarn" )
-    then "http://zorba.io/warnings"
+    then "https://zorba-processor.github.io/zorba/warnings"
   else
     fn:error()
 };

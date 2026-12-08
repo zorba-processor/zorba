@@ -1,1 +1,1 @@
-Error: http://zorba.io/errors:ZAPI0006 
+Error: https://zorba-processor.github.io/zorba/errors:ZAPI0006 

@@ -1,1 +1,1 @@
-Error: http://zorba.io/errors:ZXQD0002
+Error: https://zorba-processor.github.io/zorba/errors:ZXQD0002

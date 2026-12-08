@@ -2,7 +2,7 @@ xquery version "3.0";
 
 module namespace vm = "http://zorba-tests.example.org/modules/ver";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.4.5";
 
 declare variable $vm:value as xs:string := "version 1";

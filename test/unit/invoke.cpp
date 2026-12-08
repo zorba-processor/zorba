@@ -164,12 +164,12 @@ invoke5(zorba::Zorba* z)
 
     std::ostringstream lProlog;
     lProlog
-      << "import module namespace r = 'http://zorba.io/modules/random';";
+      << "import module namespace r = 'https://zorba-processor.github.io/zorba/modules/random';";
     lSctx->loadProlog(lProlog.str(), lHints);
 
     ItemFactory* lFac = z->getItemFactory();
     Item lQName = lFac->createQName(
-        "http://zorba.io/modules/random",
+        "https://zorba-processor.github.io/zorba/modules/random",
         "random"); 
 
     std::vector<ItemSequence_t> lArgs;

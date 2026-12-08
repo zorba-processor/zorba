@@ -17,7 +17,7 @@
 (: Opens two XML files with external entities: docs/note.xml refers to an
  : entity file next to it, escape.xml to one outside the root. Prints one
  : string per file: the content, or the error code and message. :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 
 declare variable $root as xs:string external := $dir:root;
 

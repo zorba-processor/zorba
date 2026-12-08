@@ -2,7 +2,7 @@ import module namespace m = "http://www.example.com/general-index-probe-gaps" at
                              "general_index_probe_gaps.xqlib";
 
 import module namespace idml =
-  "http://zorba.io/modules/store/static/indexes/dml";
+  "https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml";
 
 m:create(xs:QName("m:em"),
          (<e id="1" v="b"/>, <e id="2"/>, <e id="3" v="a"/>, <e id="4"/>),

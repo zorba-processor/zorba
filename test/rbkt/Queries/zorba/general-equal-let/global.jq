@@ -2,7 +2,7 @@
    hashed from its second comparison on, with the result and the errors of
    the nested loop over the pairs (an error only for a probe that reaches a
    pair that cannot be compared before an equal item). :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 declare %an:nondeterministic function local:strings() { "a", "b", "c", "a" };

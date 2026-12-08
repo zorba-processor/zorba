@@ -11,7 +11,7 @@ import module namespace functx8 = "http://test.example.com/compile-time/lib/func
 import module namespace functx9 = "http://test.example.com/compile-time/lib/functx9"    at "functx9.xqlib";
 import module namespace functx10 = "http://test.example.com/compile-time/lib/functx10"  at "functx10.xqlib";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare function def:t ()
 {

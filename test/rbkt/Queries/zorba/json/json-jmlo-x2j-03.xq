@@ -1,4 +1,4 @@
-import module namespace jx = "http://zorba.io/modules/json-xml";
+import module namespace jx = "https://zorba-processor.github.io/zorba/modules/json-xml";
 
 let $xml :=
   <file dir="/tmp" name="foo" size="1234" modified="2006-12-31T23:59"/>

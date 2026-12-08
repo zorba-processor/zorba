@@ -347,26 +347,6 @@ bool signature::subtype(
   {
     xqtref_t builtinParamType = theTypes[i];
 
-    if (func == BUILTIN_FUNC(FN_ZORBA_XML_PARSE_2))
-    {
-      if (i == 2)
-      {
-        store::Item_t typeName;
-        GENV_ITEMFACTORY->createQName(typeName,
-                                      static_context::ZORBA_XML_FN_OPTIONS_NS,
-                                      "",
-                                      "options"),
-
-        builtinParamType = tm->
-        create_node_type(store::StoreConsts::elementNode,
-                         typeName,
-                         NULL,
-                         SequenceType::QUANT_QUESTION,
-                         false,
-                         false);
-      }
-    }
-
     if (!TypeOps::is_subtype(tm,
                              *builtinParamType,   // subtype
                              *s.theTypes[i].getp(), // supertype

@@ -1,9 +1,9 @@
-import module namespace u = "http://zorba.io/unique-index" at "undo4.xqlib";
+import module namespace u = "https://zorba-processor.github.io/zorba/unique-index" at "undo4.xqlib";
 
-import module namespace dml = "http://zorba.io/modules/store/static/collections/dml";
-import module namespace idml = "http://zorba.io/modules/store/static/indexes/dml";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
+import module namespace idml = "https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml";
 
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 u:create-db();

@@ -24,8 +24,8 @@ xquery version "3.0";
  : @project Zorba/XML and JSON Data Model/Node/Schema
  :
  :)
-module namespace schema = "http://zorba.io/modules/schema";
-declare namespace ver = "http://zorba.io/options/versioning";
+module namespace schema = "https://zorba-processor.github.io/zorba/modules/schema";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (:~

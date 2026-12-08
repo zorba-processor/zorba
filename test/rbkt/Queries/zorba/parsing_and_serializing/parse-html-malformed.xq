@@ -1,7 +1,7 @@
 (: x:parse-html recovers from malformed markup: no html/head/body, unclosed
    and misnested elements, stray end tags, unquoted and duplicate attributes,
    and a bare ampersand. :)
-import module namespace x = "http://zorba.io/modules/xml";
+import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
 
 let $doc := x:parse-html(
 '<div id=main class=a class=b><p>one<p>two</span></div>

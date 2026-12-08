@@ -14,8 +14,8 @@
  : limitations under the License.
 :)
 
-import module namespace ddl = "http://zorba.io/modules/store/dynamic/collections/ddl";
-declare namespace ann = "http://zorba.io/annotations";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %ann:sequential function local:foo() {
   ddl:create(xs:QName("hola"),(<a/>,<b/>));                  

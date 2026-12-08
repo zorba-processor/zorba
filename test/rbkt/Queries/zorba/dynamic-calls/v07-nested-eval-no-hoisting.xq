@@ -1,7 +1,7 @@
 (: As v03, with the counting query two evals deep: neither eval leaves the
    loop, so each count sees the nodes inserted so far. :)
-import module namespace r = "http://zorba.io/modules/reflection";
-declare namespace an = "http://zorba.io/annotations";
+import module namespace r = "https://zorba-processor.github.io/zorba/modules/reflection";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare variable $d := <a/>;
 declare %an:sequential function local:add() { insert node <b/> into $d; };
 declare function local:root() { $d };

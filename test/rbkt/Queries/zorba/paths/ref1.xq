@@ -1,4 +1,4 @@
-import module namespace zorba = "http://zorba.io/modules/reference";
+import module namespace zorba = "https://zorba-processor.github.io/zorba/modules/reference";
 
 declare variable $input-context external;
 

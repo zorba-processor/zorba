@@ -158,7 +158,7 @@ void test_external_function(Zorba* z)
   SecurityPolicy const p = SecurityPolicy::unrestricted().setTimeout(timeout);
 
   Outcome const o = run(z, p,
-    "import module namespace sleep = 'http://zorba.io/modules/sleep';\n"
+    "import module namespace sleep = 'https://zorba-processor.github.io/zorba/modules/sleep';\n"
     "declare variable $m external := 100000;\n"
     "sum(for $i in 1 to $m return (sleep:millis(500), 1))");
   std::cout << "  " << o << std::endl;

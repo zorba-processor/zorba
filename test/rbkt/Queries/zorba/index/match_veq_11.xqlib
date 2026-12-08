@@ -1,9 +1,9 @@
 module namespace ca = 'http://test.example.com/benchmark/lib/custacc';
 
 import module namespace db = 
-  "http://zorba.io/modules/store/static/collections/dml";
+  "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare collection ca:custaccs as node()*;
 

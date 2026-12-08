@@ -22,11 +22,11 @@ xquery version "3.0";
  : @author Gabriel Petrovay
  : @project Zorba/Debugger/Debugger
  :)
-module namespace dmh = "http://zorba.io/modules/dbgp-message-handler";
+module namespace dmh = "https://zorba-processor.github.io/zorba/modules/dbgp-message-handler";
 
-import module namespace base64 = "http://zorba.io/modules/base64";
+import module namespace base64 = "https://zorba-processor.github.io/zorba/modules/base64";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (:~

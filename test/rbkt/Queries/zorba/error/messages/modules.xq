@@ -3,7 +3,7 @@
   query that raises the error and checks its code and the text of its
   description. A case prints "ok", or the code and description it got.
 :)
-import module namespace zq = "http://zorba.io/modules/zorba-query";
+import module namespace zq = "https://zorba-processor.github.io/zorba/modules/zorba-query";
 
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
@@ -64,7 +64,7 @@ local:compile(
   "^The query compiled using zq:prepare-main-module raised an error at .* column \d+: ""xml"": reserved prefix cannot be declared$"),
 
 local:compile(
-  'import module namespace a = "http://zorba.io/modules/reflection";
-   import module namespace b = "http://zorba.io/modules/reflection"; 1',
+  'import module namespace a = "https://zorba-processor.github.io/zorba/modules/reflection";
+   import module namespace b = "https://zorba-processor.github.io/zorba/modules/reflection"; 1',
   "XQST0047",
-  "^The query compiled using zq:prepare-main-module raised an error at .* column \d+: ""http://zorba.io/modules/reflection"": module namespace imported more than once$")
+  "^The query compiled using zq:prepare-main-module raised an error at .* column \d+: ""https://zorba-processor.github.io/zorba/modules/reflection"": module namespace imported more than once$")

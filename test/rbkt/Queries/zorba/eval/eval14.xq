@@ -1,5 +1,5 @@
 
-import module namespace refl = "http://zorba.io/modules/reflection";
+import module namespace refl = "https://zorba-processor.github.io/zorba/modules/reflection";
 
 
 declare variable $doc :=

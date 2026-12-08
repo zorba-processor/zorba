@@ -1,6 +1,6 @@
-import module namespace refl = "http://zorba.io/modules/reflection";
+import module namespace refl = "https://zorba-processor.github.io/zorba/modules/reflection";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 
 declare variable $local:account  := ();

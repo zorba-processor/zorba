@@ -32,7 +32,7 @@ import module namespace fots-err =
   "http://www.zorba-xquery.com/fots-driver/errors" at "../errors.xq";
   
 declare namespace ann =
-  "http://zorba.io/annotations";
+  "https://zorba-processor.github.io/zorba/annotations";
 declare namespace fots =
   "http://www.w3.org/2010/09/qt-fots-catalog";
 

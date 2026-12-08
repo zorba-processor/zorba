@@ -1,6 +1,6 @@
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-           targetNamespace="http://zorba.io/test/revalidation-simple-content"
-           xmlns="http://zorba.io/test/revalidation-simple-content"
+           targetNamespace="https://zorba-processor.github.io/zorba/test/revalidation-simple-content"
+           xmlns="https://zorba-processor.github.io/zorba/test/revalidation-simple-content"
            elementFormDefault="qualified">
   <xs:simpleType name="small">
     <xs:restriction base="xs:integer">

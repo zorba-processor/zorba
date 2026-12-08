@@ -2,7 +2,7 @@ jsoniq version "1.0";
 (: Input: a CSV read. The empty value is null (csv:parse missing-value default),
    so the numeric filter drops it from the sum. :)
 import module namespace file = "http://expath.org/ns/file";
-import module namespace csv = "http://zorba.io/modules/json-csv";
+import module namespace csv = "https://zorba-processor.github.io/zorba/modules/json-csv";
 declare variable $rbktPath as string external;
 [
   for tumbling window $w in

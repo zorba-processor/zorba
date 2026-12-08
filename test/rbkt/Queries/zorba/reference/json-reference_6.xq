@@ -1,6 +1,6 @@
-import module namespace ddl = "http://zorba.io/modules/store/dynamic/collections/ddl";
-import module namespace dml = "http://zorba.io/modules/store/dynamic/collections/dml";
-import module namespace ref = "http://zorba.io/modules/reference";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml";
+import module namespace ref = "https://zorba-processor.github.io/zorba/modules/reference";
 
 (: The reference of a JSON collection root that dml:delete deleted does not
    resolve. :)

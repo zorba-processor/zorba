@@ -3,8 +3,8 @@
  : The members are the ones of the file as it was when parse-json began. :)
 import module namespace file = "http://expath.org/ns/file";
 import module namespace jn = "http://jsoniq.org/functions";
-import module namespace random = "http://zorba.io/modules/random";
-declare namespace an = "http://zorba.io/annotations";
+import module namespace random = "https://zorba-processor.github.io/zorba/modules/random";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare variable $p := concat("jsoniq-array-members-", random:uuid(), ".json");
 

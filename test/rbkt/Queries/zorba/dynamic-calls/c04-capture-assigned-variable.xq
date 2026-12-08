@@ -1,6 +1,6 @@
 (: An inline function captures a block variable that was assigned with :=
    before the function item was created. :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 variable $prefix;
 $prefix := "v";
 variable $h := function($i) { concat($prefix, $i) };

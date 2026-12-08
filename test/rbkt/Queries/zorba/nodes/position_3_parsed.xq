@@ -1,4 +1,4 @@
-import module namespace np = "http://zorba.io/modules/node-position";
+import module namespace np = "https://zorba-processor.github.io/zorba/modules/node-position";
 
 declare function local:test-types($s-info)
 {

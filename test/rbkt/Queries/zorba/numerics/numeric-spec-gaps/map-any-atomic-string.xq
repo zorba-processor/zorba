@@ -3,7 +3,7 @@
    any of the given key attributes can not be cast (or is not a subtype) of the
    corresponding key attribute specified when creating the map." xs:integer is a
    subtype of xs:anyAtomicType. :)
-import module namespace map = "http://zorba.io/modules/unordered-maps";
+import module namespace map = "https://zorba-processor.github.io/zorba/modules/unordered-maps";
 variable $r := ();
 map:create("msg-any-s", "anyAtomicType");
 map:insert("msg-any-s", 1, "one");

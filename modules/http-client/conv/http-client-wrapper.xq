@@ -21,7 +21,7 @@ xquery version "3.0";
  : <p>This module provides conversion functions between the 
  : XML Expath http-client request and response formats and the 
  : JSON http-client request and response formats used by the
- : <code>http://zorba.io/modules/http-client</code> module.   
+ : <code>https://zorba-processor.github.io/zorba/modules/http-client</code> module.   
  : </p>
  :
  : <p>This module is reserved for internal use by the 
@@ -34,18 +34,18 @@ xquery version "3.0";
  : @author Federico Cavalieri
  : @project Zorba/Input Output/HTTP Client
  :)
-module namespace http-wrapper = "http://zorba.io/modules/http-client-wrapper";
+module namespace http-wrapper = "https://zorba-processor.github.io/zorba/modules/http-client-wrapper";
 
 import module namespace error = "http://expath.org/ns/error";
-import module namespace json-http = "http://zorba.io/modules/http-client";
+import module namespace json-http = "https://zorba-processor.github.io/zorba/modules/http-client";
 import module namespace libjn = "http://jsoniq.org/function-library";
 
 import schema namespace http-schema = "http://expath.org/ns/http-client";
 
-declare namespace an = "http://zorba.io/annotations";
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 declare namespace ser  = "http://www.w3.org/2010/xslt-xquery-serialization";
 declare namespace jn = "http://jsoniq.org/functions";
 
@@ -206,7 +206,7 @@ declare %an:nondeterministic function http-wrapper:http-nondeterministic-request
  : Private function used internally by this module.
  :
  : This function accepts a JSON HTTP module response, as
- : used by the http://zorba.io/modules/http-client module 
+ : used by the https://zorba-processor.github.io/zorba/modules/http-client module 
  : and returns its EXPath XML representation.
  :
  : @param $response a JSON response representation.
@@ -235,7 +235,7 @@ declare %private function http-wrapper:xml-response($response as object(), $over
  : Private function used internally by this module.
  :
  : This function accepts a JSON HTTP module response, as
- : used by the http://zorba.io/modules/http-client module 
+ : used by the https://zorba-processor.github.io/zorba/modules/http-client module 
  : and returns its EXPath XML representation.
  : 
  : If the body media-type indicates that the response body 
@@ -272,7 +272,7 @@ declare %private function http-wrapper:get-bodies($bodies as object()*, $overrid
  : Private function used internally by this module.
  :
  : This function accepts the headers portion of a JSON HTTP module 
- : response, as used by the http://zorba.io/modules/http-client module 
+ : response, as used by the https://zorba-processor.github.io/zorba/modules/http-client module 
  : and returns its EXPath XML representation.
  :
  : @param $headers JSON representation of an headers set.
@@ -297,7 +297,7 @@ declare %private function http-wrapper:xml-headers($headers as object()?) as ele
  : Private function used internally by this module.
  :
  : This function accepts the body portion of a JSON HTTP module 
- : response, as used by the http://zorba.io/modules/http-client module 
+ : response, as used by the https://zorba-processor.github.io/zorba/modules/http-client module 
  : and returns its EXPath XML representation.
  :
  : @param $body JSON representation of a body.
@@ -318,7 +318,7 @@ declare %private function http-wrapper:xml-body($body as object()?) as element()
  : Private function used internally by this module.
  :
  : This function accepts the multipart portion of a JSON HTTP module 
- : response, as used by the http://zorba.io/modules/http-client module 
+ : response, as used by the https://zorba-processor.github.io/zorba/modules/http-client module 
  : and returns its EXPath XML representation.
  :
  : @param $multipart JSON representation of a multipart.
@@ -353,7 +353,7 @@ declare %private function http-wrapper:xml-multipart($multipart as object()?) as
  : Private function used internally by this module.
  :
  : This function accepts an XML EXPath HTTP request and returns its 
- : JSON representation, as used by the http://zorba.io/modules/http-client
+ : JSON representation, as used by the https://zorba-processor.github.io/zorba/modules/http-client
  : module. 
  :
  : @param $request XML EXPath HTTP request.
@@ -406,7 +406,7 @@ declare %private function http-wrapper:json-request($request as element()?, $hre
  :
  : This function accepts an XML EXPath HTTP request and returns the  
  : JSON representation of its authentication options, as used by the 
- : http://zorba.io/modules/http-client module. 
+ : https://zorba-processor.github.io/zorba/modules/http-client module. 
  :
  : @param $request XML EXPath HTTP request.
  : @return JSON HTTP request authentication representation.
@@ -432,7 +432,7 @@ declare %private function http-wrapper:json-authentication($request as element()
  :
  : This function accepts an XML EXPath HTTP request and returns the  
  : JSON representation of its options, as used by the 
- : http://zorba.io/modules/http-client module. 
+ : https://zorba-processor.github.io/zorba/modules/http-client module. 
  :
  : @param $request XML EXPath HTTP request.
  : @return JSON HTTP request options representation.
@@ -477,7 +477,7 @@ declare %private function http-wrapper:json-options($request as element()) as ob
  :
  : This function accepts a sequence of headers in the XML EXPath HTTP request
  : format and returns their JSON representation, as used by the 
- : http://zorba.io/modules/http-client module. 
+ : https://zorba-processor.github.io/zorba/modules/http-client module. 
  :
  : @param $headers XML EXPath HTTP headers.
  : @return JSON HTTP request headers representation.
@@ -503,7 +503,7 @@ declare %private function http-wrapper:json-headers($headers as element()*) as o
  :
  : This function accept a body element in the XML EXPath HTTP request
  : format and returns its JSON representation, as used by the 
- : http://zorba.io/modules/http-client module. 
+ : https://zorba-processor.github.io/zorba/modules/http-client module. 
  :
  : @param $body XML EXPath HTTP body element.
  : @param $content body content.
@@ -604,7 +604,7 @@ declare %private function http-wrapper:default-serialization-parameters($body as
  :
  : This function accept a multipart element in the XML EXPath HTTP request
  : format and returns its JSON representation, as used by the 
- : http://zorba.io/modules/http-client module. 
+ : https://zorba-processor.github.io/zorba/modules/http-client module. 
  :
  : @param $multipart XML EXPath HTTP multipart  element.
  : @param $bodies multipart bodies content.
@@ -650,7 +650,7 @@ declare %private function http-wrapper:json-multipart($multipart as element()?, 
  :
  : This function accept a part headers, body and content  in the XML 
  : EXPath HTTP request format and returns its JSON representation, as 
- : used by the http://zorba.io/modules/http-client module. 
+ : used by the https://zorba-processor.github.io/zorba/modules/http-client module. 
  :
  : @param $headers XML EXPath HTTP header elements.
  : @param $body XML EXPath HTTP body element.

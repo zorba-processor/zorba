@@ -3,7 +3,7 @@
   checks its code and the text of its description. A case prints "ok", or
   the code and description it got.
 :)
-import module namespace fetch = "http://zorba.io/modules/fetch";
+import module namespace fetch = "https://zorba-processor.github.io/zorba/modules/fetch";
 
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 

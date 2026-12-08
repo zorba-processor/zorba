@@ -1,1 +1,1 @@
-fn:contains ( "abcdefghi", "def", "http://zorba.io/collations/IDENTICAL/en/US")
+fn:contains ( "abcdefghi", "def", "https://zorba-processor.github.io/zorba/collations/IDENTICAL/en/US")

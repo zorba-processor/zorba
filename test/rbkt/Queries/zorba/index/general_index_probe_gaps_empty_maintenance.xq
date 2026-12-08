@@ -2,13 +2,13 @@ import module namespace m = "http://www.example.com/general-index-probe-gaps" at
                              "general_index_probe_gaps.xqlib";
 
 import module namespace ddl =
-  "http://zorba.io/modules/store/static/collections/ddl";
+  "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
 
 import module namespace dml =
-  "http://zorba.io/modules/store/static/collections/dml";
+  "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
 import module namespace iddl =
-  "http://zorba.io/modules/store/static/indexes/ddl";
+  "https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl";
 
 (: An automatic index keeps the nodes whose key is the empty sequence up to
    date, so a range probe without bounds selects every domain node. :)

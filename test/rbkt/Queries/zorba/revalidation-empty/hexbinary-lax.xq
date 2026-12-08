@@ -1,4 +1,4 @@
-import schema namespace t = "http://zorba.io/test/revalidation-empty" at "empty.xsd";
+import schema namespace t = "https://zorba-processor.github.io/zorba/test/revalidation-empty" at "empty.xsd";
 declare revalidation lax;
 
 (: Revalidation after deleting the text of an xs:hexBinary element gives it the typed value validation gives an empty one :)

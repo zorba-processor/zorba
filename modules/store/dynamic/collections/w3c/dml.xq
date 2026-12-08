@@ -30,24 +30,24 @@ xquery version "3.0";
  : and other data-structures.
  :
  : @see <a href="../zorba/data_lifecycle.html">Data Lifecycle</a>
- : @see http://zorba.io/modules/store/dynamic/collections/w3c/ddl
- : @see http://zorba.io/modules/store/dynamic/collections/ddl
- : @see http://zorba.io/modules/store/dynamic/collections/dml
- : @see http://zorba.io/errors
+ : @see https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/ddl
+ : @see https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl
+ : @see https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml
+ : @see https://zorba-processor.github.io/zorba/errors
  :
  : @author Matthias Brantner, David Graf, Till Westmann, Markos Zaharioudakis
  : @project Zorba/Data Store/Collections/W3C Data Manipulation
  :)
-module namespace dml = "http://zorba.io/modules/store/dynamic/collections/w3c/dml";
+module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/dml";
 
-import module namespace ddl = "http://zorba.io/modules/store/dynamic/collections/w3c/ddl";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/ddl";
 
-import module namespace qdml = "http://zorba.io/modules/store/dynamic/collections/dml";
+import module namespace qdml = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml";
 
-declare namespace zerr = "http://zorba.io/errors";
-declare namespace an = "http://zorba.io/annotations";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "2.0";
 
 (:===========================================================================:)

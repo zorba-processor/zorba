@@ -56,8 +56,8 @@ const char MODULE_URL[] = "http://zorba-api.test/index-maintenance/store.xqlib";
 const char MODULE_SRC[] =
   "module namespace t = 'urn:zorba:test:index-maintenance';\n"
   "import module namespace dml =\n"
-  "  'http://zorba.io/modules/store/static/collections/dml';\n"
-  "declare namespace ann = 'http://zorba.io/annotations';\n"
+  "  'https://zorba-processor.github.io/zorba/modules/store/static/collections/dml';\n"
+  "declare namespace ann = 'https://zorba-processor.github.io/zorba/annotations';\n"
   "declare collection t:items as node()*;\n"
   "declare %ann:value-equality %ann:automatic index t:by-group\n"
   "  on nodes dml:collection(xs:QName('t:items'))\n"
@@ -67,13 +67,13 @@ const char PROLOG[] =
   "import module namespace t = 'urn:zorba:test:index-maintenance'\n"
   "  at 'http://zorba-api.test/index-maintenance/store.xqlib';\n"
   "import module namespace ddl =\n"
-  "  'http://zorba.io/modules/store/static/collections/ddl';\n"
+  "  'https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl';\n"
   "import module namespace dml =\n"
-  "  'http://zorba.io/modules/store/static/collections/dml';\n"
+  "  'https://zorba-processor.github.io/zorba/modules/store/static/collections/dml';\n"
   "import module namespace iddl =\n"
-  "  'http://zorba.io/modules/store/static/indexes/ddl';\n"
+  "  'https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl';\n"
   "import module namespace idml =\n"
-  "  'http://zorba.io/modules/store/static/indexes/dml';\n";
+  "  'https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml';\n";
 
 // Items in group 1 through the index and through the collection, and the
 // number of items in the collection.

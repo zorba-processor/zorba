@@ -188,7 +188,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_ddl_create,
-        (createQName("http://zorba.io/modules/store/static/collections/ddl","","create"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl","","create"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
         FunctionConsts::ZORBA_STORE_STATIC_COLLECTIONS_DDL_CREATE_1);
@@ -200,7 +200,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_ddl_create,
-        (createQName("http://zorba.io/modules/store/static/collections/ddl","","create"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl","","create"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
@@ -213,7 +213,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_ddl_create,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/ddl","","create"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl","","create"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
         FunctionConsts::ZORBA_STORE_DYNAMIC_COLLECTIONS_DDL_CREATE_1);
@@ -225,7 +225,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_ddl_create,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/ddl","","create"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl","","create"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
@@ -238,7 +238,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_ddl_delete,
-        (createQName("http://zorba.io/modules/store/static/collections/ddl","","delete"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl","","delete"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
         FunctionConsts::ZORBA_STORE_STATIC_COLLECTIONS_DDL_DELETE_1);
@@ -250,7 +250,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_ddl_delete,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/ddl","","delete"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl","","delete"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
         FunctionConsts::ZORBA_STORE_DYNAMIC_COLLECTIONS_DDL_DELETE_1);
@@ -262,7 +262,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_ddl_is_available_collection,
-        (createQName("http://zorba.io/modules/store/static/collections/ddl","","is-available-collection"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl","","is-available-collection"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.BOOLEAN_TYPE_ONE),
         FunctionConsts::ZORBA_STORE_STATIC_COLLECTIONS_DDL_IS_AVAILABLE_COLLECTION_1);
@@ -274,7 +274,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_ddl_is_available_collection,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/ddl","","is-available-collection"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl","","is-available-collection"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.BOOLEAN_TYPE_ONE),
         FunctionConsts::ZORBA_STORE_DYNAMIC_COLLECTIONS_DDL_IS_AVAILABLE_COLLECTION_1);
@@ -286,7 +286,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_ddl_available_collections,
-        (createQName("http://zorba.io/modules/store/static/collections/ddl","","available-collections"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl","","available-collections"), 
         GENV_TYPESYSTEM.QNAME_TYPE_STAR),
         FunctionConsts::ZORBA_STORE_STATIC_COLLECTIONS_DDL_AVAILABLE_COLLECTIONS_0);
 
@@ -297,7 +297,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_ddl_available_collections,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/ddl","","available-collections"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl","","available-collections"), 
         GENV_TYPESYSTEM.QNAME_TYPE_STAR),
         FunctionConsts::ZORBA_STORE_DYNAMIC_COLLECTIONS_DDL_AVAILABLE_COLLECTIONS_0);
 
@@ -331,7 +331,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_collection,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","collection"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","collection"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR),
         FunctionConsts::ZORBA_STORE_STATIC_COLLECTIONS_DML_COLLECTION_1);
@@ -343,7 +343,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_collection,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","collection"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","collection"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.INTEGER_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR),
@@ -356,7 +356,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_collection,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","collection"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","collection"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.ANY_URI_TYPE_ONE, 
         GENV_TYPESYSTEM.INTEGER_TYPE_ONE, 
@@ -370,7 +370,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_collection,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","collection"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","collection"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR),
         FunctionConsts::ZORBA_STORE_DYNAMIC_COLLECTIONS_DML_COLLECTION_1);
@@ -382,7 +382,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_collection,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","collection"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","collection"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.INTEGER_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR),
@@ -395,7 +395,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_collection,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","collection"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","collection"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.ANY_URI_TYPE_ONE, 
         GENV_TYPESYSTEM.INTEGER_TYPE_ONE, 
@@ -409,7 +409,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_collection_name,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","collection-name"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","collection-name"), 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE),
         FunctionConsts::ZORBA_STORE_STATIC_COLLECTIONS_DML_COLLECTION_NAME_1);
@@ -421,7 +421,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_collection_name,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","collection-name"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","collection-name"), 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE),
         FunctionConsts::ZORBA_STORE_DYNAMIC_COLLECTIONS_DML_COLLECTION_NAME_1);
@@ -433,7 +433,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_index_of,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","index-of"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","index-of"), 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.INTEGER_TYPE_ONE),
         FunctionConsts::ZORBA_STORE_STATIC_COLLECTIONS_DML_INDEX_OF_1);
@@ -445,7 +445,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_index_of,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","index-of"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","index-of"), 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.INTEGER_TYPE_ONE),
         FunctionConsts::ZORBA_STORE_DYNAMIC_COLLECTIONS_DML_INDEX_OF_1);
@@ -457,7 +457,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_apply_insert,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","apply-insert"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","apply-insert"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR),
@@ -470,7 +470,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_insert_after,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","insert-after"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","insert-after"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
@@ -484,7 +484,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_insert_after,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","insert-after"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","insert-after"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
@@ -498,7 +498,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_insert_before,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","insert-before"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","insert-before"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
@@ -512,7 +512,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_insert_before,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","insert-before"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","insert-before"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
@@ -526,7 +526,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_insert_first,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","insert-first"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","insert-first"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
@@ -539,7 +539,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_insert_first,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","insert-first"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","insert-first"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
@@ -552,7 +552,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_insert_last,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","insert-last"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","insert-last"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
@@ -565,7 +565,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_insert_last,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","insert-last"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","insert-last"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
@@ -578,7 +578,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_apply_insert_first,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","apply-insert-first"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","apply-insert-first"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR),
@@ -591,7 +591,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_apply_insert_first,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","apply-insert-first"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","apply-insert-first"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR),
@@ -604,7 +604,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_apply_insert_last,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","apply-insert-last"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","apply-insert-last"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR),
@@ -617,7 +617,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_apply_insert_last,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","apply-insert-last"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","apply-insert-last"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR),
@@ -630,7 +630,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_apply_insert_before,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","apply-insert-before"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","apply-insert-before"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
@@ -644,7 +644,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_apply_insert_before,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","apply-insert-before"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","apply-insert-before"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
@@ -658,7 +658,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_apply_insert_after,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","apply-insert-after"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","apply-insert-after"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
@@ -672,7 +672,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_apply_insert_after,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","apply-insert-after"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","apply-insert-after"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
@@ -686,7 +686,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_delete,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","delete"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","delete"), 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
         FunctionConsts::ZORBA_STORE_STATIC_COLLECTIONS_DML_DELETE_1);
@@ -698,7 +698,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_delete,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","delete"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","delete"), 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
         FunctionConsts::ZORBA_STORE_DYNAMIC_COLLECTIONS_DML_DELETE_1);
@@ -710,7 +710,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_delete_first,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","delete-first"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","delete-first"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
         FunctionConsts::ZORBA_STORE_STATIC_COLLECTIONS_DML_DELETE_FIRST_1);
@@ -722,7 +722,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_delete_first,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","delete-first"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","delete-first"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.INTEGER_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
@@ -735,7 +735,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_delete_first,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","delete-first"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","delete-first"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
         FunctionConsts::ZORBA_STORE_DYNAMIC_COLLECTIONS_DML_DELETE_FIRST_1);
@@ -747,7 +747,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_delete_first,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","delete-first"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","delete-first"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.INTEGER_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
@@ -760,7 +760,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_delete_last,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","delete-last"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","delete-last"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
         FunctionConsts::ZORBA_STORE_STATIC_COLLECTIONS_DML_DELETE_LAST_1);
@@ -772,7 +772,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_delete_last,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","delete-last"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","delete-last"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.INTEGER_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
@@ -785,7 +785,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_delete_last,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","delete-last"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","delete-last"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
         FunctionConsts::ZORBA_STORE_DYNAMIC_COLLECTIONS_DML_DELETE_LAST_1);
@@ -797,7 +797,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_delete_last,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","delete-last"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","delete-last"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.INTEGER_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
@@ -810,7 +810,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_edit,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","edit"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","edit"), 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
@@ -823,7 +823,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_edit,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","edit"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","edit"), 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
@@ -836,7 +836,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_insert,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","insert"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","insert"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.STRUCTURED_ITEM_TYPE_STAR, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
@@ -849,7 +849,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_truncate,
-        (createQName("http://zorba.io/modules/store/static/collections/dml","","truncate"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/dml","","truncate"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
         FunctionConsts::ZORBA_STORE_STATIC_COLLECTIONS_DML_TRUNCATE_1);
@@ -861,7 +861,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_dml_truncate,
-        (createQName("http://zorba.io/modules/store/dynamic/collections/dml","","truncate"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml","","truncate"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
         FunctionConsts::ZORBA_STORE_DYNAMIC_COLLECTIONS_DML_TRUNCATE_1);
@@ -873,7 +873,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_indexes_static_ddl_is_available_index,
-        (createQName("http://zorba.io/modules/store/static/indexes/ddl","","is-available-index"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl","","is-available-index"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.BOOLEAN_TYPE_ONE),
         FunctionConsts::ZORBA_STORE_INDEXES_STATIC_DDL_IS_AVAILABLE_INDEX_1);
@@ -885,7 +885,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_indexes_static_ddl_available_indexes,
-        (createQName("http://zorba.io/modules/store/static/indexes/ddl","","available-indexes"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl","","available-indexes"), 
         GENV_TYPESYSTEM.QNAME_TYPE_STAR),
         FunctionConsts::ZORBA_STORE_INDEXES_STATIC_DDL_AVAILABLE_INDEXES_0);
 
@@ -896,7 +896,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_integrity_constraints_ddl_is_activated_integrity_constraint,
-        (createQName("http://zorba.io/modules/store/static/integrity-constraints/ddl","","is-activated-integrity-constraint"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/ddl","","is-activated-integrity-constraint"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.BOOLEAN_TYPE_ONE),
         FunctionConsts::ZORBA_STORE_STATIC_INTEGRITY_CONSTRAINTS_DDL_IS_ACTIVATED_INTEGRITY_CONSTRAINT_1);
@@ -908,7 +908,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_integrity_constraints_ddl_activated_integrity_constraints,
-        (createQName("http://zorba.io/modules/store/static/integrity-constraints/ddl","","activated-integrity-constraints"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/ddl","","activated-integrity-constraints"), 
         GENV_TYPESYSTEM.QNAME_TYPE_STAR),
         FunctionConsts::ZORBA_STORE_STATIC_INTEGRITY_CONSTRAINTS_DDL_ACTIVATED_INTEGRITY_CONSTRAINTS_0);
 
@@ -919,7 +919,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_ddl_is_declared_collection,
-        (createQName("http://zorba.io/modules/store/static/collections/ddl","","is-declared-collection"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl","","is-declared-collection"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.BOOLEAN_TYPE_ONE),
         FunctionConsts::ZORBA_STORE_STATIC_COLLECTIONS_DDL_IS_DECLARED_COLLECTION_1);
@@ -931,7 +931,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_collections_ddl_declared_collections,
-        (createQName("http://zorba.io/modules/store/static/collections/ddl","","declared-collections"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl","","declared-collections"), 
         GENV_TYPESYSTEM.QNAME_TYPE_STAR),
         FunctionConsts::ZORBA_STORE_STATIC_COLLECTIONS_DDL_DECLARED_COLLECTIONS_0);
 
@@ -942,7 +942,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_indexes_static_ddl_is_declared_index,
-        (createQName("http://zorba.io/modules/store/static/indexes/ddl","","is-declared-index"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl","","is-declared-index"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.BOOLEAN_TYPE_ONE),
         FunctionConsts::ZORBA_STORE_INDEXES_STATIC_DDL_IS_DECLARED_INDEX_1);
@@ -954,7 +954,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_indexes_static_ddl_declared_indexes,
-        (createQName("http://zorba.io/modules/store/static/indexes/ddl","","declared-indexes"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl","","declared-indexes"), 
         GENV_TYPESYSTEM.QNAME_TYPE_STAR),
         FunctionConsts::ZORBA_STORE_INDEXES_STATIC_DDL_DECLARED_INDEXES_0);
 
@@ -965,7 +965,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_integrity_constraints_ddl_is_declared_integrity_constraint,
-        (createQName("http://zorba.io/modules/store/static/integrity-constraints/ddl","","is-declared-integrity-constraint"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/ddl","","is-declared-integrity-constraint"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.BOOLEAN_TYPE_ONE),
         FunctionConsts::ZORBA_STORE_STATIC_INTEGRITY_CONSTRAINTS_DDL_IS_DECLARED_INTEGRITY_CONSTRAINT_1);
@@ -977,7 +977,7 @@ void populate_context_collections(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_integrity_constraints_ddl_declared_integrity_constraints,
-        (createQName("http://zorba.io/modules/store/static/integrity-constraints/ddl","","declared-integrity-constraints"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/ddl","","declared-integrity-constraints"), 
         GENV_TYPESYSTEM.QNAME_TYPE_STAR),
         FunctionConsts::ZORBA_STORE_STATIC_INTEGRITY_CONSTRAINTS_DDL_DECLARED_INTEGRITY_CONSTRAINTS_0);
 

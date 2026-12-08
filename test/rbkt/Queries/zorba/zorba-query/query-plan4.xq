@@ -1,9 +1,9 @@
-import module namespace zq = 'http://zorba.io/modules/zorba-query';
+import module namespace zq = 'https://zorba-processor.github.io/zorba/modules/zorba-query';
 
-declare namespace resolver = 'http://zorba.io/modules/zorba-query/url-resolver';
-declare namespace mapper = 'http://zorba.io/modules/zorba-query/uri-mapper';
-declare namespace op = "http://zorba.io/options/features";
-declare namespace f = "http://zorba.io/features";
+declare namespace resolver = 'https://zorba-processor.github.io/zorba/modules/zorba-query/url-resolver';
+declare namespace mapper = 'https://zorba-processor.github.io/zorba/modules/zorba-query/uri-mapper';
+declare namespace op = "https://zorba-processor.github.io/zorba/options/features";
+declare namespace f = "https://zorba-processor.github.io/zorba/features";
 
 declare function resolver:url-resolver($namespace as xs:string, $entity as xs:string) {
   if($namespace = 'http://foo')

@@ -30,9 +30,9 @@ xquery version "1.0";
  :
  : @project Zorba/XML and JSON Data Model/Node/Node Position
  :)
-module namespace np = "http://zorba.io/modules/node-position";
+module namespace np = "https://zorba-processor.github.io/zorba/modules/node-position";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "2.0";
 
 (:~

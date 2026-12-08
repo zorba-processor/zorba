@@ -1,6 +1,6 @@
-import module namespace idd = "http://zorba.io/reference" at "reference.xqlib";
-import module namespace id = "http://zorba.io/modules/reference";
-import module namespace doc = "http://zorba.io/modules/store/documents";
+import module namespace idd = "https://zorba-processor.github.io/zorba/reference" at "reference.xqlib";
+import module namespace id = "https://zorba-processor.github.io/zorba/modules/reference";
+import module namespace doc = "https://zorba-processor.github.io/zorba/modules/store/documents";
 
 variable $node:=<root>global</root>;
 

@@ -42,7 +42,7 @@ static void disable_http_resolution(Zorba* aZorba, StaticContext_t const& aConte
 {
   aContext->declareOption(
       aZorba->getItemFactory()->createQName(
-          "http://zorba.io/options/features", "disable"),
+          "https://zorba-processor.github.io/zorba/options/features", "disable"),
       "http-uri-resolution");
 }
 
@@ -104,7 +104,7 @@ class DenyAccessURIMapper : public URIMapper
   {
     // Deny access to an URI that would otherwise work
     if(aUri == "http://zorba-tests.example.org/tutorial/helloworld.xsd" ||
-       aUri == "http://zorba.io/modules/fetch" ||
+       aUri == "https://zorba-processor.github.io/zorba/modules/fetch" ||
        aUri == "http://expath.org/ns/file") {
       oUris.push_back(URIMapper::DENY_ACCESS);
     }
@@ -296,7 +296,7 @@ bool test_deny_internal_module_access(Zorba* aZorba)
   try {
     XQuery_t lQuery = aZorba->compileQuery
       ("import module namespace fetch = "
-        "'http://zorba.io/modules/fetch'; "
+        "'https://zorba-processor.github.io/zorba/modules/fetch'; "
         "1 + 1", lContext);
     std::cout << lQuery << std::endl;
   } catch (ZorbaException& e) {

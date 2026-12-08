@@ -1,9 +1,9 @@
 module namespace db28 = "http://zorba-tests.example.org/collections";
 
 import module namespace db = 
-  "http://zorba.io/modules/store/static/collections/dml";
+  "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare collection db28:answers as object()*;
 

@@ -1,1 +1,1 @@
-Error: http://zorba.io/modules/http-client:HTTP
+Error: https://zorba-processor.github.io/zorba/modules/http-client:HTTP

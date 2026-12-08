@@ -27,13 +27,13 @@ xquery version "3.0";
  :
  :)
 
-module namespace reflection = "http://zorba.io/modules/reflection";
+module namespace reflection = "https://zorba-processor.github.io/zorba/modules/reflection";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (:~

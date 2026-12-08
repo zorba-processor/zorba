@@ -3,7 +3,7 @@
    the type of the other side, which can fail), a default collation that is
    not the codepoint one, a LET var bound again in an outer loop, a position
    of the var, and != . :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 declare %an:nondeterministic function local:doc()

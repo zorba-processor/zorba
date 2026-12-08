@@ -20,7 +20,7 @@ IF (ZORBA_HAVE_CURL)
     INCLUDE_DIRECTORIES("${ZorbaUtilCurlModule_INCLUDE_DIRS}")
     
     DECLARE_ZORBA_MODULE( FILE ftp-client.xq VERSION 1.0
-      URI "http://zorba.io/modules/ftp-client"
+      URI "https://zorba-processor.github.io/zorba/modules/ftp-client"
       LINK_LIBRARIES ${CURL_LIBRARIES} ${ZorbaUtilCurlModule_LIBS})
   ENDIF (ZorbaUtilCurlModule_FOUND)
 ENDIF (ZORBA_HAVE_CURL)

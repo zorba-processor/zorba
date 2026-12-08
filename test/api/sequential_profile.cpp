@@ -34,10 +34,10 @@ int theFailures = 0;
 
 const char* const theProlog =
   "import module namespace ddl =\n"
-  "  \"http://zorba.io/modules/store/dynamic/collections/ddl\";\n"
+  "  \"https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl\";\n"
   "import module namespace dml =\n"
-  "  \"http://zorba.io/modules/store/dynamic/collections/dml\";\n"
-  "declare namespace an = \"http://zorba.io/annotations\";\n"
+  "  \"https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml\";\n"
+  "declare namespace an = \"https://zorba-processor.github.io/zorba/annotations\";\n"
   "declare namespace err = \"http://www.w3.org/2005/xqt-errors\";\n";
 
 // ddl:delete after a sequential function bound a node of the collection to a

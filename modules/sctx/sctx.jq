@@ -25,9 +25,9 @@ jsoniq version "1.0";
  : @author Nicolae Brinza
  : @project Zorba/Introspection/Static Context
  :)
-module namespace sctx = "http://zorba.io/modules/sctx";
+module namespace sctx = "https://zorba-processor.github.io/zorba/modules/sctx";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (:~

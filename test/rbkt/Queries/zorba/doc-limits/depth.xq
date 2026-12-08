@@ -3,8 +3,8 @@
    deep, exceeds an implementation limit (err:XPDY0130), whose message names
    the limit, with the document and where in it the limit was exceeded. Each
    start tag ends on the next line. :)
-declare namespace op = "http://zorba.io/options/features";
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace op = "https://zorba-processor.github.io/zorba/options/features";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 declare option op:enable "dtd";

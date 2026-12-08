@@ -127,7 +127,7 @@ void check_through_external_function(Zorba* z)
 
   XQuery_t b = z->compileQuery(
     std::string("declare namespace i = \"") + theModuleUri + "\";\n"
-    "declare namespace an = \"http://zorba.io/annotations\";\n"
+    "declare namespace an = \"https://zorba-processor.github.io/zorba/annotations\";\n"
     "declare %an:nondeterministic function i:items() external;\n"
     "i:items()", sctx);
   Iterator_t it = b->iterator();

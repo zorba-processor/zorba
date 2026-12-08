@@ -1,4 +1,4 @@
-import schema namespace t = "http://zorba.io/test/empty-typed-value" at "empty.xsd";
+import schema namespace t = "https://zorba-processor.github.io/zorba/test/empty-typed-value" at "empty.xsd";
 declare revalidation lax;
 
 (: After an update deletes their text, revalidated elements have the typed

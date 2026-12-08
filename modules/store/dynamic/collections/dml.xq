@@ -21,22 +21,22 @@ xquery version "3.0";
  : and retrieve the items contained in a particular collection.
  : <p/>
  : Please refer to our documentation for
- : <a href="http://zorba.io/documentation/latest/zorba/architecture/data_lifecycle">more information</a>
+ : <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/data_lifecycle">more information</a>
  : about the lifecycle management and the manipulation of such collections.
  : 
- : @see <a href="http://zorba.io/documentation/latest/zorba/architecture/data_lifecycle">Data Lifecycle</a>
- : @see http://zorba.io/modules/zorba.io/modules/store/dynamic/collections/ddl
- : @see http://zorba.io/modules/zorba.io/errors
+ : @see <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/data_lifecycle">Data Lifecycle</a>
+ : @see https://zorba-processor.github.io/zorba/modules/zorba.io/modules/store/dynamic/collections/ddl
+ : @see https://zorba-processor.github.io/zorba/modules/zorba.io/errors
  :
  : @author Matthias Brantner, David Graf, Till Westmann, Markos Zaharioudakis
  : @project Zorba/Data Store/Collections/Dynamic Data Manipulation
  :)
-module namespace dml = "http://zorba.io/modules/store/dynamic/collections/dml";
+module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml";
 
-declare namespace zerr = "http://zorba.io/errors";
-declare namespace an = "http://zorba.io/annotations";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "2.0";
 
 (:===========================================================================:)

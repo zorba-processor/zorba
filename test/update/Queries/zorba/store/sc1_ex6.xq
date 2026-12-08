@@ -1,4 +1,4 @@
-import module namespace cdml = "http://zorba.io/modules/store/static/collections/dml";
+import module namespace cdml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
 import schema namespace kml = "http://earth.google.com/kml/2.1" at "kml21.xsd";
 

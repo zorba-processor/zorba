@@ -3,14 +3,14 @@
   the error message contains the "missing semicolon?" hint
 :)
 
-import module namespace refl = "http://zorba.io/modules/reflection";
+import module namespace refl = "https://zorba-processor.github.io/zorba/modules/reflection";
 declare namespace err="http://www.w3.org/2005/xqt-errors";
 
 try 
 {
 
 refl:eval(
-'declare namespace an = "http://zorba.io/annotations";
+'declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %an:sequential function local:func($a, $b) {
   if ($a) then {

@@ -1,5 +1,5 @@
 jsoniq version "1.0";
-import module namespace http = "http://zorba.io/modules/http-client";
+import module namespace http = "https://zorba-processor.github.io/zorba/modules/http-client";
 declare namespace err= "http://www.w3.org/2005/xqt-errors";
 
 variable $res;

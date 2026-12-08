@@ -1,10 +1,10 @@
-import module namespace b = "http://zorba.io/bench/index-probe" at "index_probe.xqlib";
+import module namespace b = "https://zorba-processor.github.io/zorba/bench/index-probe" at "index_probe.xqlib";
 
 import module namespace ddl =
-  "http://zorba.io/modules/store/static/collections/ddl";
+  "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
 
 import module namespace iddl =
-  "http://zorba.io/modules/store/static/indexes/ddl";
+  "https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl";
 
 declare variable $n as xs:integer external := 10000;
 declare variable $calls as xs:integer external := 200000;

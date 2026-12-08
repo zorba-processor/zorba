@@ -7,7 +7,7 @@ jsoniq version "1.0";
  : those of -O0, where every value is built.  The uses that get values whole
  : follow. :)
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare variable $options := { "jsoniq-multiple-top-level-items" : true };
 declare variable $log :=
   "{\"s\":\"a\",\"r\":\"/x\",\"t\":1,\"h\":{\"st\":500,\"d\":1.5,\"m\":\"GET\"},\"u\":{\"id\":1}}\n" ||

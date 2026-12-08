@@ -50,7 +50,7 @@ std::string document(unsigned aRound)
 // dereferencing the reference gives the node back, one line per node, in
 // document order whichever order the ids were asked in.
 const char* const QUERY =
-  "import module namespace ref = 'http://zorba.io/modules/reference';\n"
+  "import module namespace ref = 'https://zorba-processor.github.io/zorba/modules/reference';\n"
   "declare variable $d external;\n"
   "declare variable $reverse external;\n"
   "let $nodes := ($d, $d//node(), $d//@*)\n"

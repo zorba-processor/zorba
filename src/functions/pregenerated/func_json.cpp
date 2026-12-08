@@ -57,7 +57,7 @@ void populate_context_json(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_json_json_to_xml_internal,
-        (createQName("http://zorba.io/modules/json-xml","","json-to-xml-internal"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/json-xml","","json-to-xml-internal"), 
         GENV_TYPESYSTEM.JSON_ITEM_TYPE_QUESTION, 
         GENV_TYPESYSTEM.JSON_OBJECT_TYPE_ONE, 
         GENV_TYPESYSTEM.ELEMENT_TYPE_QUESTION),
@@ -70,7 +70,7 @@ void populate_context_json(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_json_xml_to_json_internal,
-        (createQName("http://zorba.io/modules/json-xml","","xml-to-json-internal"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/json-xml","","xml-to-json-internal"), 
         GENV_TYPESYSTEM.ITEM_TYPE_STAR, 
         GENV_TYPESYSTEM.JSON_OBJECT_TYPE_ONE, 
         GENV_TYPESYSTEM.JSON_ITEM_TYPE_STAR),

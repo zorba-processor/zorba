@@ -13,6 +13,6 @@
 # limitations under the License.
 
 DECLARE_ZORBA_MODULE(FILE sctx.jq VERSION 1.0
-  URI "http://zorba.io/modules/sctx")
+  URI "https://zorba-processor.github.io/zorba/modules/sctx")
 
 # vim:set et sw=2 ts=2:

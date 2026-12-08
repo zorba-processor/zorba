@@ -24,9 +24,9 @@ jsoniq version "1.0";
  : @author Federico Cavalieri
  : @project Zorba/Dynamic Context
  :)
-module namespace dctx = "http://zorba.io/modules/dctx";
+module namespace dctx = "https://zorba-processor.github.io/zorba/modules/dctx";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (:~

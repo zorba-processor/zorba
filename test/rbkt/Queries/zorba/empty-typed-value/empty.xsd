@@ -1,7 +1,7 @@
 <xs:schema
   xmlns:xs="http://www.w3.org/2001/XMLSchema"
-  targetNamespace="http://zorba.io/test/empty-typed-value"
-  xmlns="http://zorba.io/test/empty-typed-value"
+  targetNamespace="https://zorba-processor.github.io/zorba/test/empty-typed-value"
+  xmlns="https://zorba-processor.github.io/zorba/test/empty-typed-value"
   elementFormDefault="qualified">
 
   <xs:simpleType name="integers">

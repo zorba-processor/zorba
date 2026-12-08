@@ -1,4 +1,4 @@
-declare namespace op = "http://zorba.io/options/features";
+declare namespace op = "https://zorba-processor.github.io/zorba/options/features";
 
 declare option op:disable "scripting";
 

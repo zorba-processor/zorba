@@ -2,7 +2,7 @@
    typed values: atomic, list and empty content, simple content with an
    attribute (two nodes on one element). :)
 
-import schema namespace p = "http://zorba.io/test/node-packing"
+import schema namespace p = "https://zorba-processor.github.io/zorba/test/node-packing"
   at "node-packing.xsd";
 
 declare function local:check($name as xs:string, $ok as xs:boolean)
@@ -11,7 +11,7 @@ declare function local:check($name as xs:string, $ok as xs:boolean)
   concat($name, ": ", $ok)
 };
 
-let $v := validate { parse-xml('<r xmlns="http://zorba.io/test/node-packing" id="7" ids="1 2 3" note="n"><q>42</q><d u="kg">1.5</d><l>4 5</l><e/></r>') }
+let $v := validate { parse-xml('<r xmlns="https://zorba-processor.github.io/zorba/test/node-packing" id="7" ids="1 2 3" note="n"><q>42</q><d u="kg">1.5</d><l>4 5</l><e/></r>') }
 let $r := $v/p:r
 return string-join((
   local:check("element typed value",

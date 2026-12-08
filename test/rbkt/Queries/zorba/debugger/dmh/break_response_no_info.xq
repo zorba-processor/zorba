@@ -1,4 +1,4 @@
-import module namespace dmh = "http://zorba.io/modules/dbgp-message-handler";
+import module namespace dmh = "https://zorba-processor.github.io/zorba/modules/dbgp-message-handler";
 
 let $e :=
   <response command="status" status="break" reason="ok" transaction_id="5">

@@ -1,7 +1,7 @@
 (: test if prefixes declared by schema imports can be used in type constructors :)
-import module namespace xqd = "http://zorba.io/modules/xqdoc";
+import module namespace xqd = "https://zorba-processor.github.io/zorba/modules/xqdoc";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare variable $local:dir :=
   let $base-uri := fn:static-base-uri()

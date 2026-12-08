@@ -60,7 +60,7 @@ namespace zorba {
       SecurityPolicy lPolicy(*thePolicy);
       lPolicy.allow(Capability::NativeModules);
       if (!lPolicy.getNativeModules().empty())
-        lPolicy.addNativeModule("http://zorba.io/modules/http-client");
+        lPolicy.addNativeModule("https://zorba-processor.github.io/zorba/modules/http-client");
       theStaticContext->setSecurityPolicy(lPolicy);
     }
     ItemFactory* lFactory = lInstance->getItemFactory();

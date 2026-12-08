@@ -39,32 +39,32 @@ The following tables gives the complete list of all Zorba modules that allow the
   <tr>
     <td>Collections</td>
     <td>DDL</td>
-    <td><a href="/modules/latest/zorba.io/modules/store/static/collections/ddl">http://zorba.io/modules/store/static/collections/ddl</a></td>
+    <td><a href="/modules/latest/zorba.io/modules/store/static/collections/ddl">https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl</a></td>
   </tr>
   <tr>
     <td>Collections</td>
     <td>DML</td>
-    <td><a href="/modules/latest/zorba.io/modules/store/static/collections/dml">http://zorba.io/modules/store/static/collections/dml</a></td>
+    <td><a href="/modules/latest/zorba.io/modules/store/static/collections/dml">https://zorba-processor.github.io/zorba/modules/store/static/collections/dml</a></td>
   </tr>
   <tr>
     <td>Indexes</td>
     <td>DDL</td>
-    <td><a href="/modules/latest/zorba.io/modules/store/static/indexes/ddl">http://zorba.io/modules/store/static/indexes/ddl</a></td>
+    <td><a href="/modules/latest/zorba.io/modules/store/static/indexes/ddl">https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl</a></td>
   </tr>
   <tr>
     <td>Indexes</td>
     <td>DML</td>
-    <td><a href="/modules/latest/zorba.io/modules/store/static/indexes/dml">http://zorba.io/modules/store/static/indexes/dml</a></td>
+    <td><a href="/modules/latest/zorba.io/modules/store/static/indexes/dml">https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml</a></td>
   </tr>
   <tr>
     <td>Integrity Constraints</td>
     <td>DDL</td>
-    <td><a href="/modules/latest/zorba.io/modules/store/static/integrity/constraints/ddl">http://zorba.io/modules/store/static/integrity_constraints/ddl</a></td>
+    <td><a href="/modules/latest/zorba.io/modules/store/static/integrity/constraints/ddl">https://zorba-processor.github.io/zorba/modules/store/static/integrity_constraints/ddl</a></td>
   </tr>
   <tr>
     <td>Integrity Constraints</td>
     <td>DML</td>
-    <td><a href="/modules/zorba.io/modules/store/static/integrity/constraints/dml">http://zorba.io/modules/store/static/integrity_constraints/dml</a></td>
+    <td><a href="/modules/zorba.io/modules/store/static/integrity/constraints/dml">https://zorba-processor.github.io/zorba/modules/store/static/integrity_constraints/dml</a></td>
   </tr>
 </table>
 
@@ -83,42 +83,42 @@ The following tables gives the complete list of all Zorba modules that allow the
   <tr>
     <td>Collections</td>
     <td>DDL</td>
-    <td><a href="/modules/latest/zorba.io/modules/store/dynamic/collections/ddl">http://zorba.io/modules/store/dynamic/collections/ddl</a></td>
+    <td><a href="/modules/latest/zorba.io/modules/store/dynamic/collections/ddl">https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl</a></td>
   </tr>
   <tr>
     <td>Collections</td>
     <td>DML</td>
-    <td><a href="/modules/latest/zorba.io/modules/store/dynamic/collections/dml">http://zorba.io/modules/store/dynamic/collections/dml</a></td>
+    <td><a href="/modules/latest/zorba.io/modules/store/dynamic/collections/dml">https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml</a></td>
   </tr>
   <tr>
     <td>W3C Collections</td>
     <td>DDL</td>
-    <td><a href="/modules/latest/zorba.io/modules/store/dynamic/collections/w3c/ddl">http://zorba.io/modules/store/dynamic/collections/w3c/ddl</a></td>
+    <td><a href="/modules/latest/zorba.io/modules/store/dynamic/collections/w3c/ddl">https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/ddl</a></td>
   </tr>
   <tr>
     <td>W3C Collections</td>
     <td>DML</td>
-    <td><a href="/modules/latest/zorba.io/modules/store/dynamic/collections/w3c/dml">http://zorba.io/modules/store/dynamic/collections/w3c/dml</a></td>
+    <td><a href="/modules/latest/zorba.io/modules/store/dynamic/collections/w3c/dml">https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/dml</a></td>
   </tr>
   <tr>
     <td>Documents</td>
     <td>DDL / DML</td>
-    <td><a href="/modules/latest/zorba.io/modules/store/dynamic/documents">http://zorba.io/modules/store/documents</a></td>
+    <td><a href="/modules/latest/zorba.io/modules/store/dynamic/documents">https://zorba-processor.github.io/zorba/modules/store/documents</a></td>
   </tr>
   <tr>
     <td>Unordered Maps</td>
     <td>DDL / DML</td>
-    <td><a href="/modules/latest/zorba.io/modules/unordered-maps">http://zorba.io/modules/unordered-maps</a></td>
+    <td><a href="/modules/latest/zorba.io/modules/unordered-maps">https://zorba-processor.github.io/zorba/modules/unordered-maps</a></td>
   </tr>
   <tr>
     <td>Stacks</td>
     <td>DDL / DML</td>
-    <td><a href="/modules/latest/zorba.io/modules/stack">http://zorba.io/modules/stack</a></td>
+    <td><a href="/modules/latest/zorba.io/modules/stack">https://zorba-processor.github.io/zorba/modules/stack</a></td>
   </tr>
   <tr>
     <td>Queues</td>
     <td>DDL / DML</td>
-    <td><a href="/modules/latest/zorba.io/modules/queue">http://zorba.io/modules/queue</a></td>
+    <td><a href="/modules/latest/zorba.io/modules/queue">https://zorba-processor.github.io/zorba/modules/queue</a></td>
   </tr>
 </table>
 
@@ -311,7 +311,7 @@ It is important to understand that each store implementation may define its own 
 For example, a mobile device store can safely assume that only a single request at a time is processed whereas a store backed by a relational database might provide full-fledged ACID behavior.
 Analogously, a main memory store does not provide persistence of data across process boundaries.
 
-The Zorba source distribution as well as the packages provided by <a href="http://www.zorba.io/">http://www.zorba.io/</a> come with a main memory based store.
+The Zorba source distribution as well as the packages provided by <a href="https://zorba-processor.github.io/zorba/">https://zorba-processor.github.io/zorba/</a> come with a main memory based store.
 The lifecycle of the data in this store is bounded by the lifetime of the process in which it is running.
 For example, a document added to the store can be accessed by programs in the same process.
 As soon as the process terminates (or even earlier if Zorba is shutdown before the process terminates), the default in-memory store will destroy the XML data it contains.

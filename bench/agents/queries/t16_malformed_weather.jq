@@ -1,7 +1,7 @@
 (: Ground truth of t16_malformed_weather (see tasks/tasks.json). A file that
  : cannot be parsed comes back from dir:documents() as a record with an
  : "error" member instead of "content". :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 import module namespace jn = "http://jsoniq.org/functions";
 
 let $cities := jn:members(dir:open($dir:root, "weather/cities.csv")("content"))

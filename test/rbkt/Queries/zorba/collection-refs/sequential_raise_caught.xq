@@ -4,9 +4,9 @@
 import module namespace m = "http://www.example.com/collection-refs" at
                              "refs.xqlib";
 import module namespace dml =
-  "http://zorba.io/modules/store/static/collections/dml";
+  "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 (: Binds the nodes of m:c and calls m:raise, which raises. :)

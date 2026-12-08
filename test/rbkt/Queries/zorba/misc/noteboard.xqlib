@@ -1,8 +1,8 @@
 module namespace nb = "http://zorba-tests.example.org/noteboard";
 
-import module namespace dml = "http://zorba.io/modules/store/static/collections/dml";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 (: Notes are kept in a statically declared collection. :)
 declare collection nb:notes as element(note)*;

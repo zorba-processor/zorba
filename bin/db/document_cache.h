@@ -37,11 +37,11 @@ namespace db {
 
 /**
  * A small cache of the document records that the directory module parses
- * (http://zorba.io/modules/directory), kept across the queries of one
+ * (https://zorba-processor.github.io/zorba/modules/directory), kept across the queries of one
  * zorba-mcp server. It keeps a few small documents that are read repeatedly;
  * it is not meant to hold a tree.
  *
- * The directory module asks the module http://zorba.io/modules/directory-cache
+ * The directory module asks the module https://zorba-processor.github.io/zorba/modules/directory-cache
  * (dc:get) for the record of a file before it reads and parses the file
  * itself. By default that module returns nothing; attach() makes a static
  * context resolve it to an external function backed by this cache.

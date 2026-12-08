@@ -1,5 +1,5 @@
-import module namespace debug = "http://zorba.io/modules/util-tests";
-declare namespace an = "http://zorba.io/annotations";
+import module namespace debug = "https://zorba-processor.github.io/zorba/modules/util-tests";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 debug:test-05-cache(false, error(xs:QName("debug:ERR"), "ERR")),
 debug:test-05-sd(false, error(xs:QName("debug:ERR"), "ERR")),

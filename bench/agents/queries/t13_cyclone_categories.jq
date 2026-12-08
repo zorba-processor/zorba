@@ -1,5 +1,5 @@
 (: Ground truth of t13_cyclone_categories (see tasks/tasks.json). :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 declare namespace gdacs = "http://www.gdacs.org";
 
 let $page :=

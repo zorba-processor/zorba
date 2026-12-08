@@ -4,7 +4,7 @@ import module namespace m = "http://www.example.com/index-keytype-parity" at
                              "keytype.xqlib";
 
 import module namespace idml =
-  "http://zorba.io/modules/store/static/indexes/dml";
+  "https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml";
 
 (: External, so that the compiler does not see the type of each key. :)
 declare variable $keys as xs:anyAtomicType* external := (0.1, 1);

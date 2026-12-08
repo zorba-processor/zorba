@@ -1,7 +1,7 @@
 
 import module namespace file = "http://expath.org/ns/file";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 variable $http-content;
 $http-content := file:read-text(resolve-uri("zorba.html"));

@@ -24,8 +24,8 @@ xquery version "3.0";
  :)
 module namespace file = "http://expath.org/ns/file";
 
-declare namespace an = "http://zorba.io/annotations";
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "2.0";
 
 (:~

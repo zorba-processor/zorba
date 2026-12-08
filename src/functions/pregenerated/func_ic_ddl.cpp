@@ -67,7 +67,7 @@ void populate_context_ic_ddl(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_integrity_constraints_ddl_activate,
-        (createQName("http://zorba.io/modules/store/static/integrity-constraints/ddl","","activate"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/ddl","","activate"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
         FunctionConsts::ZORBA_STORE_STATIC_INTEGRITY_CONSTRAINTS_DDL_ACTIVATE_1);
@@ -79,7 +79,7 @@ void populate_context_ic_ddl(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_integrity_constraints_ddl_deactivate,
-        (createQName("http://zorba.io/modules/store/static/integrity-constraints/ddl","","deactivate"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/ddl","","deactivate"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.EMPTY_TYPE),
         FunctionConsts::ZORBA_STORE_STATIC_INTEGRITY_CONSTRAINTS_DDL_DEACTIVATE_1);
@@ -91,7 +91,7 @@ void populate_context_ic_ddl(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, zorba_store_static_integrity_constraints_dml_check_integrity_constraint,
-        (createQName("http://zorba.io/modules/store/static/integrity-constraints/dml","","check-integrity-constraint"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/dml","","check-integrity-constraint"), 
         GENV_TYPESYSTEM.QNAME_TYPE_ONE, 
         GENV_TYPESYSTEM.BOOLEAN_TYPE_ONE),
         FunctionConsts::ZORBA_STORE_STATIC_INTEGRITY_CONSTRAINTS_DML_CHECK_INTEGRITY_CONSTRAINT_1);

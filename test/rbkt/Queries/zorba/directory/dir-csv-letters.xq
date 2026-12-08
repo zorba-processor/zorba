@@ -1,7 +1,7 @@
 (: A CSV column holding single letters (e.g., D/N for day/night) stays
  : strings in dir:documents: N and Y must not become booleans. Numbers and
  : the words true/false are still cast. :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 import module namespace jn = "http://jsoniq.org/functions";
 
 declare variable $rbktPath as xs:string external;

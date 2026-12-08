@@ -20,7 +20,7 @@ import module namespace file = "http://expath.org/ns/file";
 
 import schema namespace output = "http://www.w3.org/2010/xslt-xquery-serialization";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %an:sequential function local:filter-xml($items as item()*, $replace-value-list as xs:string*, $remove-list as xs:string*) as item()*
 {

@@ -24,15 +24,15 @@ jsoniq version "1.0";
  : @project Zorba/XML and JSON Data Model/Atomic/Random
  :
  :)
-module namespace r = "http://zorba.io/modules/random";
+module namespace r = "https://zorba-processor.github.io/zorba/modules/random";
 
-declare namespace an = "http://zorba.io/annotations";
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
-declare %private variable $r:errNS as string := "http://zorba.io/modules/random";
+declare %private variable $r:errNS as string := "https://zorba-processor.github.io/zorba/modules/random";
 declare %private variable $r:INVALID_ARGUMENT as QName := fn:QName($r:errNS, "r:INVALID_ARGUMENT");
 
 (:~

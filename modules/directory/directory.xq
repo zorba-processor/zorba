@@ -23,7 +23,7 @@ xquery version "3.0";
  : parses only the documents it returns, so the result always reflects the
  : files as they are on disk; nothing is indexed. An application can keep
  : parsed documents across queries through the hook module
- : <code>http://zorba.io/modules/directory-cache</code>, which serves a
+ : <code>https://zorba-processor.github.io/zorba/modules/directory-cache</code>, which serves a
  : document only while its file is unchanged; by default nothing is cached.
  : <p/>
  : Paths are relative to a root directory and use <code>/</code> as the
@@ -69,19 +69,19 @@ xquery version "3.0";
  : @author Zorba contributors
  : @project Zorba/Data Converters/Directory
  :)
-module namespace dir = "http://zorba.io/modules/directory";
+module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 
 import module namespace file = "http://expath.org/ns/file";
 import module namespace jn = "http://jsoniq.org/functions";
-import module namespace csv = "http://zorba.io/modules/json-csv";
-import module namespace dc = "http://zorba.io/modules/directory-cache";
+import module namespace csv = "https://zorba-processor.github.io/zorba/modules/json-csv";
+import module namespace dc = "https://zorba-processor.github.io/zorba/modules/directory-cache";
 (: BEGIN-HTML-IMPORT :)
-import module namespace x = "http://zorba.io/modules/xml";
+import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
 (: END-HTML-IMPORT :)
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (:~

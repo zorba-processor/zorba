@@ -1,6 +1,6 @@
 (: A sequential inline function captures several variables and declares
    several local variables; each reads its own value. :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 variable $a := "a";
 variable $b := "b";
 variable $c := "c";

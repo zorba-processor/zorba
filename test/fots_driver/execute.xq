@@ -23,7 +23,7 @@ module namespace execute =
   "http://www.zorba-xquery.com/fots-driver/execute";
 
 import module namespace zq =
-  "http://zorba.io/modules/zorba-query#2.0";
+  "https://zorba-processor.github.io/zorba/modules/zorba-query#2.0";
 
 import module namespace eval =
   "http://www.zorba-xquery.com/fots-driver/evaluate" at "evaluate.xq";
@@ -35,11 +35,11 @@ declare namespace err =
   "http://www.w3.org/2005/xqt-errors";
 
 declare namespace ann =
-  "http://zorba.io/annotations";
+  "https://zorba-processor.github.io/zorba/annotations";
 
 
-declare namespace op = "http://zorba.io/options/features";
-declare namespace f = "http://zorba.io/features";
+declare namespace op = "https://zorba-processor.github.io/zorba/options/features";
+declare namespace f = "https://zorba-processor.github.io/zorba/features";
 declare option op:disable "f:trace";
 
 (:~

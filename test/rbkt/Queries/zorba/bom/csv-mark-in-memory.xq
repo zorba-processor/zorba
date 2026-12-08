@@ -1,4 +1,4 @@
-import module namespace csv = "http://zorba.io/modules/json-csv";
+import module namespace csv = "https://zorba-processor.github.io/zorba/modules/json-csv";
 
 (: A value that starts with U+FEFF is a string: JSON's mark rule is not CSV's. :)
 let $o := { "field-names" : [ "a", "b" ] }

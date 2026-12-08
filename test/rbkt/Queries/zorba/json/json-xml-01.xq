@@ -1,4 +1,4 @@
-import module namespace jsd="http://zorba.io/modules/json-xml";
+import module namespace jsd="https://zorba-processor.github.io/zorba/modules/json-xml";
 import module namespace jsdi="http://jsoniq.org/functions";
 
 declare variable $jsnTree := jsdi:parse-json('{

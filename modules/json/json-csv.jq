@@ -28,9 +28,9 @@ jsoniq version "1.0";
  : @project Zorba/Data Converters/CSV
  :)
 
-module namespace csv = "http://zorba.io/modules/json-csv";
+module namespace csv = "https://zorba-processor.github.io/zorba/modules/json-csv";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (:===========================================================================:)

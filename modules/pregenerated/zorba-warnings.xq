@@ -23,7 +23,7 @@ xquery version '1.0';
 
 (:~
  : This module contains one variable declaration for each diagnostic of the
- : http://zorba.io/warnings namespace.
+ : https://zorba-processor.github.io/zorba/warnings namespace.
  : The variables serves as documentation for the errors but can also
  : be used in the code. For example, one useful scenario is to compare
  : an error caught in the catch clause of a try-catch expression with one of
@@ -34,15 +34,15 @@ xquery version '1.0';
  :
  :)
 
-module namespace zwarn = 'http://zorba.io/warnings';
+module namespace zwarn = 'https://zorba-processor.github.io/zorba/warnings';
 
-declare variable $zwarn:NS := 'http://zorba.io/warnings';
+declare variable $zwarn:NS := 'https://zorba-processor.github.io/zorba/warnings';
 
 (:~
  :
  : This warning is reported if the declaration of a function, variable,
  : collection, or index contains an annotation that is not in the
- : http://zorba.io/annotations namespace and Zorba doesn't know how to
+ : https://zorba-processor.github.io/zorba/annotations namespace and Zorba doesn't know how to
  : handle.
  : 
 :)

@@ -47,7 +47,7 @@ void populate_context_dctx(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_dctx_snapshot_id,
-        (createQName("http://zorba.io/modules/dctx","","snapshot-id"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/dctx","","snapshot-id"), 
         GENV_TYPESYSTEM.UNSIGNED_LONG_TYPE_ONE),
         FunctionConsts::FN_ZORBA_DCTX_SNAPSHOT_ID_0);
 

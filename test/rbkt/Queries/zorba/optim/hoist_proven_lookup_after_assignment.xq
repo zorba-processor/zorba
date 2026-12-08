@@ -1,5 +1,5 @@
 (: The same for a lookup in a JSON object. :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare %an:assignable variable $g := 0;
 declare function local:id($x) { $x };
 declare function local:slow($o as object(), $n) { sum(for $j in 1 to $n return $j * $o("a")) };

@@ -1,5 +1,5 @@
 (: One large file, read whole: what it holds, in the order of the document. :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 import module namespace jn = "http://jsoniq.org/functions";
 
 for $d in dir:documents( $dir:root )

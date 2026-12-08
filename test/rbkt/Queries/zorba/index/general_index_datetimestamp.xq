@@ -2,7 +2,7 @@ import module namespace m = "http://www.example.com/general-index-probe-gaps" at
                              "general_index_probe_gaps.xqlib";
 
 import module namespace idml =
-  "http://zorba.io/modules/store/static/indexes/dml";
+  "https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml";
 
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 

@@ -1,4 +1,4 @@
-import schema namespace t = "http://zorba.io/test/nilled" at "nilled.xsd";
+import schema namespace t = "https://zorba-processor.github.io/zorba/test/nilled" at "nilled.xsd";
 
 (: The nil state of an element does not reach its children or its siblings :)
 let $p := validate { <t:pn><t:c xsi:nil="true"/><t:e>1</t:e><t:pn xsi:nil="true"/></t:pn> }

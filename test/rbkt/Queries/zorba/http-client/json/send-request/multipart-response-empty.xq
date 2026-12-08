@@ -1,5 +1,5 @@
 jsoniq version "1.0";
-import module namespace http = "http://zorba.io/modules/http-client";
+import module namespace http = "https://zorba-processor.github.io/zorba/modules/http-client";
 import schema namespace output = "http://www.w3.org/2010/xslt-xquery-serialization";
 
 variable $req := http:get("http://$HTTP_TEST_SERVER/http-test-data/multipart2.php");

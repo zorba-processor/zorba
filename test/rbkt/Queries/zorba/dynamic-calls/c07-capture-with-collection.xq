@@ -1,8 +1,8 @@
 (: A sequential inline function captures a variable of the main program and
    binds the nodes of a collection to a local variable. :)
-import module namespace ddl = "http://zorba.io/modules/store/dynamic/collections/ddl";
-import module namespace dml = "http://zorba.io/modules/store/dynamic/collections/dml";
-declare namespace an = "http://zorba.io/annotations";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 ddl:create(xs:QName("local:c"));
 variable $prefix := "v";
 variable $h := %an:sequential function() as xs:string

@@ -1,8 +1,8 @@
 xquery version "3.0";
 
-import module namespace ddl = "http://zorba.io/modules/store/dynamic/collections/ddl";
-import module namespace dml = "http://zorba.io/modules/store/dynamic/collections/dml";
-import module namespace e = "http://zorba.io/modules/reflection";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml";
+import module namespace e = "https://zorba-processor.github.io/zorba/modules/reflection";
 
 ddl:create(xs:QName("ddl:test2"),(<center1/>,<oldlast/>));
 

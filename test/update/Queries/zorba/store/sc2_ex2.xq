@@ -1,4 +1,4 @@
-import module namespace cdml = "http://zorba.io/modules/store/dynamic/collections/dml";
+import module namespace cdml = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml";
 
 import module namespace http = "http://www.zorba-xquery.com/modules/http-client";
 

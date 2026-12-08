@@ -1,5 +1,5 @@
-import module namespace dctx = "http://zorba.io/modules/dctx";
-declare namespace an = "http://zorba.io/annotations";
+import module namespace dctx = "https://zorba-processor.github.io/zorba/modules/dctx";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %an:sequential function local:test()
 {

@@ -1616,7 +1616,7 @@ void test_handshake( Fixture const &f ) {
          "tools/list with the walker stopped, with the new arguments", tools );
 
   Json const r( call( server, "run_query", Json::object( { { "query",
-    "import module namespace dir = \"http://zorba.io/modules/directory\";\n"
+    "import module namespace dir = \"https://zorba-processor.github.io/zorba/modules/directory\";\n"
     "count(dir:list($dir:root))" } } ) ) );
   check( contains( r.dump(), "\"text\":\"2\"" ),
          "queries read the real files, whatever the scan knows", r.dump() );
@@ -1829,7 +1829,7 @@ void test_stress( Fixture const &f ) {
     check( !list_path( server, "d1" ).is_error, "dir " + std::to_string( i ) );
     if ( i % 10 == 0 ) {
       Json const r( call( server, "run_query", Json::object( { { "query",
-        "import module namespace dir = \"http://zorba.io/modules/directory\";\n"
+        "import module namespace dir = \"https://zorba-processor.github.io/zorba/modules/directory\";\n"
         "count(for $d in dir:documents($dir:root, \"xml\")\n"
         "      where exists($d(\"content\")) return $d)" } } ) ) );
       check( contains( r.dump(), "\"text\":\"300\"" ), "query over the tree",

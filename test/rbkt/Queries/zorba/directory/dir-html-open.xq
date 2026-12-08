@@ -1,6 +1,6 @@
 (: An HTML file is parsed leniently into a document node: implied end tags
  : are supplied, entities are decoded and the table cells can be queried. :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 
 declare variable $rbktPath as xs:string external;
 declare variable $root := concat($rbktPath, "/Queries/zorba/directory/html-tree");

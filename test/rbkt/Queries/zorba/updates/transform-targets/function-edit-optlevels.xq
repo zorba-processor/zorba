@@ -4,8 +4,8 @@
    at O0 and O2). The return clause is $c/b, empty at run time: a return
    clause that the optimizer folds to () trips an assertion on the scripting
    kind in builds with assertions. :)
-import module namespace ddl = "http://zorba.io/modules/store/dynamic/collections/ddl";
-import module namespace dml = "http://zorba.io/modules/store/dynamic/collections/dml";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml";
 declare function local:grow($k) {
   copy $c := <x/>
   modify dml:edit(dml:collection(xs:QName("local:c"))[1],

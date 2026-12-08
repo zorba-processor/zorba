@@ -1,6 +1,6 @@
 jsoniq version "1.0";
 (: test content having a content type ending with +xml, i.e. image/svg+xml :)
-import module namespace http = "http://zorba.io/modules/http-client";
+import module namespace http = "https://zorba-processor.github.io/zorba/modules/http-client";
 declare namespace h = "http://expath.org/ns/http-client";
 
 variable $req := 

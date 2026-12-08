@@ -3,6 +3,6 @@
 let $outside := <o/>
 return
   copy $c := <x/>
-  modify (fn:put($c, "http://zorba.io/tests/transform-targets/put.xml"),
+  modify (fn:put($c, "https://zorba-processor.github.io/zorba/tests/transform-targets/put.xml"),
           rename node $outside as "z")
   return $c

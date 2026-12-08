@@ -1,7 +1,7 @@
 
-declare namespace opt = "http://zorba.io/options/optimizer";
+declare namespace opt = "https://zorba-processor.github.io/zorba/options/optimizer";
 
-import module namespace refl = "http://zorba.io/modules/reflection";
+import module namespace refl = "https://zorba-processor.github.io/zorba/modules/reflection";
 
 declare option opt:enable "for-serialization-only";
 

@@ -1,4 +1,4 @@
-import module namespace xqd = "http://zorba.io/modules/xqdoc";
+import module namespace xqd = "https://zorba-processor.github.io/zorba/modules/xqdoc";
 
 declare variable $local:dir :=
   let $base-uri := fn:static-base-uri()

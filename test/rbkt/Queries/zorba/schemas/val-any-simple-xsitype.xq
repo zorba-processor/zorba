@@ -1,4 +1,4 @@
-import schema namespace t = "http://zorba.io/test/val-lax-declared"
+import schema namespace t = "https://zorba-processor.github.io/zorba/test/val-lax-declared"
   at "val-lax-declared.xsd";
 
 (: A simple xsi:type on an element declared without a type gives its type annotation and typed value :)

@@ -1,7 +1,7 @@
 jsoniq version "1.0";
 
-import module namespace ft = "http://zorba.io/modules/full-text";
-import module namespace ref = "http://zorba.io/modules/reference";
+import module namespace ft = "https://zorba-processor.github.io/zorba/modules/full-text";
+import module namespace ref = "https://zorba-processor.github.io/zorba/modules/reference";
 
 let $x := <msg xml:lang="en" content="Houston, we have a problem!"/>
 let $tokens := ft:tokenize-node( $x/@content )

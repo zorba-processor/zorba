@@ -1,13 +1,13 @@
 (: Under a default collation that ignores case, a predicate is not answered
    by an index declared under the codepoint collation, and is answered by an
    index whose xs:string or xs:anyURI key takes the same default collation. :)
-declare default collation "http://zorba.io/collations/SECONDARY/en/EN";
+declare default collation "https://zorba-processor.github.io/zorba/collations/SECONDARY/en/EN";
 
 import module namespace m = "http://www.example.com/index-collation-match" at
                              "match.xqlib";
 
 import module namespace dml =
-  "http://zorba.io/modules/store/static/collections/dml";
+  "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
 m:init();
 

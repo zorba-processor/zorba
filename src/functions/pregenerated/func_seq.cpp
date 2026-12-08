@@ -67,7 +67,7 @@ void populate_context_seq(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_seq_value_intersect,
-        (createQName("http://zorba.io/modules/sequence","","value-intersect"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sequence","","value-intersect"), 
         GENV_TYPESYSTEM.ANY_ATOMIC_TYPE_STAR, 
         GENV_TYPESYSTEM.ANY_ATOMIC_TYPE_STAR, 
         GENV_TYPESYSTEM.ANY_ATOMIC_TYPE_STAR),
@@ -80,7 +80,7 @@ void populate_context_seq(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_seq_value_union,
-        (createQName("http://zorba.io/modules/sequence","","value-union"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sequence","","value-union"), 
         GENV_TYPESYSTEM.ANY_ATOMIC_TYPE_STAR, 
         GENV_TYPESYSTEM.ANY_ATOMIC_TYPE_STAR, 
         GENV_TYPESYSTEM.ANY_ATOMIC_TYPE_STAR),
@@ -93,7 +93,7 @@ void populate_context_seq(static_context* sctx)
 
       {
     DECL_WITH_KIND(sctx, fn_zorba_seq_value_except,
-        (createQName("http://zorba.io/modules/sequence","","value-except"), 
+        (createQName("https://zorba-processor.github.io/zorba/modules/sequence","","value-except"), 
         GENV_TYPESYSTEM.ANY_ATOMIC_TYPE_STAR, 
         GENV_TYPESYSTEM.ANY_ATOMIC_TYPE_STAR, 
         GENV_TYPESYSTEM.ANY_ATOMIC_TYPE_STAR),

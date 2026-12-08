@@ -30,7 +30,7 @@ module namespace libjn = "http://jsoniq.org/function-library";
 
 import module namespace jn = "http://jsoniq.org/functions";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 

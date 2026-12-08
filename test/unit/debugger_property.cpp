@@ -52,7 +52,7 @@ namespace {
 
 // the line numbers matter: the breakpoint is set on line 8
 char const QUERY[] =
-  "declare namespace ann = \"http://zorba.io/annotations\";\n"  // 1
+  "declare namespace ann = \"https://zorba-processor.github.io/zorba/annotations\";\n"  // 1
   "declare variable $g as xs:integer := 1;\n"                    // 2
   "declare %ann:nonassignable variable $c := 2;\n"               // 3
   "declare variable $d as xs:double := 0.5e0;\n"                 // 4

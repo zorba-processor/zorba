@@ -1,7 +1,7 @@
 (: Options given to one call of a call site do not carry over to the next
  : call, which uses the defaults: the separator, the field names and the
  : extra-value name of the first call are not reused by the second. :)
-import module namespace csv = "http://zorba.io/modules/json-csv";
+import module namespace csv = "https://zorba-processor.github.io/zorba/modules/json-csv";
 import module namespace jn = "http://jsoniq.org/functions";
 
 string-join(

@@ -2,7 +2,7 @@ import module namespace m = "http://www.example.com/general-index-contract" at
                              "general_index_contract.xqlib";
 
 import module namespace idml =
-  "http://zorba.io/modules/store/static/indexes/dml";
+  "https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml";
 
 m:create(xs:QName("m:k"),
          (<e id="1"><k>1</k><k>2</k></e>,

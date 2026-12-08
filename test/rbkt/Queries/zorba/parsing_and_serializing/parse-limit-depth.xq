@@ -3,9 +3,9 @@
    an implementation limit, err:XPDY0130, whose message names the limit, with
    where in the string it was exceeded. One element per line after the
    document type declaration. :)
-import module namespace x = "http://zorba.io/modules/xml";
-import schema namespace opt = "http://zorba.io/modules/xml-options";
-declare namespace zerr = "http://zorba.io/errors";
+import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
+import schema namespace opt = "https://zorba-processor.github.io/zorba/modules/xml-options";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 declare function local:nest($n as xs:integer) as xs:string

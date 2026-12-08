@@ -22,17 +22,17 @@ jsoniq version "1.0";
  : @author Daniel Turcanu, Dan Muresan
  : @project Zorba/XML and JSON Data Model/Atomic/Math
  :)
-module namespace math = "http://zorba.io/modules/math";
+module namespace math = "https://zorba-processor.github.io/zorba/modules/math";
 
 (:~
  : W3C Math namespace URI.
 :)
 declare namespace W3Cmath = "http://www.w3.org/2005/xpath-functions/math";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
-declare %private variable $math:errNS as string := "http://zorba.io/modules/math";
+declare %private variable $math:errNS as string := "https://zorba-processor.github.io/zorba/modules/math";
 declare %private variable $math:VALUE_NOT_NUMERIC as QName := fn:QName($math:errNS, "math:VALUE_NOT_NUMERIC");
 declare %private variable $math:INVALID_ARGUMENT as QName := fn:QName($math:errNS, "math:INVALID_ARGUMENT");
 declare %private variable $math:DIVIDE_BY_0 as QName := fn:QName($math:errNS, "math:DIVIDE_BY_0");

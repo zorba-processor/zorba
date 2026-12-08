@@ -5,7 +5,7 @@ Summary: General purpose XQuery processor implemented in C++
 
 Group: System Environment/Libraries
 License: ASL 2.0
-URL: http://www.zorba.io/
+URL: https://zorba-processor.github.io/zorba/
 Source0: ftp://ftp.heanet.ie/pub/download.sourceforge/z/zo/zorba/%{name}-%{version}.tar.gz
 
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)

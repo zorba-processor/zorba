@@ -1,4 +1,4 @@
-import schema namespace t = "http://zorba.io/test/empty-typed-value" at "empty.xsd";
+import schema namespace t = "https://zorba-processor.github.io/zorba/test/empty-typed-value" at "empty.xsd";
 
 (: An element of a simple type with no text child has the typed value of ""
    for its type: a value of a built-in or user-defined atomic type, () for a

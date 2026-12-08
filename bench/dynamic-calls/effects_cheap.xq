@@ -1,5 +1,5 @@
 (: The same with a function that does almost nothing. :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare %an:assignable variable $g := 0;
 declare function local:work($x) { $x + 1 };
 declare variable $fs := (local:work#1, local:work#1);

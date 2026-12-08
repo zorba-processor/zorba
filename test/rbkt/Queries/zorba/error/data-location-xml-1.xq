@@ -1,5 +1,5 @@
 import module namespace file = "http://expath.org/ns/file";
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 
 try {
   fn:doc( "data-location.xml" )

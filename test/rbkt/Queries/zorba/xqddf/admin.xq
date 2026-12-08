@@ -1,14 +1,14 @@
-import module namespace ddl = "http://zorba.io/modules/store/static/collections/ddl";
-import module namespace dml = "http://zorba.io/modules/store/static/collections/dml";
-import module namespace index_ddl = "http://zorba.io/modules/store/static/indexes/ddl";
-import module namespace index_dml = "http://zorba.io/modules/store/static/indexes/dml";
-import module namespace ic_ddl = "http://zorba.io/modules/store/static/integrity-constraints/ddl";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
+import module namespace index_ddl = "https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl";
+import module namespace index_dml = "https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml";
+import module namespace ic_ddl = "https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/ddl";
 
 import schema namespace news = "http://www.news.org/schemas" at "news-schema.xsd";
 
 import module namespace news-data = "http://www.news.org/data" at "news-data.xqlib";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 
 declare %ann:sequential function local:init() 

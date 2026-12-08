@@ -1,7 +1,7 @@
 (: General = against a LET var under a default collation that is not the
    codepoint one: strings equal under it but not byte for byte are found. :)
-declare default collation "http://zorba.io/collations/SECONDARY/en/EN";
-declare namespace an = "http://zorba.io/annotations";
+declare default collation "https://zorba-processor.github.io/zorba/collations/SECONDARY/en/EN";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %an:nondeterministic function local:keys()
 {

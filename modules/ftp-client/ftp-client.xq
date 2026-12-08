@@ -25,10 +25,10 @@ jsoniq version "1.0";
  : @library <a href="http://curl.haxx.se/">cURL Library</a>
  : @project Zorba/Input Output/FTP Client
  :)
-module namespace ftp = "http://zorba.io/modules/ftp-client";
+module namespace ftp = "https://zorba-processor.github.io/zorba/modules/ftp-client";
 
-declare namespace an = "http://zorba.io/annotations";
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 
 declare option ver:module-version "1.0";
 

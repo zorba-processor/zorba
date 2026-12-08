@@ -89,7 +89,7 @@ xmldatamanager_example_2(Zorba* aZorba, XmlDataManager* aDataManager)
 
     // name of the collection
     Item lColName = aZorba->getItemFactory()->createQName(
-        "http://zorba.io/collections", "mybooks");
+        "https://zorba-processor.github.io/zorba/collections", "mybooks");
 
     // (1) create the collection
     lColMgr->createCollection(lColName);
@@ -135,7 +135,7 @@ xmldatamanager_example_3(Zorba* aZorba, XmlDataManager* aDataManager)
 
     // name of the collection
     Item lColName = aZorba->getItemFactory()->createQName(
-        "http://zorba.io/collections", "mybooks");
+        "https://zorba-processor.github.io/zorba/collections", "mybooks");
 
     // (1) create the collection
     lColMgr->createCollection(lColName);

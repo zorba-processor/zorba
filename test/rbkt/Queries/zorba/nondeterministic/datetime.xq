@@ -1,6 +1,6 @@
-import module namespace datetime = "http://zorba.io/modules/datetime";
+import module namespace datetime = "https://zorba-processor.github.io/zorba/modules/datetime";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %ann:sequential function local:index()
 { 

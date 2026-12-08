@@ -1,8 +1,8 @@
 (: zq:evaluate runs a prepared query that inserts a node through a function item: the call runs once per tuple, and the count of the nodes beside it reads them per tuple. :)
-import module namespace zq = "http://zorba.io/modules/zorba-query";
+import module namespace zq = "https://zorba-processor.github.io/zorba/modules/zorba-query";
 declare variable $d := <a/>;
 variable $key := zq:prepare-main-module("
-  declare namespace an = 'http://zorba.io/annotations';
+  declare namespace an = 'https://zorba-processor.github.io/zorba/annotations';
   declare variable $d external;
   declare %an:sequential function local:add() { insert node <b/> into $d; count($d/b) };
   declare variable $f := local:add#0;

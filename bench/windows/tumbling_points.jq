@@ -1,6 +1,6 @@
 jsoniq version "1.0";
 (: Averages over consecutive blocks of $k points (tumbling window). :)
-import module namespace b = "http://zorba.io/bench/windows" at "lib.xqm";
+import module namespace b = "https://zorba-processor.github.io/zorba/bench/windows" at "lib.xqm";
 declare variable $source as string external;
 declare variable $k as string external;
 let $size := integer($k)

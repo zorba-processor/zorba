@@ -1008,7 +1008,7 @@ zorba::ItemSequence_t LoadFromQueryPlanFunction::evaluate(
   if (!SecurityPolicy::unrestricted().isWithin(aSctx->getSecurityPolicy()))
   {
     Item lErrQName = ZorbaQueryModule::getItemFactory()->createQName(
-        "http://zorba.io/errors", "zerr", "ZXQP0067");
+        "https://zorba-processor.github.io/zorba/errors", "zerr", "ZXQP0067");
     throw USER_EXCEPTION(lErrQName,
         "\"zq:load-from-query-plan\": requires capability \"all capabilities "
         "(unrestricted policy)\"");

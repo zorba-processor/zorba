@@ -1,5 +1,5 @@
-import module namespace doc = "http://zorba.io/modules/store/documents";
-declare namespace an = "http://zorba.io/annotations";
+import module namespace doc = "https://zorba-processor.github.io/zorba/modules/store/documents";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %an:strictlydeterministic function local:test-03-sd() 
 {

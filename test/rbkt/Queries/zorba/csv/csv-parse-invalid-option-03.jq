@@ -1,6 +1,6 @@
 (: Test "quote-char" with a UTF-8 character. :)
 
-import module namespace csv = "http://zorba.io/modules/json-csv";
+import module namespace csv = "https://zorba-processor.github.io/zorba/modules/json-csv";
 import module namespace file = "http://expath.org/ns/file";
 
 declare variable $rbktPath as xs:string external;

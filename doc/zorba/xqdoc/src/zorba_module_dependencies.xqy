@@ -20,17 +20,17 @@
 
 module namespace z = "http://www.zorba-xquery.com/module-dependencies";
 
-declare namespace an = "http://zorba.io/annotations";
-declare namespace zm = "http://zorba.io/manifest";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace zm = "https://zorba-processor.github.io/zorba/manifest";
 
 import module namespace file        = "http://expath.org/ns/file";
 import module namespace functx      = "http://www.functx.com";
 
 import module namespace dot   = "http://www.zorba-xquery.com/modules/image/graphviz";
-import module namespace xqd   = "http://zorba.io/modules/xqdoc";
-import module namespace fetch = "http://zorba.io/modules/fetch";
-import module namespace dml   = "http://zorba.io/modules/store/static/collections/dml";
-import module namespace ddl   = "http://zorba.io/modules/store/static/collections/ddl";
+import module namespace xqd   = "https://zorba-processor.github.io/zorba/modules/xqdoc";
+import module namespace fetch = "https://zorba-processor.github.io/zorba/modules/fetch";
+import module namespace dml   = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
+import module namespace ddl   = "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
 import module namespace menu  = "http://www.zorba-xquery.com/modules/xqdoc/menu";
 import module namespace xqdoc-html  = "http://www.zorba-xquery.com/xqdoc-html" at "xqdoc-html.xqy";
 

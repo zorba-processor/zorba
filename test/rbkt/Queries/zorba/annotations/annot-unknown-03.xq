@@ -1,5 +1,5 @@
 declare namespace unknown = "unknown-annotation";
-declare namespace zwarn = "http://zorba.io/options/warnings";
+declare namespace zwarn = "https://zorba-processor.github.io/zorba/options/warnings";
 
 (: all warnings are errors :)
 declare option zwarn:error "all";

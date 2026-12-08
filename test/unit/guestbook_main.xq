@@ -16,6 +16,6 @@
 
 import module namespace guestbook = "http://test.example.com/templates/guestbook/guestbook" at "file:///@CMAKE_CURRENT_BINARY_DIR@/guestbook.xq";
 
-import module namespace refl = "http://zorba.io/modules/reflection";
+import module namespace refl = "https://zorba-processor.github.io/zorba/modules/reflection";
 
 guestbook:init(), refl:eval-s("guestbook:list()"), refl:eval("guestbook:window()")

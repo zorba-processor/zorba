@@ -23,29 +23,29 @@ xquery version "3.0";
  : constraints.
  : <p/>
  : This module is part of
- : <a href="http://zorba.io/documentation/latest/zorba/specifications/xqddf">Zorba's XQuery Data Definition Facility</a>.
+ : <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/specifications/xqddf">Zorba's XQuery Data Definition Facility</a>.
  : All the integrity constraints managed by this module have to be pre-declared
  : in the prolog of a module.
  : Please refer to the
- : <a href="http://zorba.io/documentation/latest/zorba/architecture/data_lifecycle">general documentation</a>
+ : <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/data_lifecycle">general documentation</a>
  : for more information and examples.
  :
- : @see <a href="http://zorba.io/documentation/latest/zorba/architecture/data_lifecycle">Data Lifecycle</a>
- : @see <a href="http://zorba.io/documentation/latest/zorba/specifications/xqddf">XQuery Data Definition Facility</a>
- : @see http://zorba.io/modules/latest/zorba.io/modules/store/static/collections/dml
- : @see http://zorba.io/modules/latest/zorba.io/modules/store/static/collections/ddl
- : @see http://zorba.io/modules/latest/zorba.io/modules/store/static/indexes/ddl
- : @see http://zorba.io/modules/latest/zorba.io/modules/store/static/indexes/dml
- : @see http://zorba.io/modules/latest/zorba.io/modules/store/static/integrity-constraints/dml
- : @see http://zorba.io/modules/latest/zorba.io/errors
+ : @see <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/data_lifecycle">Data Lifecycle</a>
+ : @see <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/specifications/xqddf">XQuery Data Definition Facility</a>
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/modules/store/static/collections/dml
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/modules/store/static/collections/ddl
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/modules/store/static/indexes/ddl
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/modules/store/static/indexes/dml
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/modules/store/static/integrity-constraints/dml
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/errors
  :
  : @author Nicolae Brinza, Matthias Brantner, David Graf, Till Westmann, Markos Zaharioudakis
  : @project Zorba/Data Store/Integrity Constraints/Static Data Definition
  :)
-module namespace icddl = "http://zorba.io/modules/store/static/integrity-constraints/ddl";
+module namespace icddl = "https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/ddl";
 
-declare namespace zerr = "http://zorba.io/errors";
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "2.0";
 
 (:===========================================================================:)

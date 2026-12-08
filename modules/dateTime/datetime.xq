@@ -52,11 +52,11 @@ xquery version "3.0";
  : @project Zorba/XML and JSON Data Model/Atomic/Datetime
  :
  :)
-module namespace datetime = "http://zorba.io/modules/datetime";
+module namespace datetime = "https://zorba-processor.github.io/zorba/modules/datetime";
 
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "2.0";
 
 (:~

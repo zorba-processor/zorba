@@ -1,6 +1,6 @@
 (: CSV files with different headers: the records of each file have the
  : field names of its own header line. :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 import module namespace jn = "http://jsoniq.org/functions";
 
 declare variable $rbktPath as xs:string external;

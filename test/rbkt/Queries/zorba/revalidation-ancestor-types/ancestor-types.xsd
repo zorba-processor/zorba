@@ -1,6 +1,6 @@
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-           targetNamespace="http://zorba.io/test/revalidation-ancestor-types"
-           xmlns="http://zorba.io/test/revalidation-ancestor-types"
+           targetNamespace="https://zorba-processor.github.io/zorba/test/revalidation-ancestor-types"
+           xmlns="https://zorba-processor.github.io/zorba/test/revalidation-ancestor-types"
            elementFormDefault="qualified">
   <!-- r has element-only content: a typed r has no typed value -->
   <xs:element name="r">

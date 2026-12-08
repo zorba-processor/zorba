@@ -3,8 +3,8 @@
    names the limit, with where in the string it was exceeded. One element per
    line; the html and body elements that the parser adds count, so the limit
    is exceeded on line 255. :)
-import module namespace x = "http://zorba.io/modules/xml";
-declare namespace zerr = "http://zorba.io/errors";
+import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 declare function local:nest($n as xs:integer) as xs:string

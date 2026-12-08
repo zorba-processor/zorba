@@ -1,5 +1,5 @@
-module namespace m = "http://zorba.io/tests/dynamic-calls";
-declare namespace an = "http://zorba.io/annotations";
+module namespace m = "https://zorba-processor.github.io/zorba/tests/dynamic-calls";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare %an:assignable variable $m:g := 0;
 declare %an:sequential function m:bump() { $m:g := $m:g + 1; $m:g };
 declare variable $m:f := m:bump#0;

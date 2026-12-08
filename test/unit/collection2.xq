@@ -15,11 +15,11 @@
 :)
 
 
-import module namespace dml = "http://zorba.io/modules/store/static/collections/dml";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
 import module namespace mod2 = "http://www.mod2.ch/" at "file:///${CMAKE_CURRENT_BINARY_DIR}/collection2.xqlib";
 
-declare namespace ann = "http://zorba.io/annotations"; 
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations"; 
 declare namespace mod1 = "http://www.mod1.ch/";
 
 declare %ann:sequential function local:test() 

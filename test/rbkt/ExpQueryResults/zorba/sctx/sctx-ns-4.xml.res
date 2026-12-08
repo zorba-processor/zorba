@@ -1,2 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-http://zorba.io/test
+https://zorba-processor.github.io/zorba/test

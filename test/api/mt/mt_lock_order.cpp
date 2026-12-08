@@ -89,9 +89,9 @@ const char PROLOG[] =
   "import schema namespace s = 'urn:zorba:test:mt-lock-order'\n"
   "  at 'http://zorba-mt.test/lock-order/main.xsd';\n"
   "import module namespace ddl =\n"
-  "  'http://zorba.io/modules/store/dynamic/collections/ddl';\n"
+  "  'https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl';\n"
   "import module namespace dml =\n"
-  "  'http://zorba.io/modules/store/dynamic/collections/dml';\n";
+  "  'https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml';\n";
 
 const char VALIDATED[] =
   "validate { <s:order><s:code>ABC-12</s:code></s:order> }";

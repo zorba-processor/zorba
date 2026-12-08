@@ -394,7 +394,7 @@ void test_eval(Zorba* z)
 {
   SecurityPolicy const p = SecurityPolicy::unrestricted().setMaxExprDepth(50);
   std::string const q =
-    "import module namespace r = \"http://zorba.io/modules/reflection\";\n"
+    "import module namespace r = \"https://zorba-processor.github.io/zorba/modules/reflection\";\n"
     "r:eval(\"" + repeat("(", 60) + "1" + repeat(")", 60) + "\")";
   Outcome const o = run(z, p, q);
   if (o.code == "XQST0059")

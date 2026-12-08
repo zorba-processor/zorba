@@ -1,6 +1,6 @@
 (: One FLWOR over three formats: XML orders joined with JSON payments and
  : CSV customers; documents that failed to parse carry no content. :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 import module namespace jn = "http://jsoniq.org/functions";
 
 declare variable $rbktPath as xs:string external;

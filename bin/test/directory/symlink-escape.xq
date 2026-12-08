@@ -16,7 +16,7 @@
 
 (: Reads, with the file module, a symbolic link that points outside the
  : folder given to --directory. :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 import module namespace file = "http://expath.org/ns/file";
 
 file:read-text(concat($dir:root, "/link-out.xml"))

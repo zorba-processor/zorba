@@ -1,6 +1,6 @@
 import module namespace http = "http://www.zorba-xquery.com/modules/http-client";
 
-import module namespace doc = "http://zorba.io/modules/store/documents";
+import module namespace doc = "https://zorba-processor.github.io/zorba/modules/store/documents";
 
 declare namespace x = "http://www.zorba-xquery.com/http-test-data";
 

@@ -1,3 +1,3 @@
-import module namespace uri="http://zorba.io/modules/uri";
+import module namespace uri="https://zorba-processor.github.io/zorba/modules/uri";
 
 uri:parse("foo:bar%%")

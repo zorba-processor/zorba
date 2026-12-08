@@ -562,7 +562,7 @@ public:
   //
 
   static const char* ZORBA_NS_PREFIX; // http://www.zorba-xquery.com/
-  static const char* ZORBA_IO_NS_PREFIX; // http://zorba.io/
+  static const char* ZORBA_IO_NS_PREFIX; // https://zorba-processor.github.io/zorba/
   static const char* JSOUND_IO_NS_PREFIX; // http://jsound.io/
 
   // Namespaces of external modules declaring zorba builtin functions
@@ -756,6 +756,9 @@ public:
   static bool is_reserved_module(const zstring& ns);
 
   static zstring var_name(const store::Item*);
+
+  // The QName with its namespace mapped by uri::zorba_ns.
+  static store::Item_t zorba_qname(const store::Item* qname);
 
 public:
   SERIALIZABLE_CLASS(static_context);
@@ -1158,6 +1161,11 @@ public:
   bool is_known_collation(const std::string& uri) const;
 
   XQPCollator* get_collator(const std::string& uri, const QueryLoc& loc) const;
+
+protected:
+  std::string resolve_collation_uri(const std::string& uri) const;
+
+public:
 
   void set_default_collation(const std::string& uri, const QueryLoc& loc);
 

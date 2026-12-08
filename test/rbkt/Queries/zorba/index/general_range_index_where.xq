@@ -2,7 +2,7 @@ import module namespace m = "http://www.example.com/general-index-probe-gaps" at
                              "general_index_probe_gaps.xqlib";
 
 import module namespace dml =
-  "http://zorba.io/modules/store/static/collections/dml";
+  "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
 (: A general range index on the keys does not change what a WHERE clause
    selects with keys of types the index cannot probe. :)

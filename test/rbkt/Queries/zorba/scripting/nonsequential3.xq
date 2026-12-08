@@ -1,6 +1,6 @@
-import module namespace map = "http://zorba.io/modules/unordered-maps";
+import module namespace map = "https://zorba-processor.github.io/zorba/modules/unordered-maps";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %ann:nonsequential function local:foo() 
 {

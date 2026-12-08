@@ -24,7 +24,7 @@
 namespace zorba {
 namespace directory_config {
 
-char const module_ns[] = "http://zorba.io/modules/directory";
+char const module_ns[] = "https://zorba-processor.github.io/zorba/modules/directory";
 
 bool normalize( std::string *dir, std::string *error ) {
   std::string abs( *dir );

@@ -58,19 +58,19 @@ xquery version "3.0";
  : @project Zorba/XQDoc/XQDoc Core
  :
  :)
-module namespace xqd = "http://zorba.io/modules/xqdoc";
+module namespace xqd = "https://zorba-processor.github.io/zorba/modules/xqdoc";
 
-import module namespace fetch = "http://zorba.io/modules/fetch";
-import module namespace schema = "http://zorba.io/modules/schema";
+import module namespace fetch = "https://zorba-processor.github.io/zorba/modules/fetch";
+import module namespace schema = "https://zorba-processor.github.io/zorba/modules/schema";
 
 import schema namespace opt =
-  "http://zorba.io/modules/xqdoc-options";
+  "https://zorba-processor.github.io/zorba/modules/xqdoc-options";
 
-declare namespace an = "http://zorba.io/annotations";
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 
 declare option ver:module-version "2.0";
 
@@ -81,7 +81,7 @@ declare option ver:module-version "2.0";
  : @param $module-uri The URL of the module for which to
  :        generate XQDoc.
  : @return An element according to the xqdoc schema
- :  (<tt>http://zorba.io/modules/xqdoc.xsd</tt>).
+ :  (<tt>https://zorba-processor.github.io/zorba/modules/xqdoc.xsd</tt>).
  : @error zerr::ZXQD0002 if the xqdoc comments in the
  :  module contain invalid XML
  : @deprecated please use the fetch:content#1 and xqd:xqdoc-content#1 function
@@ -106,30 +106,29 @@ declare %an:nondeterministic function xqd:xqdoc(
  :
  : @param $module-uri The URL of the module for which to
  :        generate XQDoc.
- : @param $options XQDoc generation options, e.g.:
+ : @param $options XQDoc generation options, an opt:enable element (the former
+ :        namespace http://zorba.io/modules/xqdoc-options is accepted too;
+ :        another element raises err:XPTY0004), e.g.:
  : <pre>
- : &lt;enable xmlns="http://zorba.io/modules/xqdoc-options"
+ : &lt;enable xmlns="https://zorba-processor.github.io/zorba/modules/xqdoc-options"
  :   comments="true"
  :   functions="true"
  :   indexes="true"
  : /&gt;
  : </pre>
  : @return An element according to the xqdoc schema
- :  (<tt>http://zorba.io/modules/xqdoc.xsd</tt>).
+ :  (<tt>https://zorba-processor.github.io/zorba/modules/xqdoc.xsd</tt>).
  : @error zerr::ZXQD0002 if the xqdoc comments in the
  :  module contain invalid XML
  : @deprecated please use the fetch:content#1 and xqd:xqdoc-content#2 function
  :)
 declare %an:nondeterministic function xqd:xqdoc(
   $module-uri as xs:string,
-  $options as element(opt:enable)
+  $options as element()
 ) as element()
 {
   let $content := fetch:content($module-uri, "MODULE")
-  let $xqdoc-options := if ( schema:is-validated( $options ) ) then
-                              $options
-                            else
-                              validate { $options }
+  let $xqdoc-options := xqd:options($options, "xqd:xqdoc")
   return xqd:xqdoc-content-options-impl($content, $module-uri, $xqdoc-options)
 };
 
@@ -146,7 +145,7 @@ declare %private function xqd:xqdoc-content-impl(
  : @param $module The module (as string) for which to generate
  :  the XQDoc documentation.
  : @return An element according to the xqdoc schema
- :  (<tt>http://zorba.io/modules/xqdoc.xsd</tt>).
+ :  (<tt>https://zorba-processor.github.io/zorba/modules/xqdoc.xsd</tt>).
  : @error zerr::ZXQD0002 if the xqdoc comments in the
  :  module contain invalid XML
  :)
@@ -170,28 +169,27 @@ declare function xqd:xqdoc-content(
  :
  : @param $module The module (as string) for which to generate
  :  the XQDoc documentation.
- : @param $options XQDoc generation options, e.g.:
+ : @param $options XQDoc generation options, an opt:enable element (the former
+ :        namespace http://zorba.io/modules/xqdoc-options is accepted too;
+ :        another element raises err:XPTY0004), e.g.:
  : <pre>
- : &lt;enable xmlns="http://zorba.io/modules/xqdoc-options"
+ : &lt;enable xmlns="https://zorba-processor.github.io/zorba/modules/xqdoc-options"
  :   comments="true"
  :   functions="true"
  :   indexes="true"
  : &gt;
  : </pre>
  : @return An element according to the xqdoc schema
- :  (<tt>http://zorba.io/modules/xqdoc.xsd</tt>).
+ :  (<tt>https://zorba-processor.github.io/zorba/modules/xqdoc.xsd</tt>).
  : @error zerr::ZXQD0002 if the xqdoc comments in the
  :  module contain invalid XML
  :)
 declare function xqd:xqdoc-content(
   $module as xs:string,
-  $options as element(opt:enable)
+  $options as element()
 ) as element()
 {
-  let $xqdoc-options := if ( schema:is-validated( $options ) ) then
-                              $options
-                            else
-                              validate { $options }
+  let $xqdoc-options := xqd:options($options, "xqd:xqdoc-content")
   return xqd:xqdoc-content-options-impl($module, "", $xqdoc-options)
 };
 
@@ -201,3 +199,53 @@ declare %private function xqd:xqdoc-content-options-impl(
   $options as element()
 ) as element() external;
 
+(: The validated opt:enable element of the options. An element under a former
+   Zorba namespace (http://zorba.io/, http://www.zorba.io/) is copied into the
+   current one first. Another element raises err:XPTY0004, as the parameter
+   type element(opt:enable) did. :)
+declare %private function xqd:options(
+  $options as element(),
+  $function as xs:string
+) as element(opt:enable)
+{
+  let $current :=
+    if ( xqd:current-name( node-name( $options ) ) eq node-name( $options ) )
+    then $options
+    else xqd:current-namespace( $options )
+  return
+    if ( node-name( $current ) ne xs:QName( "opt:enable" ) )
+    then fn:error( xs:QName( "err:XPTY0004" ),
+                   concat( "element(Q{", namespace-uri( $options ), "}",
+                           local-name( $options ), ") cannot be ",
+                           "promoted to parameter type element(opt:enable) ",
+                           "of function ", $function, "()" ) )
+    else if ( schema:is-validated( $current ) )
+    then $current
+    else validate { $current }
+};
+
+declare %private function xqd:current-namespace( $node as node() ) as node()
+{
+  typeswitch ( $node )
+  case element() return
+    element { xqd:current-name( node-name( $node ) ) }
+    {
+      $node/@* ! xqd:current-namespace( . ),
+      $node/node() ! xqd:current-namespace( . )
+    }
+  case attribute() return
+    attribute { xqd:current-name( node-name( $node ) ) } { string( $node ) }
+  default return $node
+};
+
+declare %private function xqd:current-name( $name as xs:QName ) as xs:QName
+{
+  let $ns := namespace-uri-from-QName( $name )
+  let $former := ( "http://zorba.io/", "http://www.zorba.io/" )[ starts-with( $ns, . ) ]
+  return
+    if ( exists( $former ) )
+    then QName( concat( "https://zorba-processor.github.io/zorba/",
+                        substring-after( $ns, $former ) ),
+                string( $name ) )
+    else $name
+};

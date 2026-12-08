@@ -14,7 +14,7 @@
 
 DECLARE_ZORBA_MODULE(
   FILE sleep.xq
-  URI "http://zorba.io/modules/sleep"
+  URI "https://zorba-processor.github.io/zorba/modules/sleep"
   VERSION 1.0
 )
 

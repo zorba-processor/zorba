@@ -14,4 +14,4 @@
 
 # debugger client DBGP message handler module
 DECLARE_ZORBA_MODULE (FILE dbgp-message-handler.xq VERSION 1.0
-  URI "http://zorba.io/modules/dbgp-message-handler")
+  URI "https://zorba-processor.github.io/zorba/modules/dbgp-message-handler")

@@ -1,8 +1,8 @@
 import schema namespace s = "http://www.zorba-xquery.org/schema" at "simple2.xsd";
 
-import module namespace schema = "http://zorba.io/modules/schema";
+import module namespace schema = "https://zorba-processor.github.io/zorba/modules/schema";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare variable $var := ();
 

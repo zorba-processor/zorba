@@ -1,6 +1,6 @@
 (: Comments and PIs in the internal DTD subset are not fragment nodes. :)
-import module namespace x = "http://zorba.io/modules/xml";
-import schema namespace opt = "http://zorba.io/modules/xml-options";
+import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
+import schema namespace opt = "https://zorba-processor.github.io/zorba/modules/xml-options";
 
 x:parse(
 "<!DOCTYPE a [<!-- note --><?pi data?><!ENTITY e 'x'>]><a>&amp;e;</a>",

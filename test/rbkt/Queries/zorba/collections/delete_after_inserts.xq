@@ -5,11 +5,11 @@ import module namespace m = "http://www.example.com/delete-after-inserts" at
                              "delete_after_inserts.xqlib";
 
 import module namespace ddl =
-  "http://zorba.io/modules/store/static/collections/ddl";
+  "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
 import module namespace dml =
-  "http://zorba.io/modules/store/static/collections/dml";
+  "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 import module namespace iddl =
-  "http://zorba.io/modules/store/static/indexes/ddl";
+  "https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl";
 
 (: Outside a function: statements of the main module. :)
 ddl:create(xs:QName("m:c"));

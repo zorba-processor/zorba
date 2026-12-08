@@ -1,5 +1,5 @@
 
-import module namespace zorba-schema = "http://zorba.io/modules/schema";
+import module namespace zorba-schema = "https://zorba-processor.github.io/zorba/modules/schema";
 import schema namespace xp = "http://www.w3.org/2005/xpath-functions";
 
 let $result := fn:analyze-string(

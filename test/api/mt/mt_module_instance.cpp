@@ -93,7 +93,7 @@ mt_module_instance(int, char*[])
     auto lQuery = [](std::string const& aValue)
     {
       return std::string("declare namespace m = '") + MODULE_URI + "';\n"
-        "declare namespace an = 'http://zorba.io/annotations';\n"
+        "declare namespace an = 'https://zorba-processor.github.io/zorba/annotations';\n"
         "declare %an:nondeterministic function m:echo($s as xs:string)"
         " as xs:string external;\n"
         "m:echo('" + aValue + "')";

@@ -41,13 +41,13 @@ const unsigned DOCUMENTS = 60;
 // The last element is among the last nodes the document's destruction
 // unregisters.
 const char* const PRODUCE =
-  "import module namespace ref = 'http://zorba.io/modules/reference';\n"
+  "import module namespace ref = 'https://zorba-processor.github.io/zorba/modules/reference';\n"
   "let $d := document { <doc>{ for $i in 1 to 2000\n"
   "                            return <e n='{$i}'>text</e> }</doc> }\n"
   "return ($d, string(ref:reference($d/doc/e[last()])))\n";
 
 const char* const CONSUME =
-  "import module namespace ref = 'http://zorba.io/modules/reference';\n"
+  "import module namespace ref = 'https://zorba-processor.github.io/zorba/modules/reference';\n"
   "declare variable $r external;\n"
   "for $k in 1 to 200\n"
   "let $n := ref:dereference($r)\n"

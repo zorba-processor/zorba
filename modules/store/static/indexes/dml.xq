@@ -21,31 +21,31 @@ xquery version "3.0";
  : declared in the prolog of a module.
  : <p/>
  : This module is part of
- : <a href="http://zorba.io/documentation/latest/zorba/specifications/xqddf">Zorba's XQuery Data Definition Facility</a>.
+ : <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/specifications/xqddf">Zorba's XQuery Data Definition Facility</a>.
  : All the indexes managed by this module have to be pre-declared in the prolog
  : of a library module.
  : Please refer to the
- : <a href="http://zorba.io/documentation/latest/zorba/architecture/data_lifecycle">general documentation</a>
+ : <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/data_lifecycle">general documentation</a>
  : for more information and examples.
  :
- : @see <a href="http://zorba.io/documentation/latest/zorba/architecture/data_lifecycle">Data Lifecycle</a>
- : @see <a href="http://zorba.io/documentation/latest/zorba/specifications/xqddf">XQuery Data Definition Facility</a>
- : @see http://zorba.io/modules/latest/zorba.io/modules/store/static/indexes/ddl
- : @see http://zorba.io/modules/latest/zorba.io/modules/store/static/collections/dml
- : @see http://zorba.io/modules/latest/zorba.io/modules/store/static/collections/ddl
- : @see http://zorba.io/modules/latest/zorba.io/modules/store/static/integrity-constraints/ddl
- : @see http://zorba.io/modules/latest/zorba.io/modules/store/static/integrity-constraints/dml
- : @see http://zorba.io/modules/latest/zorba.io/errors
+ : @see <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/data_lifecycle">Data Lifecycle</a>
+ : @see <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/specifications/xqddf">XQuery Data Definition Facility</a>
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/modules/store/static/indexes/ddl
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/modules/store/static/collections/dml
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/modules/store/static/collections/ddl
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/modules/store/static/integrity-constraints/ddl
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/modules/store/static/integrity-constraints/dml
+ : @see https://zorba-processor.github.io/zorba/modules/latest/zorba.io/errors
  :
  : @author Zorba Team
  : @project Zorba/Data Store/Indexes/Static Data Manipulation
  :)
-module namespace idml = "http://zorba.io/modules/store/static/indexes/dml";
+module namespace idml = "https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml";
 
-declare namespace an = "http://zorba.io/annotations";
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "2.0";
 
 (:===========================================================================:)
@@ -346,7 +346,7 @@ declare updating function idml:refresh-index( $name as xs:QName )
  : Gets a sequence of all keys contained in the index with the given name.
  : Each element has the following structure:
  :  <pre highlight-as="xml">
- :   &lt;key xmlns="http://zorba.io/modules/store/static/indexes/dml"&gt;
+ :   &lt;key xmlns="https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml"&gt;
  :     &lt;attribute value="key1_value"/&gt;
  :     &lt;attribute value="key2_value"/&gt;
  :     &lt;attribute value="key3_value"/&gt;

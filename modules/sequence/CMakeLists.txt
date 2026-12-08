@@ -13,6 +13,6 @@
 # limitations under the License.
 
 DECLARE_ZORBA_MODULE(FILE sequence.xq VERSION 1.0
-  URI "http://zorba.io/modules/sequence")
+  URI "https://zorba-processor.github.io/zorba/modules/sequence")
 
 # vim:set et sw=2 ts=2:

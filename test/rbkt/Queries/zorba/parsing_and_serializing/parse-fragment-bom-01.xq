@@ -1,7 +1,7 @@
 (: A byte order mark without a text declaration is not content, and does
  : not hide a following DOCTYPE. :)
-import module namespace x = "http://zorba.io/modules/xml";
-import schema namespace opt = "http://zorba.io/modules/xml-options";
+import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
+import schema namespace opt = "https://zorba-processor.github.io/zorba/modules/xml-options";
 
 count(fn:parse-xml-fragment("&#xFEFF;<a/>")/node()),
 x:parse(

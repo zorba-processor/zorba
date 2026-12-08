@@ -14,7 +14,7 @@
  : limitations under the License.
 :)
 
-import module namespace util = "http://zorba.io/diagnostic/util"
+import module namespace util = "https://zorba-processor.github.io/zorba/diagnostic/util"
   at "diagnostic_util.xq";
 
 declare function local:declare-qname-classes( $doc ) as xs:string*

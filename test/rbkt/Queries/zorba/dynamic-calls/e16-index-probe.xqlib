@@ -1,6 +1,6 @@
-module namespace e = "http://zorba.io/tests/dynamic-calls-index";
-import module namespace dml = "http://zorba.io/modules/store/static/collections/dml";
-declare namespace an = "http://zorba.io/annotations";
+module namespace e = "https://zorba-processor.github.io/zorba/tests/dynamic-calls-index";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare %an:ordered collection e:foo as element(a)*;
 declare %an:automatic %an:value-equality index e:by-id
 on nodes dml:collection(xs:QName("e:foo"))

@@ -1,5 +1,5 @@
 (: An "and" or "or" with a constant operand evaluates its other operand first, as at O0. :)
-import module namespace ref = "http://zorba.io/modules/reference";
+import module namespace ref = "https://zorba-processor.github.io/zorba/modules/reference";
 let $a := <a/>, $b := <b/>
 return (
   (string-length(ref:reference($a)) gt 0 and false()), ref:has-reference($a),

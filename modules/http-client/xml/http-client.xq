@@ -79,7 +79,7 @@ xquery version "3.0";
  : HTML to XHTML. The HTML module is supported by the Zorba team, but it is
  : not a "core module", meaning that it is not shipped with every Zorba
  : installation and may not be available. See
- : <a href="http://zorba.io/download">the Zorba downloads
+ : <a href="https://zorba-processor.github.io/zorba/download">the Zorba downloads
  : page</a> for information about obtaining this module if you do not
  : have it.</p>
  : 
@@ -250,14 +250,14 @@ xquery version "3.0";
 module namespace http = "http://www.zorba-xquery.com/modules/http-client";
 
 import module namespace error = "http://expath.org/ns/error";
-import module namespace json-http = "http://zorba.io/modules/http-client";
-import module namespace http-wrapper = "http://zorba.io/modules/http-client-wrapper";
+import module namespace json-http = "https://zorba-processor.github.io/zorba/modules/http-client";
+import module namespace http-wrapper = "https://zorba-processor.github.io/zorba/modules/http-client-wrapper";
 import module namespace libjn = "http://jsoniq.org/function-library";
 
 import schema namespace http-schema = "http://expath.org/ns/http-client";
 
-declare namespace an = "http://zorba.io/annotations";
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 declare namespace ser  = "http://www.w3.org/2010/xslt-xquery-serialization";
 declare namespace jn = "http://jsoniq.org/functions";

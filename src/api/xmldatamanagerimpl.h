@@ -17,6 +17,8 @@
 #ifndef ZORBA_XMLDATAMANAGER_IMPL_H
 #define ZORBA_XMLDATAMANAGER_IMPL_H
 
+#include <memory>
+
 #include <zorba/xmldatamanager.h>
 
 #include <zorba/api_shared_types.h>
@@ -59,8 +61,8 @@ protected:
 
   // allow for lazy creation
   mutable DocumentManagerImpl      * theDocManager;
-  mutable CollectionManagerImpl    * theColManager;
-  mutable CollectionManagerImpl    * theW3CColManager;
+  mutable std::unique_ptr<CollectionManagerImpl> theColManager;
+  mutable std::unique_ptr<CollectionManagerImpl> theW3CColManager;
 
 #ifndef ZORBA_NO_FULL_TEXT
   internal::StemmerProviderWrapper * theStemmerProviderWrapper;

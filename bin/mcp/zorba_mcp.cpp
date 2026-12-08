@@ -58,7 +58,7 @@ char const usage[] =
   "\n"
   "An MCP server (stdio transport) over the Zorba JSONiq/XQuery processor.\n"
   "Queries run under the secure policy, reading only files under --root\n"
-  "(bound to $dir:root of http://zorba.io/modules/directory).\n"
+  "(bound to $dir:root of https://zorba-processor.github.io/zorba/modules/directory).\n"
   "\n"
   "  --root <dir>         the directory of documents to query (required)\n"
   "  --queries <dir>      each <name>.jq file becomes a tool <name>; its\n"

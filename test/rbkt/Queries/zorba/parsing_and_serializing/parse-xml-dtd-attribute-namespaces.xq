@@ -1,7 +1,7 @@
 (: With DTD validation, attributes that share a local name in different
  : namespaces each keep their own value. :)
-import module namespace x = "http://zorba.io/modules/xml";
-import schema namespace opt = "http://zorba.io/modules/xml-options";
+import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
+import schema namespace opt = "https://zorba-processor.github.io/zorba/modules/xml-options";
 
 let $e := x:parse("<?xml version='1.0'?>
 <!DOCTYPE e [

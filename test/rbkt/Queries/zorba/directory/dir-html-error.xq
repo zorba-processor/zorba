@@ -1,6 +1,6 @@
 (: An HTML file that cannot be parsed (nested more than 256 levels deep)
  : yields the per-file error record, as a malformed XML or JSON file does. :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 
 declare variable $rbktPath as xs:string external;
 declare variable $root := concat($rbktPath, "/Queries/zorba/directory/html-tree");

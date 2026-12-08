@@ -1,7 +1,7 @@
 (: Ground truth of t14_fires_near_quakes (see tasks/tasks.json). The latitude
  : prefilter (100 km < 0.9 degrees of latitude) only skips pairs that cannot
  : be within 100 km. :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 import module namespace jn = "http://jsoniq.org/functions";
 declare namespace math = "http://www.w3.org/2005/xpath-functions/math";
 

@@ -20,10 +20,10 @@ jsoniq version "1.0";
  : This module contains internal test functions.
  : @author Federico Cavalieri
  :)
-module namespace tests = "http://zorba.io/modules/util-tests";
+module namespace tests = "https://zorba-processor.github.io/zorba/modules/util-tests";
 
-declare namespace an = "http://zorba.io/annotations";
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 
 declare option ver:module-version "1.0";
 

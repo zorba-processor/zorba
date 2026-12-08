@@ -1,8 +1,8 @@
 
 
-declare namespace opt = "http://zorba.io/options/optimizer";
+declare namespace opt = "https://zorba-processor.github.io/zorba/options/optimizer";
 
-import module namespace node = "http://zorba.io/modules/node";
+import module namespace node = "https://zorba-processor.github.io/zorba/modules/node";
 
 declare copy-namespaces no-preserve, inherit;
 

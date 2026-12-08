@@ -1,6 +1,6 @@
 declare namespace http = "http://test.example.com/modules/http";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare variable $http:var := "";
 

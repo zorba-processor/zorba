@@ -26,9 +26,9 @@ xquery version "1.0";
  : @library <a href="http://curl.haxx.se/download.html">libcurl</a>
  : @project Zorba/cURL Utility
  :)
-module namespace util-curl = "http://zorba.io/modules/util-curl";
+module namespace util-curl = "https://zorba-processor.github.io/zorba/modules/util-curl";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (: vim:set et sw=2 ts=2: :)

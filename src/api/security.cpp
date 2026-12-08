@@ -21,6 +21,7 @@
 #include <zorba/security.h>
 
 #include "util/security_check.h"
+#include "util/uri_util.h"
 
 namespace zorba {
 
@@ -280,7 +281,8 @@ SecurityPolicy& SecurityPolicy::addNetworkPrefix(const String& aUrlPrefix)
 
 SecurityPolicy& SecurityPolicy::addNativeModule(const String& aNamespaceURI)
 {
-  theImpl->theNativeModules.push_back(aNamespaceURI);
+  zstring const lUri(aNamespaceURI.c_str());
+  theImpl->theNativeModules.push_back(String(uri::zorba_ns(lUri).c_str()));
   return *this;
 }
 

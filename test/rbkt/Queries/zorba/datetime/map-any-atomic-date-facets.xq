@@ -2,7 +2,7 @@
    eq does not compare an xs:date with an xs:dateTime or an xs:gYear, so such keys
    are not equal even when they denote the same instant. Many keys, so that dates
    and dateTimes meet in the same hash bucket. :)
-import module namespace map = "http://zorba.io/modules/unordered-maps";
+import module namespace map = "https://zorba-processor.github.io/zorba/modules/unordered-maps";
 variable $r := ();
 map:create("dt-facets", xs:QName("xs:anyAtomicType"));
 for $i in 0 to 2999

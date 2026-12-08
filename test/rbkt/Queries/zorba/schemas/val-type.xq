@@ -1,5 +1,5 @@
 import module namespace 
-    fn-zorba-util="http://zorba.io/modules/schema";
+    fn-zorba-util="https://zorba-processor.github.io/zorba/modules/schema";
 
 import schema namespace 
   s = "http://www.zorba-xquery.com/simple.xsd" 

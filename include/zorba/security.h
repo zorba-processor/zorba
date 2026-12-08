@@ -100,9 +100,10 @@ enum class Capability : uint32_t {
  * policy and why, e.g. <code>access denied by security policy (requires
  * capability RemoteImport)</code>:
  * - module or schema import: \c err:XQST0059;
- *   A module or schema whose URL host is zorba.io or www.zorba.io is never
- *   fetched over the network, under any policy: the import fails as a module
- *   that is not installed.
+ *   A module or schema whose URL is under
+ *   https://zorba-processor.github.io/zorba/ or whose host is zorba.io or
+ *   www.zorba.io is never fetched over the network, under any policy: the
+ *   import fails as a module that is not installed.
  * - fn:doc: \c err:FODC0002 (fn:doc-available returns false);
  * - fn:unparsed-text, fn:unparsed-text-lines: \c err:FOUT1170
  *   (fn:unparsed-text-available returns false);
@@ -223,7 +224,9 @@ public:
    * is loaded only for a module whose target namespace URI is in the list;
    * importing any other module that is implemented by a native library
    * raises \c zerr:ZXQP0067. URIs are compared as strings, without the
-   * version fragment of the import (e.g. "http://expath.org/ns/file").
+   * version fragment of the import (e.g. "http://expath.org/ns/file"). A
+   * namespace under the former base http://zorba.io/ or http://www.zorba.io/
+   * is stored under the current one, https://zorba-processor.github.io/zorba/.
    * Modules written entirely in XQuery or JSONiq, and the built-in modules,
    * do not need an entry.
    *

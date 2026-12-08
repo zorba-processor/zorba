@@ -1,6 +1,6 @@
 (: A file with an unknown extension is listed without a format and reported
  : as unsupported. :)
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 import module namespace jn = "http://jsoniq.org/functions";
 
 declare variable $rbktPath as xs:string external;

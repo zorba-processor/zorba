@@ -912,14 +912,14 @@
 </g>
 <!-- 41 -->
 <g id="node163" class="node"><title>41</title>
-<a xlink:href="../zorba.io_modules_http-client-wrapper.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/http-client-wrapper">
+<a xlink:href="../zorba.io_modules_http-client-wrapper.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/http-client-wrapper">
 <ellipse fill="white" stroke="white" cx="6012" cy="-286" rx="78.4642" ry="18"/>
 <text text-anchor="middle" x="6012" y="-282.3" font-family="Times,serif" font-size="14.00" fill="red">http-client-wrapper</text>
 </a>
 </g>
 <!-- 49&#45;&gt;41 -->
 <g id="edge218" class="edge"><title>49-&gt;41</title>
-<a xlink:title="FROM: http://expath.org/ns/http-client, TO: http://zorba.io/modules/http-client-wrapper">
+<a xlink:title="FROM: http://expath.org/ns/http-client, TO: https://zorba-processor.github.io/zorba/modules/http-client-wrapper">
 <path fill="none" stroke="black" d="M7107.53,-383.903C6973.47,-383.104 6574.68,-377.083 6247,-335 6187.23,-327.324 6119.95,-312.989 6072.74,-301.976"/>
 <polygon fill="black" stroke="black" points="6073.52,-298.563 6062.98,-299.68 6071.91,-305.377 6073.52,-298.563"/>
 </a>
@@ -957,28 +957,28 @@
 </g>
 <!-- 52 -->
 <g id="node32" class="node"><title>52</title>
-<a xlink:href="../zorba.io_modules_oracle-nosqldb.html" xlink:title="(External module) module uri=http://zorba.io/modules/oracle-nosqldb">
+<a xlink:href="../zorba.io_modules_oracle-nosqldb.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/oracle-nosqldb">
 <ellipse fill="white" stroke="white" cx="6520" cy="-660" rx="63.0666" ry="18"/>
 <text text-anchor="middle" x="6520" y="-656.3" font-family="Times,serif" font-size="14.00" fill="green">oracle-nosqldb</text>
 </a>
 </g>
 <!-- 3 -->
 <g id="node65" class="node"><title>3</title>
-<a xlink:href="../zorba.io_modules_base64.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/base64">
+<a xlink:href="../zorba.io_modules_base64.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/base64">
 <ellipse fill="white" stroke="white" cx="2151" cy="-538" rx="35.1455" ry="18"/>
 <text text-anchor="middle" x="2151" y="-534.3" font-family="Times,serif" font-size="14.00" fill="red">base64</text>
 </a>
 </g>
 <!-- 52&#45;&gt;3 -->
 <g id="edge224" class="edge"><title>52-&gt;3</title>
-<a xlink:title="FROM: http://zorba.io/modules/oracle-nosqldb, TO: http://zorba.io/modules/base64">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/oracle-nosqldb, TO: https://zorba-processor.github.io/zorba/modules/base64">
 <path fill="none" stroke="black" d="M6465.29,-650.91C6407.29,-642.766 6312.92,-630.75 6231,-626 6127.12,-619.977 2588.34,-630.167 2485,-618 2376.25,-605.196 2251.52,-570.065 2189.79,-551.26"/>
 <polygon fill="black" stroke="black" points="2190.67,-547.869 2180.08,-548.278 2188.61,-554.56 2190.67,-547.869"/>
 </a>
 </g>
 <!-- 58 -->
 <g id="node34" class="node"><title>58</title>
-<a xlink:href="../zorba.io_modules_sqlite.html" xlink:title="(External module) module uri=http://zorba.io/modules/sqlite">
+<a xlink:href="../zorba.io_modules_sqlite.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/sqlite">
 <ellipse fill="white" stroke="white" cx="6637" cy="-660" rx="29.3479" ry="18"/>
 <text text-anchor="middle" x="6637" y="-656.3" font-family="Times,serif" font-size="14.00" fill="green">sqlite</text>
 </a>
@@ -995,14 +995,14 @@
 </g>
 <!-- 58&#45;&gt;SQLite -->
 <g id="edge144" class="edge"><title>58-&gt;SQLite</title>
-<a xlink:title="FROM: http://zorba.io/modules/sqlite, TO: SQLite">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/sqlite, TO: SQLite">
 <path fill="none" stroke="red" d="M6651.11,-644.175C6658.66,-637.291 6668.54,-629.802 6679,-626 6692.27,-621.176 6922.56,-627.499 6933,-618 7019.69,-539.155 6995.6,-378.227 6981.68,-314.178"/>
 <polygon fill="red" stroke="red" points="6985.01,-313.049 6979.38,-304.07 6978.18,-314.596 6985.01,-313.049"/>
 </a>
 </g>
 <!-- 55 -->
 <g id="node38" class="node"><title>55</title>
-<a xlink:href="../zorba.io_modules_archive.html" xlink:title="(External module) module uri=http://zorba.io/modules/archive">
+<a xlink:href="../zorba.io_modules_archive.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/archive">
 <ellipse fill="white" stroke="white" cx="6183" cy="-660" rx="36.096" ry="18"/>
 <text text-anchor="middle" x="6183" y="-656.3" font-family="Times,serif" font-size="14.00" fill="green">archive</text>
 </a>
@@ -1019,7 +1019,7 @@
 </g>
 <!-- 55&#45;&gt;libarchive -->
 <g id="edge142" class="edge"><title>55-&gt;libarchive</title>
-<a xlink:title="FROM: http://zorba.io/modules/archive, TO: libarchive">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/archive, TO: libarchive">
 <path fill="none" stroke="red" d="M6217.45,-654.002C6253.4,-648.083 6311,-636.607 6358,-618 6591.83,-525.432 6650.99,-491.309 6848,-335 6856.59,-328.184 6865.07,-319.73 6872.31,-311.825"/>
 <polygon fill="red" stroke="red" points="6875.07,-313.986 6879.09,-304.184 6869.83,-309.338 6875.07,-313.986"/>
 </a>
@@ -1040,42 +1040,42 @@
 </g>
 <!-- 77 -->
 <g id="node46" class="node"><title>77</title>
-<a xlink:href="../zorba.io_modules_data-cleaning_character-based-string-similarity.html" xlink:title="(External module) module uri=http://zorba.io/modules/data-cleaning/character-based-string-similarity">
+<a xlink:href="../zorba.io_modules_data-cleaning_character-based-string-similarity.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/data-cleaning/character-based-string-similarity">
 <ellipse fill="white" stroke="white" cx="5120" cy="-286" rx="126.133" ry="18"/>
 <text text-anchor="middle" x="5120" y="-282.3" font-family="Times,serif" font-size="14.00" fill="green">character-based-string-similarity</text>
 </a>
 </g>
 <!-- 78 -->
 <g id="node48" class="node"><title>78</title>
-<a xlink:href="../zorba.io_modules_data-cleaning_consolidation.html" xlink:title="(External module) module uri=http://zorba.io/modules/data-cleaning/consolidation">
+<a xlink:href="../zorba.io_modules_data-cleaning_consolidation.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/data-cleaning/consolidation">
 <ellipse fill="white" stroke="white" cx="5043" cy="-385" rx="57.2688" ry="18"/>
 <text text-anchor="middle" x="5043" y="-381.3" font-family="Times,serif" font-size="14.00" fill="green">consolidation</text>
 </a>
 </g>
 <!-- 78&#45;&gt;77 -->
 <g id="edge256" class="edge"><title>78-&gt;77</title>
-<a xlink:title="FROM: http://zorba.io/modules/data-cleaning/consolidation, TO: http://zorba.io/modules/data-cleaning/character-based-string-similarity">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/data-cleaning/consolidation, TO: https://zorba-processor.github.io/zorba/modules/data-cleaning/character-based-string-similarity">
 <path fill="none" stroke="black" d="M5056.41,-367.104C5068.48,-351.897 5086.38,-329.348 5100.12,-312.046"/>
 <polygon fill="black" stroke="black" points="5103.01,-314.036 5106.48,-304.028 5097.52,-309.684 5103.01,-314.036"/>
 </a>
 </g>
 <!-- 83 -->
 <g id="node60" class="node"><title>83</title>
-<a xlink:href="../zorba.io_modules_data-cleaning_set-similarity.html" xlink:title="(External module) module uri=http://zorba.io/modules/data-cleaning/set-similarity">
+<a xlink:href="../zorba.io_modules_data-cleaning_set-similarity.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/data-cleaning/set-similarity">
 <ellipse fill="white" stroke="white" cx="4912" cy="-286" rx="57.2688" ry="18"/>
 <text text-anchor="middle" x="4912" y="-282.3" font-family="Times,serif" font-size="14.00" fill="green">set-similarity</text>
 </a>
 </g>
 <!-- 78&#45;&gt;83 -->
 <g id="edge254" class="edge"><title>78-&gt;83</title>
-<a xlink:title="FROM: http://zorba.io/modules/data-cleaning/consolidation, TO: http://zorba.io/modules/data-cleaning/set-similarity">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/data-cleaning/consolidation, TO: https://zorba-processor.github.io/zorba/modules/data-cleaning/set-similarity">
 <path fill="none" stroke="black" d="M5021.66,-368.199C4999.87,-352.064 4965.87,-326.891 4941.51,-308.851"/>
 <polygon fill="black" stroke="black" points="4943.45,-305.932 4933.33,-302.794 4939.28,-311.558 4943.45,-305.932"/>
 </a>
 </g>
 <!-- 79 -->
 <g id="node50" class="node"><title>79</title>
-<a xlink:href="../zorba.io_modules_data-cleaning_conversion.html" xlink:title="(External module) module uri=http://zorba.io/modules/data-cleaning/conversion">
+<a xlink:href="../zorba.io_modules_data-cleaning_conversion.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/data-cleaning/conversion">
 <ellipse fill="white" stroke="white" cx="5292" cy="-538" rx="49.0941" ry="18"/>
 <text text-anchor="middle" x="5292" y="-534.3" font-family="Times,serif" font-size="14.00" fill="green">conversion</text>
 </a>
@@ -1089,126 +1089,126 @@
 </g>
 <!-- 79&#45;&gt;39 -->
 <g id="edge258" class="edge"><title>79-&gt;39</title>
-<a xlink:title="FROM: http://zorba.io/modules/data-cleaning/conversion, TO: http://www.zorba-xquery.com/modules/http-client">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/data-cleaning/conversion, TO: http://www.zorba-xquery.com/modules/http-client">
 <path fill="none" stroke="black" d="M5341.34,-536.396C5478,-534.347 5854.47,-526.011 5901,-496 5930.1,-477.231 5945.86,-439.037 5953.59,-412.979"/>
 <polygon fill="black" stroke="black" points="5956.97,-413.889 5956.26,-403.318 5950.23,-412.025 5956.97,-413.889"/>
 </a>
 </g>
 <!-- 8 -->
 <g id="node190" class="node"><title>8</title>
-<a xlink:href="../www.zorba-xquery.com_modules_reflection.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/reflection">
+<a xlink:href="../www.zorba-xquery.com_modules_reflection.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/reflection">
 <ellipse fill="white" stroke="white" cx="6175" cy="-385" rx="44.2946" ry="18"/>
 <text text-anchor="middle" x="6175" y="-381.3" font-family="Times,serif" font-size="14.00" fill="red">reflection</text>
 </a>
 </g>
 <!-- 79&#45;&gt;8 -->
 <g id="edge260" class="edge"><title>79-&gt;8</title>
-<a xlink:title="FROM: http://zorba.io/modules/data-cleaning/conversion, TO: http://zorba.io/modules/reflection">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/data-cleaning/conversion, TO: https://zorba-processor.github.io/zorba/modules/reflection">
 <path fill="none" stroke="black" d="M5340.25,-533.988C5441.03,-527.765 5681.28,-513.298 5883,-504 5895.22,-503.437 6092.35,-502.011 6103,-496 6135.08,-477.896 6155.33,-438.903 6165.91,-412.553"/>
 <polygon fill="black" stroke="black" points="6169.21,-413.733 6169.5,-403.142 6162.67,-411.239 6169.21,-413.733"/>
 </a>
 </g>
 <!-- 80 -->
 <g id="node52" class="node"><title>80</title>
-<a xlink:href="../zorba.io_modules_data-cleaning_hybrid-string-similarity.html" xlink:title="(External module) module uri=http://zorba.io/modules/data-cleaning/hybrid-string-similarity">
+<a xlink:href="../zorba.io_modules_data-cleaning_hybrid-string-similarity.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/data-cleaning/hybrid-string-similarity">
 <ellipse fill="white" stroke="white" cx="4831" cy="-538" rx="93.3873" ry="18"/>
 <text text-anchor="middle" x="4831" y="-534.3" font-family="Times,serif" font-size="14.00" fill="green">hybrid-string-similarity</text>
 </a>
 </g>
 <!-- 80&#45;&gt;77 -->
 <g id="edge266" class="edge"><title>80-&gt;77</title>
-<a xlink:title="FROM: http://zorba.io/modules/data-cleaning/hybrid-string-similarity, TO: http://zorba.io/modules/data-cleaning/character-based-string-similarity">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/data-cleaning/hybrid-string-similarity, TO: https://zorba-processor.github.io/zorba/modules/data-cleaning/character-based-string-similarity">
 <path fill="none" stroke="black" d="M4871.42,-521.738C4890.94,-515.062 4914.88,-507.879 4937,-504 4956.28,-500.618 5099.24,-509.925 5113,-496 5125.47,-483.376 5122.98,-368.112 5121.1,-314.362"/>
 <polygon fill="black" stroke="black" points="5124.59,-314.048 5120.73,-304.183 5117.6,-314.305 5124.59,-314.048"/>
 </a>
 </g>
 <!-- 82 -->
 <g id="node58" class="node"><title>82</title>
-<a xlink:href="../zorba.io_modules_data-cleaning_phonetic-string-similarity.html" xlink:title="(External module) module uri=http://zorba.io/modules/data-cleaning/phonetic-string-similarity">
+<a xlink:href="../zorba.io_modules_data-cleaning_phonetic-string-similarity.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/data-cleaning/phonetic-string-similarity">
 <ellipse fill="white" stroke="white" cx="5240" cy="-385" rx="100.611" ry="18"/>
 <text text-anchor="middle" x="5240" y="-381.3" font-family="Times,serif" font-size="14.00" fill="green">phonetic-string-similarity</text>
 </a>
 </g>
 <!-- 80&#45;&gt;82 -->
 <g id="edge268" class="edge"><title>80-&gt;82</title>
-<a xlink:title="FROM: http://zorba.io/modules/data-cleaning/hybrid-string-similarity, TO: http://zorba.io/modules/data-cleaning/phonetic-string-similarity">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/data-cleaning/hybrid-string-similarity, TO: https://zorba-processor.github.io/zorba/modules/data-cleaning/phonetic-string-similarity">
 <path fill="none" stroke="black" d="M4871.42,-521.709C4890.94,-515.027 4914.88,-507.847 4937,-504 4978.2,-496.836 5086.53,-512.394 5125,-496 5166.97,-478.114 5202.64,-437.535 5222.68,-410.98"/>
 <polygon fill="black" stroke="black" points="5225.52,-413.027 5228.63,-402.897 5219.88,-408.879 5225.52,-413.027"/>
 </a>
 </g>
 <!-- 80&#45;&gt;83 -->
 <g id="edge262" class="edge"><title>80-&gt;83</title>
-<a xlink:title="FROM: http://zorba.io/modules/data-cleaning/hybrid-string-similarity, TO: http://zorba.io/modules/data-cleaning/set-similarity">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/data-cleaning/hybrid-string-similarity, TO: https://zorba-processor.github.io/zorba/modules/data-cleaning/set-similarity">
 <path fill="none" stroke="black" d="M4877.97,-522.301C4914.23,-510.901 4958.35,-496.887 4959,-496 4979.04,-468.535 4970.63,-374.949 4959,-343 4954.59,-330.887 4946.28,-319.571 4937.86,-310.326"/>
 <polygon fill="black" stroke="black" points="4940.32,-307.828 4930.85,-303.076 4935.29,-312.696 4940.32,-307.828"/>
 </a>
 </g>
 <!-- 84 -->
 <g id="node62" class="node"><title>84</title>
-<a xlink:href="../zorba.io_modules_data-cleaning_token-based-string-similarity.html" xlink:title="(External module) module uri=http://zorba.io/modules/data-cleaning/token-based-string-similarity">
+<a xlink:href="../zorba.io_modules_data-cleaning_token-based-string-similarity.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/data-cleaning/token-based-string-similarity">
 <ellipse fill="white" stroke="white" cx="4834" cy="-385" rx="113.135" ry="18"/>
 <text text-anchor="middle" x="4834" y="-381.3" font-family="Times,serif" font-size="14.00" fill="green">token-based-string-similarity</text>
 </a>
 </g>
 <!-- 80&#45;&gt;84 -->
 <g id="edge264" class="edge"><title>80-&gt;84</title>
-<a xlink:title="FROM: http://zorba.io/modules/data-cleaning/hybrid-string-similarity, TO: http://zorba.io/modules/data-cleaning/token-based-string-similarity">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/data-cleaning/hybrid-string-similarity, TO: https://zorba-processor.github.io/zorba/modules/data-cleaning/token-based-string-similarity">
 <path fill="none" stroke="black" d="M4831.34,-519.972C4831.85,-494.03 4832.84,-444.357 4833.46,-413.326"/>
 <polygon fill="black" stroke="black" points="4836.96,-413.265 4833.66,-403.198 4829.96,-413.126 4836.96,-413.265"/>
 </a>
 </g>
 <!-- 64 -->
 <g id="node54" class="node"><title>64</title>
-<a xlink:href="../zorba.io_modules_info-extraction.html" xlink:title="(External module) module uri=http://zorba.io/modules/info-extraction">
+<a xlink:href="../zorba.io_modules_info-extraction.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/info-extraction">
 <ellipse fill="white" stroke="white" cx="5156" cy="-538" rx="63.0666" ry="18"/>
 <text text-anchor="middle" x="5156" y="-534.3" font-family="Times,serif" font-size="14.00" fill="green">info-extraction</text>
 </a>
 </g>
 <!-- 64&#45;&gt;39 -->
 <g id="edge238" class="edge"><title>64-&gt;39</title>
-<a xlink:title="FROM: http://zorba.io/modules/info-extraction, TO: http://www.zorba-xquery.com/modules/http-client">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/info-extraction, TO: http://www.zorba-xquery.com/modules/http-client">
 <path fill="none" stroke="black" d="M5183.58,-521.667C5197.38,-514.841 5214.59,-507.552 5231,-504 5249.19,-500.061 5885.09,-505.652 5901,-496 5930.77,-477.943 5946.41,-439.222 5953.93,-412.888"/>
 <polygon fill="black" stroke="black" points="5957.34,-413.695 5956.51,-403.133 5950.57,-411.906 5957.34,-413.695"/>
 </a>
 </g>
 <!-- 81 -->
 <g id="node56" class="node"><title>81</title>
-<a xlink:href="../zorba.io_modules_data-cleaning_normalization.html" xlink:title="(External module) module uri=http://zorba.io/modules/data-cleaning/normalization">
+<a xlink:href="../zorba.io_modules_data-cleaning_normalization.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/data-cleaning/normalization">
 <ellipse fill="white" stroke="white" cx="5009" cy="-538" rx="59.1941" ry="18"/>
 <text text-anchor="middle" x="5009" y="-534.3" font-family="Times,serif" font-size="14.00" fill="green">normalization</text>
 </a>
 </g>
 <!-- 81&#45;&gt;39 -->
 <g id="edge270" class="edge"><title>81-&gt;39</title>
-<a xlink:title="FROM: http://zorba.io/modules/data-cleaning/normalization, TO: http://www.zorba-xquery.com/modules/http-client">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/data-cleaning/normalization, TO: http://www.zorba-xquery.com/modules/http-client">
 <path fill="none" stroke="black" d="M5035.41,-521.654C5048.63,-514.825 5065.16,-507.537 5081,-504 5103.23,-499.034 5881.51,-507.792 5901,-496 5930.79,-477.975 5946.43,-439.246 5953.94,-412.901"/>
 <polygon fill="black" stroke="black" points="5957.35,-413.704 5956.52,-403.142 5950.58,-411.917 5957.35,-413.704"/>
 </a>
 </g>
 <!-- 84&#45;&gt;83 -->
 <g id="edge272" class="edge"><title>84-&gt;83</title>
-<a xlink:title="FROM: http://zorba.io/modules/data-cleaning/token-based-string-similarity, TO: http://zorba.io/modules/data-cleaning/set-similarity">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/data-cleaning/token-based-string-similarity, TO: https://zorba-processor.github.io/zorba/modules/data-cleaning/set-similarity">
 <path fill="none" stroke="black" d="M4847.59,-367.104C4859.89,-351.804 4878.17,-329.071 4892.12,-311.728"/>
 <polygon fill="black" stroke="black" points="4895.03,-313.689 4898.57,-303.702 4889.58,-309.302 4895.03,-313.689"/>
 </a>
 </g>
 <!-- 97 -->
 <g id="node67" class="node"><title>97</title>
-<a xlink:href="../zorba.io_modules_csv.html" xlink:title="(External module) module uri=http://zorba.io/modules/csv">
+<a xlink:href="../zorba.io_modules_csv.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/csv">
 <ellipse fill="white" stroke="white" cx="2065" cy="-538" rx="27" ry="18"/>
 <text text-anchor="middle" x="2065" y="-534.3" font-family="Times,serif" font-size="14.00" fill="green">csv</text>
 </a>
 </g>
 <!-- 97&#45;&gt;9 -->
 <g id="edge294" class="edge"><title>97-&gt;9</title>
-<a xlink:title="FROM: http://zorba.io/modules/csv, TO: http://www.zorba-xquery.com/modules/schema">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/csv, TO: http://www.zorba-xquery.com/modules/schema">
 <path fill="none" stroke="black" d="M2053,-521.8C2046.67,-515.006 2038.29,-507.705 2029,-504 2004.33,-494.165 1573.21,-510.565 1551,-496 1522.94,-477.598 1510.42,-439.245 1504.98,-413.059"/>
 <polygon fill="black" stroke="black" points="1508.38,-412.203 1503.12,-403.012 1501.5,-413.483 1508.38,-412.203"/>
 </a>
 </g>
 <!-- 43 -->
 <g id="node68" class="node"><title>43</title>
-<a xlink:href="../zorba.io_modules_json-csv.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/json-csv">
+<a xlink:href="../zorba.io_modules_json-csv.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/json-csv">
 <ellipse fill="white" stroke="white" cx="1980" cy="-538" rx="39.9464" ry="18"/>
 <text text-anchor="middle" x="1980" y="-534.3" font-family="Times,serif" font-size="14.00" fill="red">json-csv</text>
 </a>
@@ -1239,21 +1239,21 @@
 </g>
 <!-- 42 -->
 <g id="node72" class="node"><title>42</title>
-<a xlink:href="../zorba.io_modules_json-xml.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/json-xml">
+<a xlink:href="../zorba.io_modules_json-xml.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/json-xml">
 <ellipse fill="white" stroke="white" cx="1796" cy="-538" rx="42.3701" ry="18"/>
 <text text-anchor="middle" x="1796" y="-534.3" font-family="Times,serif" font-size="14.00" fill="red">json-xml</text>
 </a>
 </g>
 <!-- 37 -->
 <g id="node74" class="node"><title>37</title>
-<a xlink:href="../zorba.io_modules_xml.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/xml">
+<a xlink:href="../zorba.io_modules_xml.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/xml">
 <ellipse fill="white" stroke="white" cx="1703" cy="-538" rx="27" ry="18"/>
 <text text-anchor="middle" x="1703" y="-534.3" font-family="Times,serif" font-size="14.00" fill="red">xml</text>
 </a>
 </g>
 <!-- 37&#45;&gt;9 -->
 <g id="edge198" class="edge"><title>37-&gt;9</title>
-<a xlink:title="FROM: http://zorba.io/modules/xml, TO: http://www.zorba-xquery.com/modules/schema">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/xml, TO: http://www.zorba-xquery.com/modules/schema">
 <path fill="none" stroke="black" d="M1675.93,-536.463C1642.81,-534.426 1586.74,-526.334 1551,-496 1525.95,-474.738 1512.84,-438.318 1506.43,-413.246"/>
 <polygon fill="black" stroke="black" points="1509.78,-412.204 1504.08,-403.273 1502.97,-413.809 1509.78,-412.204"/>
 </a>
@@ -1364,147 +1364,147 @@
 </g>
 <!-- 14 -->
 <g id="node86" class="node"><title>14</title>
-<a xlink:href="../zorba.io_modules_store_dynamic_collections_ddl.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/store/dynamic/collections/ddl">
+<a xlink:href="../zorba.io_modules_store_dynamic_collections_ddl.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl">
 <ellipse fill="white" stroke="white" cx="4258" cy="-385" rx="27" ry="18"/>
 <text text-anchor="middle" x="4258" y="-381.3" font-family="Times,serif" font-size="14.00" fill="red">ddl</text>
 </a>
 </g>
 <!-- 15 -->
 <g id="node88" class="node"><title>15</title>
-<a xlink:href="../zorba.io_modules_store_dynamic_collections_dml.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/store/dynamic/collections/dml">
+<a xlink:href="../zorba.io_modules_store_dynamic_collections_dml.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml">
 <ellipse fill="white" stroke="white" cx="4258" cy="-538" rx="27" ry="18"/>
 <text text-anchor="middle" x="4258" y="-534.3" font-family="Times,serif" font-size="14.00" fill="red">dml</text>
 </a>
 </g>
 <!-- 18 -->
 <g id="node90" class="node"><title>18</title>
-<a xlink:href="../zorba.io_modules_store_static_collections_ddl.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/store/static/collections/ddl">
+<a xlink:href="../zorba.io_modules_store_static_collections_ddl.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl">
 <ellipse fill="white" stroke="white" cx="4613" cy="-660" rx="27" ry="18"/>
 <text text-anchor="middle" x="4613" y="-656.3" font-family="Times,serif" font-size="14.00" fill="red">ddl</text>
 </a>
 </g>
 <!-- 19 -->
 <g id="node92" class="node"><title>19</title>
-<a xlink:href="../zorba.io_modules_store_static_collections_dml.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/store/static/collections/dml">
+<a xlink:href="../zorba.io_modules_store_static_collections_dml.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/store/static/collections/dml">
 <ellipse fill="white" stroke="white" cx="4460" cy="-660" rx="27" ry="18"/>
 <text text-anchor="middle" x="4460" y="-656.3" font-family="Times,serif" font-size="14.00" fill="red">dml</text>
 </a>
 </g>
 <!-- 16 -->
 <g id="node94" class="node"><title>16</title>
-<a xlink:href="../zorba.io_modules_store_dynamic_collections_w3c_ddl.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/store/dynamic/collections/w3c/ddl">
+<a xlink:href="../zorba.io_modules_store_dynamic_collections_w3c_ddl.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/ddl">
 <ellipse fill="white" stroke="white" cx="4439" cy="-538" rx="27" ry="18"/>
 <text text-anchor="middle" x="4439" y="-534.3" font-family="Times,serif" font-size="14.00" fill="red">ddl</text>
 </a>
 </g>
 <!-- 16&#45;&gt;14 -->
 <g id="edge176" class="edge"><title>16-&gt;14</title>
-<a xlink:title="FROM: http://zorba.io/modules/store/dynamic/collections/w3c/ddl, TO: http://zorba.io/modules/store/dynamic/collections/ddl">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/ddl, TO: https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl">
 <path fill="none" stroke="black" d="M4422.71,-523.159C4415.73,-517.243 4407.48,-510.269 4400,-504 4358.64,-469.321 4310.26,-429.213 4281.98,-405.82"/>
 <polygon fill="black" stroke="black" points="4284.16,-403.079 4274.22,-399.403 4279.7,-408.473 4284.16,-403.079"/>
 </a>
 </g>
 <!-- 17 -->
 <g id="node96" class="node"><title>17</title>
-<a xlink:href="../zorba.io_modules_store_dynamic_collections_w3c_dml.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/store/dynamic/collections/w3c/dml">
+<a xlink:href="../zorba.io_modules_store_dynamic_collections_w3c_dml.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/dml">
 <ellipse fill="white" stroke="white" cx="4299" cy="-660" rx="27" ry="18"/>
 <text text-anchor="middle" x="4299" y="-656.3" font-family="Times,serif" font-size="14.00" fill="red">dml</text>
 </a>
 </g>
 <!-- 17&#45;&gt;15 -->
 <g id="edge180" class="edge"><title>17-&gt;15</title>
-<a xlink:title="FROM: http://zorba.io/modules/store/dynamic/collections/w3c/dml, TO: http://zorba.io/modules/store/dynamic/collections/dml">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/dml, TO: https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml">
 <path fill="none" stroke="black" d="M4293.3,-642.315C4286.51,-622.456 4275.1,-589.042 4267.09,-565.604"/>
 <polygon fill="black" stroke="black" points="4270.33,-564.262 4263.78,-555.931 4263.71,-566.525 4270.33,-564.262"/>
 </a>
 </g>
 <!-- 17&#45;&gt;16 -->
 <g id="edge178" class="edge"><title>17-&gt;16</title>
-<a xlink:title="FROM: http://zorba.io/modules/store/dynamic/collections/w3c/dml, TO: http://zorba.io/modules/store/dynamic/collections/w3c/ddl">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/dml, TO: https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/w3c/ddl">
 <path fill="none" stroke="black" d="M4321.35,-649.59C4337.36,-642.897 4359.45,-633.755 4379,-626 4388.28,-622.318 4392.61,-624.721 4400,-618 4415.27,-604.107 4425.28,-582.901 4431.33,-565.957"/>
 <polygon fill="black" stroke="black" points="4434.79,-566.654 4434.6,-556.061 4428.14,-564.459 4434.79,-566.654"/>
 </a>
 </g>
 <!-- 70 -->
 <g id="node99" class="node"><title>70</title>
-<a xlink:href="../zorba.io_modules_queue.html" xlink:title="(External module) module uri=http://zorba.io/modules/queue">
+<a xlink:href="../zorba.io_modules_queue.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/queue">
 <ellipse fill="white" stroke="white" cx="4077" cy="-660" rx="31.2735" ry="18"/>
 <text text-anchor="middle" x="4077" y="-656.3" font-family="Times,serif" font-size="14.00" fill="green">queue</text>
 </a>
 </g>
 <!-- 70&#45;&gt;14 -->
 <g id="edge246" class="edge"><title>70-&gt;14</title>
-<a xlink:title="FROM: http://zorba.io/modules/queue, TO: http://zorba.io/modules/store/dynamic/collections/ddl">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/queue, TO: https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl">
 <path fill="none" stroke="black" d="M4087.04,-642.54C4104.5,-614.043 4141.78,-553.788 4175,-504 4197.06,-470.931 4223.68,-433.508 4240.71,-409.841"/>
 <polygon fill="black" stroke="black" points="4243.73,-411.64 4246.74,-401.483 4238.05,-407.544 4243.73,-411.64"/>
 </a>
 </g>
 <!-- 70&#45;&gt;15 -->
 <g id="edge248" class="edge"><title>70-&gt;15</title>
-<a xlink:title="FROM: http://zorba.io/modules/queue, TO: http://zorba.io/modules/store/dynamic/collections/dml">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/queue, TO: https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml">
 <path fill="none" stroke="black" d="M4095.18,-644.869C4103.02,-638.903 4112.36,-631.971 4121,-626 4157.86,-600.53 4201.79,-573.132 4229.78,-556.03"/>
 <polygon fill="black" stroke="black" points="4231.91,-558.832 4238.63,-550.642 4228.27,-552.853 4231.91,-558.832"/>
 </a>
 </g>
 <!-- 72 -->
 <g id="node101" class="node"><title>72</title>
-<a xlink:href="../zorba.io_modules_stack.html" xlink:title="(External module) module uri=http://zorba.io/modules/stack">
+<a xlink:href="../zorba.io_modules_stack.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/stack">
 <ellipse fill="white" stroke="white" cx="4162" cy="-660" rx="28.3955" ry="18"/>
 <text text-anchor="middle" x="4162" y="-656.3" font-family="Times,serif" font-size="14.00" fill="green">stack</text>
 </a>
 </g>
 <!-- 72&#45;&gt;14 -->
 <g id="edge250" class="edge"><title>72-&gt;14</title>
-<a xlink:title="FROM: http://zorba.io/modules/stack, TO: http://zorba.io/modules/store/dynamic/collections/ddl">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/stack, TO: https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl">
 <path fill="none" stroke="black" d="M4167.86,-642.334C4184,-596.452 4229.16,-468.005 4248.75,-412.312"/>
 <polygon fill="black" stroke="black" points="4252.08,-413.39 4252.09,-402.795 4245.47,-411.068 4252.08,-413.39"/>
 </a>
 </g>
 <!-- 72&#45;&gt;15 -->
 <g id="edge252" class="edge"><title>72-&gt;15</title>
-<a xlink:title="FROM: http://zorba.io/modules/stack, TO: http://zorba.io/modules/store/dynamic/collections/dml">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/stack, TO: https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml">
 <path fill="none" stroke="black" d="M4174.55,-643.312C4191.1,-622.626 4220.35,-586.063 4239.45,-562.183"/>
 <polygon fill="black" stroke="black" points="4242.24,-564.307 4245.75,-554.312 4236.77,-559.935 4242.24,-564.307"/>
 </a>
 </g>
 <!-- 5 -->
 <g id="node103" class="node"><title>5</title>
-<a xlink:href="../zorba.io_modules_unordered-maps.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/unordered-maps">
+<a xlink:href="../zorba.io_modules_unordered-maps.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/unordered-maps">
 <ellipse fill="white" stroke="white" cx="3953" cy="-660" rx="68.3664" ry="18"/>
 <text text-anchor="middle" x="3953" y="-656.3" font-family="Times,serif" font-size="14.00" fill="red">unordered-maps</text>
 </a>
 </g>
 <!-- 13 -->
 <g id="node105" class="node"><title>13</title>
-<a xlink:href="../zorba.io_modules_store_dynamic_documents.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/store/documents">
+<a xlink:href="../zorba.io_modules_store_dynamic_documents.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/store/documents">
 <ellipse fill="white" stroke="white" cx="3804" cy="-660" rx="49.0941" ry="18"/>
 <text text-anchor="middle" x="3804" y="-656.3" font-family="Times,serif" font-size="14.00" fill="red">documents</text>
 </a>
 </g>
 <!-- 20 -->
 <g id="node108" class="node"><title>20</title>
-<a xlink:href="../zorba.io_modules_store_static_indexes_ddl.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/store/static/indexes/ddl">
+<a xlink:href="../zorba.io_modules_store_static_indexes_ddl.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl">
 <ellipse fill="white" stroke="white" cx="3663" cy="-660" rx="27" ry="18"/>
 <text text-anchor="middle" x="3663" y="-656.3" font-family="Times,serif" font-size="14.00" fill="red">ddl</text>
 </a>
 </g>
 <!-- 21 -->
 <g id="node110" class="node"><title>21</title>
-<a xlink:href="../zorba.io_modules_store_static_indexes_dml.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/store/static/indexes/dml">
+<a xlink:href="../zorba.io_modules_store_static_indexes_dml.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/store/static/indexes/dml">
 <ellipse fill="white" stroke="white" cx="3510" cy="-660" rx="27" ry="18"/>
 <text text-anchor="middle" x="3510" y="-656.3" font-family="Times,serif" font-size="14.00" fill="red">dml</text>
 </a>
 </g>
 <!-- 22 -->
 <g id="node113" class="node"><title>22</title>
-<a xlink:href="../zorba.io_modules_store_static_integrity_constraints_ddl.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/store/static/integrity_constraints/ddl">
+<a xlink:href="../zorba.io_modules_store_static_integrity_constraints_ddl.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/store/static/integrity_constraints/ddl">
 <ellipse fill="white" stroke="white" cx="3341" cy="-660" rx="27" ry="18"/>
 <text text-anchor="middle" x="3341" y="-656.3" font-family="Times,serif" font-size="14.00" fill="red">ddl</text>
 </a>
 </g>
 <!-- 23 -->
 <g id="node115" class="node"><title>23</title>
-<a xlink:href="../zorba.io_modules_store_static_integrity_constraints_dml.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/store/static/integrity_constraints/dml">
+<a xlink:href="../zorba.io_modules_store_static_integrity_constraints_dml.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/store/static/integrity_constraints/dml">
 <ellipse fill="white" stroke="white" cx="3188" cy="-660" rx="27" ry="18"/>
 <text text-anchor="middle" x="3188" y="-656.3" font-family="Times,serif" font-size="14.00" fill="red">dml</text>
 </a>
@@ -1518,168 +1518,168 @@
 </g>
 <!-- 27&#45;&gt;3 -->
 <g id="edge192" class="edge"><title>27-&gt;3</title>
-<a xlink:title="FROM: http://www.zorba-xquery.com/modules/debugger/dbgp-message-handler, TO: http://zorba.io/modules/base64">
+<a xlink:title="FROM: http://www.zorba-xquery.com/modules/debugger/dbgp-message-handler, TO: https://zorba-processor.github.io/zorba/modules/base64">
 <path fill="none" stroke="black" d="M2326.62,-642.816C2289.05,-620.606 2221.69,-580.784 2182.2,-557.446"/>
 <polygon fill="black" stroke="black" points="2183.67,-554.244 2173.28,-552.168 2180.1,-560.27 2183.67,-554.244"/>
 </a>
 </g>
 <!-- 87 -->
 <g id="node121" class="node"><title>87</title>
-<a xlink:href="../zorba.io_modules_excel_datetime.html" xlink:title="(External module) module uri=http://zorba.io/modules/excel/datetime">
+<a xlink:href="../zorba.io_modules_excel_datetime.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/excel/datetime">
 <ellipse fill="white" stroke="white" cx="3029" cy="-660" rx="41.394" ry="18"/>
 <text text-anchor="middle" x="3029" y="-656.3" font-family="Times,serif" font-size="14.00" fill="green">datetime</text>
 </a>
 </g>
 <!-- 96 -->
 <g id="node139" class="node"><title>96</title>
-<a xlink:href="../zorba.io_modules_excel_text.html" xlink:title="(External module) module uri=http://zorba.io/modules/excel/text">
+<a xlink:href="../zorba.io_modules_excel_text.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/excel/text">
 <ellipse fill="white" stroke="white" cx="3044" cy="-538" rx="27" ry="18"/>
 <text text-anchor="middle" x="3044" y="-534.3" font-family="Times,serif" font-size="14.00" fill="green">text</text>
 </a>
 </g>
 <!-- 87&#45;&gt;96 -->
 <g id="edge274" class="edge"><title>87-&gt;96</title>
-<a xlink:title="FROM: http://zorba.io/modules/excel/datetime, TO: http://zorba.io/modules/excel/text">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/excel/datetime, TO: https://zorba-processor.github.io/zorba/modules/excel/text">
 <path fill="none" stroke="black" d="M3031.15,-641.807C3033.61,-622.114 3037.68,-589.583 3040.58,-566.39"/>
 <polygon fill="black" stroke="black" points="3044.09,-566.518 3041.85,-556.161 3037.14,-565.65 3044.09,-566.518"/>
 </a>
 </g>
 <!-- 88 -->
 <g id="node123" class="node"><title>88</title>
-<a xlink:href="../zorba.io_modules_excel_engineering.html" xlink:title="(External module) module uri=http://zorba.io/modules/excel/engineering">
+<a xlink:href="../zorba.io_modules_excel_engineering.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/excel/engineering">
 <ellipse fill="white" stroke="white" cx="2911" cy="-660" rx="51.4931" ry="18"/>
 <text text-anchor="middle" x="2911" y="-656.3" font-family="Times,serif" font-size="14.00" fill="green">engineering</text>
 </a>
 </g>
 <!-- 93 -->
 <g id="node131" class="node"><title>93</title>
-<a xlink:href="../zorba.io_modules_excel_math.html" xlink:title="(External module) module uri=http://zorba.io/modules/excel/math">
+<a xlink:href="../zorba.io_modules_excel_math.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/excel/math">
 <ellipse fill="white" stroke="white" cx="2814" cy="-385" rx="28.3955" ry="18"/>
 <text text-anchor="middle" x="2814" y="-381.3" font-family="Times,serif" font-size="14.00" fill="green">math</text>
 </a>
 </g>
 <!-- 88&#45;&gt;93 -->
 <g id="edge278" class="edge"><title>88-&gt;93</title>
-<a xlink:title="FROM: http://zorba.io/modules/excel/engineering, TO: http://zorba.io/modules/excel/math">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/excel/engineering, TO: https://zorba-processor.github.io/zorba/modules/excel/math">
 <path fill="none" stroke="black" d="M2938.68,-644.631C2949.94,-638.815 2963.07,-632.056 2975,-626 2982.09,-622.4 2986.82,-624.763 2991,-618 3004.32,-596.45 3002.95,-526.336 2991,-504 2960.91,-447.779 2890.9,-413.719 2848.5,-397.5"/>
 <polygon fill="black" stroke="black" points="2849.46,-394.125 2838.87,-393.941 2847.03,-400.691 2849.46,-394.125"/>
 </a>
 </g>
 <!-- 88&#45;&gt;96 -->
 <g id="edge276" class="edge"><title>88-&gt;96</title>
-<a xlink:title="FROM: http://zorba.io/modules/excel/engineering, TO: http://zorba.io/modules/excel/text">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/excel/engineering, TO: https://zorba-processor.github.io/zorba/modules/excel/text">
 <path fill="none" stroke="black" d="M2936.61,-644.317C2948.11,-638.118 2961.98,-631.157 2975,-626 2987.03,-621.233 2992.98,-626.19 3003,-618 3019.4,-604.594 3030,-582.891 3036.3,-565.621"/>
 <polygon fill="black" stroke="black" points="3039.64,-566.656 3039.52,-556.062 3033.01,-564.418 3039.64,-566.656"/>
 </a>
 </g>
 <!-- 89 -->
 <g id="node125" class="node"><title>89</title>
-<a xlink:href="../zorba.io_modules_excel_information.html" xlink:title="(External module) module uri=http://zorba.io/modules/excel/information">
+<a xlink:href="../zorba.io_modules_excel_information.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/excel/information">
 <ellipse fill="white" stroke="white" cx="2926" cy="-538" rx="52.4675" ry="18"/>
 <text text-anchor="middle" x="2926" y="-534.3" font-family="Times,serif" font-size="14.00" fill="green">information</text>
 </a>
 </g>
 <!-- 89&#45;&gt;93 -->
 <g id="edge280" class="edge"><title>89-&gt;93</title>
-<a xlink:title="FROM: http://zorba.io/modules/excel/information, TO: http://zorba.io/modules/excel/math">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/excel/information, TO: https://zorba-processor.github.io/zorba/modules/excel/math">
 <path fill="none" stroke="black" d="M2913.59,-520.263C2893.7,-493.452 2854.62,-440.765 2831.78,-409.966"/>
 <polygon fill="black" stroke="black" points="2834.56,-407.845 2825.79,-401.899 2828.94,-412.016 2834.56,-407.845"/>
 </a>
 </g>
 <!-- 90 -->
 <g id="node127" class="node"><title>90</title>
-<a xlink:href="../zorba.io_modules_excel_logical.html" xlink:title="(External module) module uri=http://zorba.io/modules/excel/logical">
+<a xlink:href="../zorba.io_modules_excel_logical.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/excel/logical">
 <ellipse fill="white" stroke="white" cx="2738" cy="-660" rx="34.1708" ry="18"/>
 <text text-anchor="middle" x="2738" y="-656.3" font-family="Times,serif" font-size="14.00" fill="green">logical</text>
 </a>
 </g>
 <!-- 91 -->
 <g id="node129" class="node"><title>91</title>
-<a xlink:href="../zorba.io_modules_excel_lookup.html" xlink:title="(External module) module uri=http://zorba.io/modules/excel/lookup">
+<a xlink:href="../zorba.io_modules_excel_lookup.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/excel/lookup">
 <ellipse fill="white" stroke="white" cx="2814" cy="-538" rx="35.1455" ry="18"/>
 <text text-anchor="middle" x="2814" y="-534.3" font-family="Times,serif" font-size="14.00" fill="green">lookup</text>
 </a>
 </g>
 <!-- 91&#45;&gt;93 -->
 <g id="edge282" class="edge"><title>91-&gt;93</title>
-<a xlink:title="FROM: http://zorba.io/modules/excel/lookup, TO: http://zorba.io/modules/excel/math">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/excel/lookup, TO: https://zorba-processor.github.io/zorba/modules/excel/math">
 <path fill="none" stroke="black" d="M2814,-519.972C2814,-494.03 2814,-444.357 2814,-413.326"/>
 <polygon fill="black" stroke="black" points="2817.5,-413.198 2814,-403.198 2810.5,-413.198 2817.5,-413.198"/>
 </a>
 </g>
 <!-- 92 -->
 <g id="node133" class="node"><title>92</title>
-<a xlink:href="../zorba.io_modules_excel_math-sumproduct.html" xlink:title="(External module) module uri=http://zorba.io/modules/excel/math-sumproduct">
+<a xlink:href="../zorba.io_modules_excel_math-sumproduct.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/excel/math-sumproduct">
 <ellipse fill="white" stroke="white" cx="2682" cy="-538" rx="73.1654" ry="18"/>
 <text text-anchor="middle" x="2682" y="-534.3" font-family="Times,serif" font-size="14.00" fill="green">math-sumproduct</text>
 </a>
 </g>
 <!-- 92&#45;&gt;93 -->
 <g id="edge284" class="edge"><title>92-&gt;93</title>
-<a xlink:title="FROM: http://zorba.io/modules/excel/math-sumproduct, TO: http://zorba.io/modules/excel/math">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/excel/math-sumproduct, TO: https://zorba-processor.github.io/zorba/modules/excel/math">
 <path fill="none" stroke="black" d="M2696.63,-520.263C2720.42,-493.055 2767.49,-439.201 2794.23,-408.614"/>
 <polygon fill="black" stroke="black" points="2796.94,-410.839 2800.88,-401.007 2791.66,-406.232 2796.94,-410.839"/>
 </a>
 </g>
 <!-- 95 -->
 <g id="node135" class="node"><title>95</title>
-<a xlink:href="../zorba.io_modules_excel_statistical.html" xlink:title="(External module) module uri=http://zorba.io/modules/excel/statistical">
+<a xlink:href="../zorba.io_modules_excel_statistical.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/excel/statistical">
 <ellipse fill="white" stroke="white" cx="2541" cy="-538" rx="44.2946" ry="18"/>
 <text text-anchor="middle" x="2541" y="-534.3" font-family="Times,serif" font-size="14.00" fill="green">statistical</text>
 </a>
 </g>
 <!-- 95&#45;&gt;93 -->
 <g id="edge290" class="edge"><title>95-&gt;93</title>
-<a xlink:title="FROM: http://zorba.io/modules/excel/statistical, TO: http://zorba.io/modules/excel/math">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/excel/statistical, TO: https://zorba-processor.github.io/zorba/modules/excel/math">
 <path fill="none" stroke="black" d="M2564.88,-522.686C2574.77,-516.817 2586.39,-510.006 2597,-504 2663.26,-466.476 2742,-424.235 2784.03,-401.874"/>
 <polygon fill="black" stroke="black" points="2785.73,-404.936 2792.92,-397.153 2782.45,-398.755 2785.73,-404.936"/>
 </a>
 </g>
 <!-- 94 -->
 <g id="node137" class="node"><title>94</title>
-<a xlink:href="../zorba.io_modules_excel_statistical-zorba.html" xlink:title="(External module) module uri=http://zorba.io/modules/excel/statistical-zorba">
+<a xlink:href="../zorba.io_modules_excel_statistical-zorba.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/excel/statistical-zorba">
 <ellipse fill="white" stroke="white" cx="2551" cy="-660" rx="65.9423" ry="18"/>
 <text text-anchor="middle" x="2551" y="-656.3" font-family="Times,serif" font-size="14.00" fill="green">statistical-zorba</text>
 </a>
 </g>
 <!-- 94&#45;&gt;93 -->
 <g id="edge286" class="edge"><title>94-&gt;93</title>
-<a xlink:title="FROM: http://zorba.io/modules/excel/statistical-zorba, TO: http://zorba.io/modules/excel/math">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/excel/statistical-zorba, TO: https://zorba-processor.github.io/zorba/modules/excel/math">
 <path fill="none" stroke="black" d="M2514.3,-644.822C2502.83,-638.447 2491.49,-629.671 2485,-618 2460.38,-573.718 2455.84,-545.435 2485,-504 2552.1,-408.652 2703.8,-389.958 2775.32,-386.565"/>
 <polygon fill="black" stroke="black" points="2775.82,-390.048 2785.68,-386.155 2775.55,-383.054 2775.82,-390.048"/>
 </a>
 </g>
 <!-- 94&#45;&gt;95 -->
 <g id="edge288" class="edge"><title>94-&gt;95</title>
-<a xlink:title="FROM: http://zorba.io/modules/excel/statistical-zorba, TO: http://zorba.io/modules/excel/statistical">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/excel/statistical-zorba, TO: https://zorba-processor.github.io/zorba/modules/excel/statistical">
 <path fill="none" stroke="black" d="M2549.57,-641.807C2547.93,-622.114 2545.22,-589.583 2543.28,-566.39"/>
 <polygon fill="black" stroke="black" points="2546.75,-565.836 2542.43,-556.161 2539.77,-566.417 2546.75,-565.836"/>
 </a>
 </g>
 <!-- 96&#45;&gt;93 -->
 <g id="edge292" class="edge"><title>96-&gt;93</title>
-<a xlink:title="FROM: http://zorba.io/modules/excel/text, TO: http://zorba.io/modules/excel/math">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/excel/text, TO: https://zorba-processor.github.io/zorba/modules/excel/math">
 <path fill="none" stroke="black" d="M3027.99,-523.374C3020.55,-517.239 3011.49,-510.035 3003,-504 2948.36,-465.16 2881.07,-424.827 2843.31,-402.823"/>
 <polygon fill="black" stroke="black" points="2844.78,-399.628 2834.37,-397.636 2841.27,-405.682 2844.78,-399.628"/>
 </a>
 </g>
 <!-- 36 -->
 <g id="node142" class="node"><title>36</title>
-<a xlink:href="../zorba.io_modules_full-text.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/full-text">
+<a xlink:href="../zorba.io_modules_full-text.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/full-text">
 <ellipse fill="white" stroke="white" cx="2184" cy="-660" rx="38.4949" ry="18"/>
 <text text-anchor="middle" x="2184" y="-656.3" font-family="Times,serif" font-size="14.00" fill="red">full-text</text>
 </a>
 </g>
 <!-- 56 -->
 <g id="node145" class="node"><title>56</title>
-<a xlink:href="../zorba.io_modules_geoproj.html" xlink:title="(External module) module uri=http://zorba.io/modules/geoproj">
+<a xlink:href="../zorba.io_modules_geoproj.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/geoproj">
 <ellipse fill="white" stroke="white" cx="904" cy="-538" rx="37.5442" ry="18"/>
 <text text-anchor="middle" x="904" y="-534.3" font-family="Times,serif" font-size="14.00" fill="green">geoproj</text>
 </a>
 </g>
 <!-- 56&#45;&gt;9 -->
 <g id="edge226" class="edge"><title>56-&gt;9</title>
-<a xlink:title="FROM: http://zorba.io/modules/geoproj, TO: http://www.zorba-xquery.com/modules/schema">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/geoproj, TO: http://www.zorba-xquery.com/modules/schema">
 <path fill="none" stroke="black" d="M927.212,-523.639C939.592,-516.969 955.272,-509.229 970,-504 1144.13,-442.177 1362.28,-405.925 1455.43,-392.272"/>
 <polygon fill="black" stroke="black" points="1455.98,-395.729 1465.37,-390.831 1454.98,-388.802 1455.98,-395.729"/>
 </a>
@@ -1776,7 +1776,7 @@
 </g>
 <!-- 7 -->
 <g id="node159" class="node"><title>7</title>
-<a xlink:href="../www.zorba-xquery.com_modules_fetch.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/fetch">
+<a xlink:href="../www.zorba-xquery.com_modules_fetch.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/fetch">
 <ellipse fill="white" stroke="white" cx="5860" cy="-385" rx="28.3955" ry="18"/>
 <text text-anchor="middle" x="5860" y="-381.3" font-family="Times,serif" font-size="14.00" fill="red">fetch</text>
 </a>
@@ -1797,21 +1797,21 @@
 </g>
 <!-- 40 -->
 <g id="node162" class="node"><title>40</title>
-<a xlink:href="../zorba.io_modules_http-client.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/http-client">
+<a xlink:href="../zorba.io_modules_http-client.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/http-client">
 <ellipse fill="white" stroke="white" cx="5986" cy="-164" rx="46.1964" ry="18"/>
 <text text-anchor="middle" x="5986" y="-160.3" font-family="Times,serif" font-size="14.00" fill="red">http-client</text>
 </a>
 </g>
 <!-- 39&#45;&gt;40 -->
 <g id="edge202" class="edge"><title>39-&gt;40</title>
-<a xlink:title="FROM: http://www.zorba-xquery.com/modules/http-client, TO: http://zorba.io/modules/http-client">
+<a xlink:title="FROM: http://www.zorba-xquery.com/modules/http-client, TO: https://zorba-processor.github.io/zorba/modules/http-client">
 <path fill="none" stroke="black" d="M5944.03,-367.837C5936.38,-358.94 5928.01,-347.237 5924,-335 5912.51,-299.947 5912.76,-287.135 5924,-252 5931.72,-227.862 5948.86,-204.706 5963.17,-188.36"/>
 <polygon fill="black" stroke="black" points="5965.8,-190.672 5969.91,-180.908 5960.61,-185.976 5965.8,-190.672"/>
 </a>
 </g>
 <!-- 39&#45;&gt;41 -->
 <g id="edge204" class="edge"><title>39-&gt;41</title>
-<a xlink:title="FROM: http://www.zorba-xquery.com/modules/http-client, TO: http://zorba.io/modules/http-client-wrapper">
+<a xlink:title="FROM: http://www.zorba-xquery.com/modules/http-client, TO: https://zorba-processor.github.io/zorba/modules/http-client-wrapper">
 <path fill="none" stroke="black" d="M5969.06,-367.104C5977.06,-352.174 5988.86,-330.166 5998.06,-312.994"/>
 <polygon fill="black" stroke="black" points="6001.23,-314.495 6002.87,-304.028 5995.06,-311.188 6001.23,-314.495"/>
 </a>
@@ -1825,35 +1825,35 @@
 </g>
 <!-- 40&#45;&gt;30 -->
 <g id="edge208" class="edge"><title>40-&gt;30</title>
-<a xlink:title="FROM: http://zorba.io/modules/http-client, TO: http://jsoniq.org/function-library">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/http-client, TO: http://jsoniq.org/function-library">
 <path fill="none" stroke="black" d="M5939.44,-165.061C5563.63,-173.562 2985.97,-230.736 892,-248 852.279,-248.327 215.857,-256.246 177,-248 145.591,-241.335 120.661,-212.656 105.678,-190.644"/>
 <polygon fill="black" stroke="black" points="108.445,-188.477 100.061,-182 102.575,-192.292 108.445,-188.477"/>
 </a>
 </g>
 <!-- 40&#45;&gt;cURL -->
 <g id="edge132" class="edge"><title>40-&gt;cURL</title>
-<a xlink:title="FROM: http://zorba.io/modules/http-client, TO: cURL">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/http-client, TO: cURL">
 <path fill="none" stroke="red" d="M6031.66,-167.798C6158.05,-176.096 6510.05,-203.087 6614,-252 6618.86,-254.288 6623.52,-257.465 6627.78,-260.952"/>
 <polygon fill="red" stroke="red" points="6625.67,-263.763 6635.44,-267.884 6630.38,-258.576 6625.67,-263.763"/>
 </a>
 </g>
 <!-- 41&#45;&gt;30 -->
 <g id="edge214" class="edge"><title>41-&gt;30</title>
-<a xlink:title="FROM: http://zorba.io/modules/http-client-wrapper, TO: http://jsoniq.org/function-library">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/http-client-wrapper, TO: http://jsoniq.org/function-library">
 <path fill="none" stroke="black" d="M5937.12,-280.675C5801.67,-273.086 5506.89,-257.64 5258,-252 5240.33,-251.6 184.301,-250.828 168,-244 141.946,-233.087 120.16,-208.778 106.294,-189.987"/>
 <polygon fill="black" stroke="black" points="109.133,-187.942 100.493,-181.81 103.424,-191.992 109.133,-187.942"/>
 </a>
 </g>
 <!-- 41&#45;&gt;38 -->
 <g id="edge210" class="edge"><title>41-&gt;38</title>
-<a xlink:title="FROM: http://zorba.io/modules/http-client-wrapper, TO: http://expath.org/ns/error">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/http-client-wrapper, TO: http://expath.org/ns/error">
 <path fill="none" stroke="black" d="M6061.49,-300.016C6110.43,-313.097 6187.68,-331.666 6256,-339 6278.7,-341.437 7055.66,-343.74 7078,-339 7094.43,-335.513 7108.35,-322.915 7118.31,-310.877"/>
 <polygon fill="black" stroke="black" points="7121.24,-312.811 7124.57,-302.751 7115.69,-308.542 7121.24,-312.811"/>
 </a>
 </g>
 <!-- 41&#45;&gt;40 -->
 <g id="edge212" class="edge"><title>41-&gt;40</title>
-<a xlink:title="FROM: http://zorba.io/modules/http-client-wrapper, TO: http://zorba.io/modules/http-client">
+<a xlink:title="FROM: https://zorba-processor.github.io/zorba/modules/http-client-wrapper, TO: https://zorba-processor.github.io/zorba/modules/http-client">
 <path fill="none" stroke="black" d="M6008.27,-267.807C6003.99,-248.025 5996.9,-215.288 5991.87,-192.076"/>
 <polygon fill="black" stroke="black" points="5995.26,-191.193 5989.72,-182.161 5988.42,-192.676 5995.26,-191.193"/>
 </a>
@@ -1891,7 +1891,7 @@
 </g>
 <!-- 53 -->
 <g id="node168" class="node"><title>53</title>
-<a xlink:href="../zorba.io_modules_process.html" xlink:title="(External module) module uri=http://zorba.io/modules/process">
+<a xlink:href="../zorba.io_modules_process.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/process">
 <ellipse fill="white" stroke="white" cx="5596" cy="-385" rx="37.0701" ry="18"/>
 <text text-anchor="middle" x="5596" y="-381.3" font-family="Times,serif" font-size="14.00" fill="green">process</text>
 </a>
@@ -1912,7 +1912,7 @@
 </g>
 <!-- 71 -->
 <g id="node172" class="node"><title>71</title>
-<a xlink:href="../zorba.io_modules_system.html" xlink:title="(External module) module uri=http://zorba.io/modules/system">
+<a xlink:href="../zorba.io_modules_system.html" xlink:title="(External module) module uri=https://zorba-processor.github.io/zorba/modules/system">
 <ellipse fill="white" stroke="white" cx="5417" cy="-385" rx="35.6194" ry="18"/>
 <text text-anchor="middle" x="5417" y="-381.3" font-family="Times,serif" font-size="14.00" fill="green">system</text>
 </a>
@@ -1954,7 +1954,7 @@
 </g>
 <!-- 62&#45;&gt;3 -->
 <g id="edge234" class="edge"><title>62-&gt;3</title>
-<a xlink:title="FROM: http://www.zorba-xquery.com/modules/oauth/client, TO: http://zorba.io/modules/base64">
+<a xlink:title="FROM: http://www.zorba-xquery.com/modules/oauth/client, TO: https://zorba-processor.github.io/zorba/modules/base64">
 <path fill="none" stroke="black" d="M628.863,-656.647C711.096,-650.287 947.827,-632.776 1145,-626 1158.31,-625.542 2092.45,-624.633 2104,-618 2123.62,-606.736 2135.92,-583.725 2142.99,-565.429"/>
 <polygon fill="black" stroke="black" points="2146.35,-566.449 2146.4,-555.854 2139.75,-564.104 2146.35,-566.449"/>
 </a>
@@ -1975,14 +1975,14 @@
 </g>
 <!-- 2 -->
 <g id="node198" class="node"><title>2</title>
-<a xlink:href="../zorba.io_modules_random.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/random">
+<a xlink:href="../zorba.io_modules_random.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/random">
 <ellipse fill="white" stroke="white" cx="2209" cy="-385" rx="38.0212" ry="18"/>
 <text text-anchor="middle" x="2209" y="-381.3" font-family="Times,serif" font-size="14.00" fill="red">random</text>
 </a>
 </g>
 <!-- 62&#45;&gt;2 -->
 <g id="edge228" class="edge"><title>62-&gt;2</title>
-<a xlink:title="FROM: http://www.zorba-xquery.com/modules/oauth/client, TO: http://zorba.io/modules/random">
+<a xlink:title="FROM: http://www.zorba-xquery.com/modules/oauth/client, TO: https://zorba-processor.github.io/zorba/modules/random">
 <path fill="none" stroke="black" d="M629.153,-657.47C683.503,-654.085 794.789,-644.081 822,-618 859.518,-582.041 807.472,-536.528 848,-504 862.2,-492.603 2143.72,-505.905 2159,-496 2187.16,-477.747 2199.65,-439.357 2205.06,-413.122"/>
 <polygon fill="black" stroke="black" points="2208.54,-413.523 2206.91,-403.054 2201.66,-412.255 2208.54,-413.523"/>
 </a>
@@ -2013,7 +2013,7 @@
 </g>
 <!-- 32 -->
 <g id="node187" class="node"><title>32</title>
-<a xlink:href="../zorba.io_modules_zorba-query.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/zorba-query">
+<a xlink:href="../zorba.io_modules_zorba-query.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/zorba-query">
 <ellipse fill="white" stroke="white" cx="1312" cy="-660" rx="52.9443" ry="18"/>
 <text text-anchor="middle" x="1312" y="-656.3" font-family="Times,serif" font-size="14.00" fill="red">zorba-query</text>
 </a>
@@ -2027,14 +2027,14 @@
 </g>
 <!-- 1 -->
 <g id="node196" class="node"><title>1</title>
-<a xlink:href="../zorba.io_modules_math.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/math">
+<a xlink:href="../zorba.io_modules_math.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/math">
 <ellipse fill="white" stroke="white" cx="2300" cy="-385" rx="28.3955" ry="18"/>
 <text text-anchor="middle" x="2300" y="-381.3" font-family="Times,serif" font-size="14.00" fill="red">math</text>
 </a>
 </g>
 <!-- 4 -->
 <g id="node200" class="node"><title>4</title>
-<a xlink:href="../zorba.io_modules_string.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/string">
+<a xlink:href="../zorba.io_modules_string.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/string">
 <ellipse fill="white" stroke="white" cx="2116" cy="-385" rx="30.3206" ry="18"/>
 <text text-anchor="middle" x="2116" y="-381.3" font-family="Times,serif" font-size="14.00" fill="red">string</text>
 </a>
@@ -2048,28 +2048,28 @@
 </g>
 <!-- 47 -->
 <g id="node205" class="node"><title>47</title>
-<a xlink:href="../zorba.io_modules_item.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/item">
+<a xlink:href="../zorba.io_modules_item.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/item">
 <ellipse fill="white" stroke="white" cx="1940" cy="-385" rx="27" ry="18"/>
 <text text-anchor="middle" x="1940" y="-381.3" font-family="Times,serif" font-size="14.00" fill="red">item</text>
 </a>
 </g>
 <!-- 46 -->
 <g id="node208" class="node"><title>46</title>
-<a xlink:href="../zorba.io_modules_node.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/node">
+<a xlink:href="../zorba.io_modules_node.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/node">
 <ellipse fill="white" stroke="white" cx="1845" cy="-385" rx="27.4223" ry="18"/>
 <text text-anchor="middle" x="1845" y="-381.3" font-family="Times,serif" font-size="14.00" fill="red">node</text>
 </a>
 </g>
 <!-- 44 -->
 <g id="node210" class="node"><title>44</title>
-<a xlink:href="../zorba.io_modules_node-position.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/node-position">
+<a xlink:href="../zorba.io_modules_node-position.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/node-position">
 <ellipse fill="white" stroke="white" cx="1734" cy="-385" rx="59.2173" ry="18"/>
 <text text-anchor="middle" x="1734" y="-381.3" font-family="Times,serif" font-size="14.00" fill="red">node-position</text>
 </a>
 </g>
 <!-- 45 -->
 <g id="node212" class="node"><title>45</title>
-<a xlink:href="../zorba.io_modules_reference.html" xlink:title="(Zorba-core) module uri=http://zorba.io/modules/reference">
+<a xlink:href="../zorba.io_modules_reference.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/modules/reference">
 <ellipse fill="white" stroke="white" cx="1607" cy="-385" rx="43.319" ry="18"/>
 <text text-anchor="middle" x="1607" y="-381.3" font-family="Times,serif" font-size="14.00" fill="red">reference</text>
 </a>
@@ -2139,7 +2139,7 @@
 </g>
 <!-- 11&#45;&gt;7 -->
 <g id="edge172" class="edge"><title>11-&gt;7</title>
-<a xlink:title="FROM: http://www.zorba-xquery.com/modules/xqdoc, TO: http://zorba.io/modules/fetch">
+<a xlink:title="FROM: http://www.zorba-xquery.com/modules/xqdoc, TO: https://zorba-processor.github.io/zorba/modules/fetch">
 <path fill="none" stroke="black" d="M1218.5,-534.086C1294.83,-527.184 1495.8,-509.973 1664,-504 1678.42,-503.488 5807.16,-504.241 5819,-496 5845.61,-477.48 5854.98,-439.5 5858.26,-413.397"/>
 <polygon fill="black" stroke="black" points="5861.75,-413.674 5859.3,-403.366 5854.79,-412.953 5861.75,-413.674"/>
 </a>
@@ -2153,14 +2153,14 @@
 </g>
 <!-- 98 -->
 <g id="node225" class="node"><title>98</title>
-<a xlink:href="../zorba.io_errors.html" xlink:title="(Zorba-core) module uri=http://zorba.io/errors">
+<a xlink:href="../zorba.io_errors.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/errors">
 <ellipse fill="white" stroke="white" cx="484" cy="-660" rx="31.2965" ry="18"/>
 <text text-anchor="middle" x="484" y="-656.3" font-family="Times,serif" font-size="14.00" fill="red">errors</text>
 </a>
 </g>
 <!-- 99 -->
 <g id="node227" class="node"><title>99</title>
-<a xlink:href="../zorba.io_warnings.html" xlink:title="(Zorba-core) module uri=http://zorba.io/warnings">
+<a xlink:href="../zorba.io_warnings.html" xlink:title="(Zorba-core) module uri=https://zorba-processor.github.io/zorba/warnings">
 <ellipse fill="white" stroke="white" cx="348" cy="-660" rx="42.3456" ry="18"/>
 <text text-anchor="middle" x="348" y="-656.3" font-family="Times,serif" font-size="14.00" fill="red">warnings</text>
 </a>

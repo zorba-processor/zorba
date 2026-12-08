@@ -130,7 +130,7 @@ std::string never_writes(const std::string& aPath)
 
 const char* const theImports =
   "import module namespace file = \"http://expath.org/ns/file\";\n"
-  "declare namespace an = \"http://zorba.io/annotations\";\n";
+  "declare namespace an = \"https://zorba-processor.github.io/zorba/annotations\";\n";
 
 void check(const std::string& aWhat, const Read& r, bool aLazy)
 {

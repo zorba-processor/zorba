@@ -1,7 +1,7 @@
-import module namespace doc = "http://zorba.io/modules/store/documents";
+import module namespace doc = "https://zorba-processor.github.io/zorba/modules/store/documents";
 
-declare namespace ann = "http://zorba.io/annotations";
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 
 declare base-uri "http://www.zorba-xquery.com/";
 

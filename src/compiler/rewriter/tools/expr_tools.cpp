@@ -891,7 +891,7 @@ bool function_runs_opaque_code(const function* f)
 
   // zq:evaluate runs a query prepared from a string, in the store of this query.
   if (f->isExternal() &&
-      f->getName()->getNamespace() == "http://zorba.io/modules/zorba-query" &&
+      f->getName()->getNamespace() == "https://zorba-processor.github.io/zorba/modules/zorba-query" &&
       f->getName()->getLocalName() == "evaluate")
     return true;
 
@@ -1405,7 +1405,7 @@ bool ImpurityWalk::builtinHasImpurity(const function* f) const
   const zstring& ns = f->getName()->getNamespace();
 
   if (ns.find("/modules/store/") != zstring::npos ||
-      ns == "http://zorba.io/modules/reference")
+      ns == "https://zorba-processor.github.io/zorba/modules/reference")
     return true;
 
   return !builtin_returns_existing_items(f, theTM);

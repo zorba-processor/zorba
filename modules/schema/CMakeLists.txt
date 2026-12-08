@@ -13,4 +13,4 @@
 # limitations under the License.
 
 DECLARE_ZORBA_MODULE(FILE schema.xq VERSION 1.0
-  URI "http://zorba.io/modules/schema")
+  URI "https://zorba-processor.github.io/zorba/modules/schema")

@@ -201,9 +201,10 @@ ZORBA_SET_TEST_PROPERTY(bin/zorba_hint_math_function PASS_REGULAR_EXPRESSION "XP
 # --disable-http-resolution denies the fetch, so this test needs no network.
 ZORBA_ADD_TEST(bin/zorba_hint_unknown_module zorbacmd --disable-http-resolution -f -q "${_hintdir}/hint_unknown_module.xq")
 ZORBA_SET_TEST_PROPERTY(bin/zorba_hint_unknown_module PASS_REGULAR_EXPRESSION "XQST0059.*hint: .*may hold no module")
-# Modules under zorba.io are never fetched, under the unrestricted default
-# policy too: the host has no DNS, so the tests assert on the message.
-FOREACH (_zio zorba_io_module zorba_io_module_at zorba_io_module_https)
+# Modules under the Zorba namespaces, current and former (zorba.io), are never
+# fetched, under the unrestricted default policy too: the tests assert on the
+# message.
+FOREACH (_zio zorba_io_module zorba_io_module_at zorba_io_module_https zorba_ns_module)
   ZORBA_ADD_TEST(bin/zorba_hint_${_zio} zorbacmd -f -q "${_hintdir}/${_zio}.xq")
   ZORBA_SET_TEST_PROPERTY(bin/zorba_hint_${_zio} PASS_REGULAR_EXPRESSION "XQST0059.*hint: This module is not installed")
   ZORBA_SET_TEST_PROPERTY(bin/zorba_hint_${_zio} FAIL_REGULAR_EXPRESSION "remote-import")
@@ -510,7 +511,7 @@ IF (ZORBA_WITH_FILE_ACCESS)
     ZORBA_SECURITY_DENIED(dir_wordnet_denied FTST0018 "access denied by security policy"
       --directory "${_dirtree}" -f -q "${_dirq}/wordnet-denied.xq")
   ENDIF (NOT ZORBA_NO_FULL_TEXT)
-  ZORBA_SECURITY_DENIED(dir_native_denied ZXQP0067 "http://zorba.io/modules/sleep"
+  ZORBA_SECURITY_DENIED(dir_native_denied ZXQP0067 "https://zorba-processor.github.io/zorba/modules/sleep"
     --directory "${_dirtree}" -f -q "${_dirq}/native-denied.xq")
   ZORBA_SET_TEST_PROPERTY(bin/zorba_security_dir_native_denied
     FAIL_REGULAR_EXPRESSION "native-loaded")
@@ -777,7 +778,7 @@ ZORBA_SET_TEST_PROPERTY(bin/zorba_profile_json
   FAIL_REGULAR_EXPRESSION ": -?(nan|inf)|4294967295")
 
 # test the --option option to set an option in the static context
-ZORBA_ADD_TEST(bin/zorba_option zorbacmd -q "${CMAKE_CURRENT_SOURCE_DIR}/test/option.xq" -f --option "{http://zorba.io/}option=value")
+ZORBA_ADD_TEST(bin/zorba_option zorbacmd -q "${CMAKE_CURRENT_SOURCE_DIR}/test/option.xq" -f --option "{https://zorba-processor.github.io/zorba/}option=value")
 ZORBA_SET_TEST_PROPERTY(bin/zorba_option PASS_REGULAR_EXPRESSION "value")
 
 # a serialization parameter declared in the query prolog applies

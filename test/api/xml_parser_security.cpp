@@ -201,8 +201,8 @@ Outcome parse_xml(Zorba* z, StaticContext_t sctx, const std::string& aXml)
                                       const std::string& aXml)
 {
   return run(z, sctx,
-             "import module namespace x = \"http://zorba.io/modules/xml\";\n"
-             "declare namespace opt = \"http://zorba.io/modules/xml-options\";\n"
+             "import module namespace x = \"https://zorba-processor.github.io/zorba/modules/xml\";\n"
+             "declare namespace opt = \"https://zorba-processor.github.io/zorba/modules/xml-options\";\n"
              "declare variable $input as xs:string external;\n"
              "x:canonicalize($input, <opt:options><opt:substitute-entities/>"
              "</opt:options>)",
@@ -215,9 +215,9 @@ Outcome parse_xml(Zorba* z, StaticContext_t sctx, const std::string& aXml)
                                          const std::string& aXml)
 {
   return run(z, sctx,
-             "import module namespace x = \"http://zorba.io/modules/xml\";\n"
+             "import module namespace x = \"https://zorba-processor.github.io/zorba/modules/xml\";\n"
              "import schema namespace opt = "
-             "\"http://zorba.io/modules/xml-options\";\n"
+             "\"https://zorba-processor.github.io/zorba/modules/xml-options\";\n"
              "declare variable $input as xs:string external;\n"
              "x:parse($input,<opt:options><opt:DTD-validate/></opt:options>)"
              "/string()",

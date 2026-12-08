@@ -1,4 +1,4 @@
-import module namespace csv = "http://zorba.io/modules/json-csv";
+import module namespace csv = "https://zorba-processor.github.io/zorba/modules/json-csv";
 
 let $s := """key_1"",""key_2""
 ""value_1"",""value_2"""

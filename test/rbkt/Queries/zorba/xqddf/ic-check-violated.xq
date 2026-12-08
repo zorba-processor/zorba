@@ -1,7 +1,7 @@
 import module namespace m = 'xqueryzorba.org/test/xqddf/ic' at 'ic.xqlib';
-import module namespace ddl = "http://zorba.io/modules/store/static/collections/ddl";
-import module namespace dml = "http://zorba.io/modules/store/static/collections/dml";
-import module namespace icdml = "http://zorba.io/modules/store/static/integrity-constraints/dml";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
+import module namespace icdml = "https://zorba-processor.github.io/zorba/modules/store/static/integrity-constraints/dml";
 
 ddl:create($m:empc);
 

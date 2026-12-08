@@ -1,6 +1,6 @@
 (: One call site parses inputs with different headers: each input's own
  : header line gives its field names. :)
-import module namespace csv = "http://zorba.io/modules/json-csv";
+import module namespace csv = "https://zorba-processor.github.io/zorba/modules/json-csv";
 import module namespace jn = "http://jsoniq.org/functions";
 
 declare function local:show( $o as object() ) as string

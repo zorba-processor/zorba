@@ -51,7 +51,7 @@ std::string declared(unsigned aDigit)
 {
   return "declare namespace m = "
          "'http://zorba-tests.example.org/modules/mt-loader';\n"
-         "declare namespace ver = 'http://zorba.io/options/versioning';\n"
+         "declare namespace ver = 'https://zorba-processor.github.io/zorba/options/versioning';\n"
          "declare option ver:module-version '1.0';\n"
          "declare function m:digit($name as xs:string) as xs:integer?"
          " external;\n"

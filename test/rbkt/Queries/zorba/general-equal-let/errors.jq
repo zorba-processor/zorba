@@ -2,7 +2,7 @@
    nested loop over the pairs raises the error for a probe that reaches such
    a pair before an equal item, and only then; it does so with the var hashed
    too. Each case is [var, probes]; the var is bound again for each case. :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
 
 declare %an:nondeterministic function local:cases()

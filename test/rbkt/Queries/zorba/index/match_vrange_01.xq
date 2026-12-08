@@ -1,13 +1,13 @@
 import module namespace d="www.data.com" at "match_vrange_01.xqlib";
 
 import module namespace ddl = 
-  "http://zorba.io/modules/store/static/collections/ddl";
+  "https://zorba-processor.github.io/zorba/modules/store/static/collections/ddl";
 
 import module namespace dml = 
-  "http://zorba.io/modules/store/static/collections/dml";
+  "https://zorba-processor.github.io/zorba/modules/store/static/collections/dml";
 
 import module namespace iddl = 
-  "http://zorba.io/modules/store/static/indexes/ddl";
+  "https://zorba-processor.github.io/zorba/modules/store/static/indexes/ddl";
 
 declare construction strip;
 

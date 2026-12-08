@@ -1,4 +1,4 @@
-import module namespace dir = "http://zorba.io/modules/directory";
+import module namespace dir = "https://zorba-processor.github.io/zorba/modules/directory";
 
 let $paid :=
   for $p in dir:open($dir:root, "payments/payments.json")("content")()

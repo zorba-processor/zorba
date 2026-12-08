@@ -1,4 +1,4 @@
-import module namespace jx = "http://zorba.io/modules/json-xml";
+import module namespace jx = "https://zorba-processor.github.io/zorba/modules/json-xml";
 
 let $xml := <li>list item</li>
 let $options := { "json-format" : "JsonML-object" }

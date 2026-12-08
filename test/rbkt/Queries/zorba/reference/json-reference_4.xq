@@ -1,10 +1,10 @@
-import module namespace ddl = "http://zorba.io/modules/store/dynamic/collections/ddl";
-import module namespace dml = "http://zorba.io/modules/store/dynamic/collections/dml";
+import module namespace ddl = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/ddl";
+import module namespace dml = "https://zorba-processor.github.io/zorba/modules/store/dynamic/collections/dml";
 import module namespace ns = "http://example.org/datamodule/" at "collections.xqdata";
 
-import module namespace ref = "http://zorba.io/modules/reference";
+import module namespace ref = "https://zorba-processor.github.io/zorba/modules/reference";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %ann:sequential function local:test()
 {

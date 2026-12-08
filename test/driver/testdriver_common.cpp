@@ -534,7 +534,7 @@ void setOptions(DriverContext& driverCtx, const zorba::StaticContext_t& sctx)
   if ( spec.getEnableDtd() )
   {
     zorba::Item lQName = driverCtx.theEngine->getItemFactory()->
-    createQName("http://zorba.io/options/features", "", "enable");
+    createQName("https://zorba-processor.github.io/zorba/options/features", "", "enable");
 
     sctx->declareOption(lQName, "dtd");
   }

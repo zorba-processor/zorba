@@ -23,12 +23,12 @@ xquery version "3.0";
  : @author Juan Zacarias
  : @project Zorba/Programming Languages/ZQ
  :)
-module namespace zq = 'http://zorba.io/modules/zorba-query';
+module namespace zq = 'https://zorba-processor.github.io/zorba/modules/zorba-query';
 
-declare namespace an = "http://zorba.io/annotations";
-declare namespace ver = "http://zorba.io/options/versioning";
-declare namespace op = "http://zorba.io/options/features";
-declare namespace f = "http://zorba.io/features";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
+declare namespace op = "https://zorba-processor.github.io/zorba/options/features";
+declare namespace f = "https://zorba-processor.github.io/zorba/features";
 
 declare option ver:module-version "1.0";
 
@@ -119,7 +119,7 @@ declare %an:sequential function zq:prepare-main-module($main-module-text as xs:s
  : <pre class="ace-static" ace-mode="xquery">declare function mymod:uri-mapper($namespace as xs:string, $entity as xs:string)
  : {
  :  if($namespace = 'http://test')
- :  then ("http://zorba.io/test", "http://foo.com/schema/test")
+ :  then ("https://zorba-processor.github.io/zorba/test", "http://foo.com/schema/test")
  :  else ()
  : };</pre>
  : <p/>

@@ -23,7 +23,7 @@ xquery version "3.0";
  : For general information about this implementation of the
  : <a href="http://www.w3.org/TR/xpath-full-text-10/">XQuery and XPath Full Text 1.0 specification</a>
  : as well as instructions for building an installing a thesaurus,
- : see the <a href="http://zorba.io/documentation/latest/zorba/architecture/ft_intro">Full Text Thesaurus documentation</a>.
+ : see the <a href="https://zorba-processor.github.io/zorba/documentation/latest/zorba/architecture/ft_intro">Full Text Thesaurus documentation</a>.
  : <h2>Notes on languages</h2>
  : To refer to particular human languages,
  : uses either the
@@ -328,17 +328,17 @@ xquery version "3.0";
  : <h2>Notes on tokenization</h2>
  : For general information about the implementation of tokenization,
  : including what constitutes a token,
- : see the <a href="http://zorba.io/pages/3.0/zorba/ft_tokenizer">Full Text Tokenizer</a> documentation.
+ : see the <a href="https://zorba-processor.github.io/zorba/pages/3.0/zorba/ft_tokenizer">Full Text Tokenizer</a> documentation.
  : @author Paul J. Lucas
  : @project Zorba/Full-Text/Full-Text
  :)
 
-module namespace ft = "http://zorba.io/modules/full-text";
+module namespace ft = "https://zorba-processor.github.io/zorba/modules/full-text";
 
 declare namespace err = "http://www.w3.org/2005/xqt-errors";
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (:===========================================================================:)

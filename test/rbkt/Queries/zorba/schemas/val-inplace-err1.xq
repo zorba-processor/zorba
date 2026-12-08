@@ -1,4 +1,4 @@
-import module namespace v = "http://zorba.io/modules/schema";
+import module namespace v = "https://zorba-processor.github.io/zorba/modules/schema";
 
 import schema namespace s = "http://www.w3.org/XQueryTest/val-inplace" 
   at "val-inplace.xsd"; 

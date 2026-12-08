@@ -1,7 +1,7 @@
 (: A write to the file does not change the members in progress. :)
 import module namespace file = "http://expath.org/ns/file";
 import module namespace jn = "http://jsoniq.org/functions";
-import module namespace random = "http://zorba.io/modules/random";
+import module namespace random = "https://zorba-processor.github.io/zorba/modules/random";
 
 variable $p := concat("jsoniq-array-members-", random:uuid(), ".json");
 variable $out := 0;

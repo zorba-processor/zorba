@@ -1,5 +1,5 @@
 
-import module namespace util = "http://zorba.io/modules/reflection";
+import module namespace util = "https://zorba-processor.github.io/zorba/modules/reflection";
 
 import schema namespace any = "http://ns.example.com/any-zorba" at "../schemas/any.xsd";
 

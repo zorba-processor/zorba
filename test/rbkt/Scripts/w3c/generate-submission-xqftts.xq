@@ -16,7 +16,7 @@ else
       
      <organization         
         name='zorba.io'
-        website="http://zorba.io/"
+        website="https://zorba-processor.github.io/zorba/"
         anonymous="false" />
 
      <submittor

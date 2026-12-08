@@ -1,6 +1,6 @@
-import module namespace schema = "http://zorba.io/modules/schema";
+import module namespace schema = "https://zorba-processor.github.io/zorba/modules/schema";
 
-import module namespace refl = "http://zorba.io/modules/reflection";
+import module namespace refl = "https://zorba-processor.github.io/zorba/modules/reflection";
 
 import schema namespace any = "http://ns.example.com/any-zorba" at 
                               "$RBKT_SRC_DIR/Queries/zorba/schemas/any.xsd";
@@ -10,7 +10,7 @@ declare namespace err = "http://www.w3.org/2005/xqt-errors";
 refl:eval
 (
 '
-import module namespace schema = "http://zorba.io/modules/schema";
+import module namespace schema = "https://zorba-processor.github.io/zorba/modules/schema";
 
 import schema namespace a ="http://www.w3.org/XQueryTest" at "../schemas/atomic.xsd";
 

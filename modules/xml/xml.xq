@@ -34,8 +34,8 @@ xquery version "3.0";
  : them in a streaming fashion - each at a time:</p>
  :
  : <pre class="ace-static" ace-mode="xquery">
- : import module namespace x = "http://zorba.io/modules/xml";
- : import schema namespace opt = "http://zorba.io/modules/xml-options";
+ : import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
+ : import schema namespace opt = "https://zorba-processor.github.io/zorba/modules/xml-options";
  : x:parse( 
  :   "&lt;from1>Jani&lt;/from1>&lt;from2>Jani&lt;/from2>&lt;from3>Jani&lt;/from3>",
  :   &lt;opt:options>
@@ -48,8 +48,8 @@ xquery version "3.0";
  : before returning a sequence of nodes as shown in the following example:</p>
  :
  : <pre class="ace-static" ace-mode="xquery">
- : import module namespace x = "http://zorba.io/modules/xml";
- : import schema namespace opt = "http://zorba.io/modules/xml-options";
+ : import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
+ : import schema namespace opt = "https://zorba-processor.github.io/zorba/modules/xml-options";
  : x:parse(
  :   "&lt;root>
  :     &lt;from1>Jani1&lt;/from1>
@@ -72,15 +72,14 @@ xquery version "3.0";
  : @project Zorba/Data Converters/XML
  :
  :)
-module namespace x = "http://zorba.io/modules/xml";
-import module namespace schema = "http://zorba.io/modules/schema";
+module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
 
-import schema namespace opt = "http://zorba.io/modules/xml-options";
+import schema namespace opt = "https://zorba-processor.github.io/zorba/modules/xml-options";
 
-declare namespace zerr = "http://zorba.io/errors";
+declare namespace zerr = "https://zorba-processor.github.io/zorba/errors";
 declare namespace err = "http://www.w3.org/xqt-errors";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 
@@ -200,8 +199,8 @@ declare option ver:module-version "1.0";
  : An example that sets the base-uri of the parsed external entities:
  : </p>
  : <pre class="ace-static" ace-mode="xquery">
- :   import module namespace x = "http://zorba.io/modules/xml";
- :   import schema namespace opt = "http://zorba.io/modules/xml-options";
+ :   import module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
+ :   import schema namespace opt = "https://zorba-processor.github.io/zorba/modules/xml-options";
  :   x:parse("&lt;from1>Jani&lt;/from1>&lt;from2>Jani&lt;/from2>&lt;from3>Jani&lt;/from3>",
  :     &lt;opt:options>
  :       &lt;opt:base-uri opt:value="urn:test"/>
@@ -212,7 +211,9 @@ declare option ver:module-version "1.0";
  :
  : @param $xml-string The string that holds the XML to be parsed. If empty,
  :                    the function will return an empty sequence
- : @param $options The options for the parsing
+ : @param $options The options for the parsing: an opt:options element. The
+ :                 former namespace http://zorba.io/modules/xml-options is
+ :                 accepted too. Another element raises err:XPTY0004.
  : @return The parsed XML as a document node or a list of nodes, or an empty
  :         sequence.
  :
@@ -237,7 +238,7 @@ declare option ver:module-version "1.0";
  :)
 declare function x:parse(
   $xml-string as xs:string?,
-  $options as element(opt:options)?) as node()* external;
+  $options as element()?) as node()* external;
 
 
 (:~
@@ -373,7 +374,8 @@ declare function x:canonicalize(
  : option when parsing the XML input.</p>
 
  : @param $xml-string a string representation of a well formed XML to canonicalize. XML fragments are not allowed.
- : @param $options an XML containg options for the canonicalize function.
+ : @param $options an XML containg options for the canonicalize function: an
+ :                 opt:options element, as for x:parse#2().
  :
  : @return the canonicalized XML string.
  :
@@ -381,14 +383,10 @@ declare function x:canonicalize(
  :)
 declare function x:canonicalize(
   $xml-string as xs:string,
-  $options    as element(opt:options)
+  $options    as element()
   ) as xs:string
 {
-  let $canonicalize-options :=
-    if ( schema:is-validated( $options ) )
-      then $options
-      else validate { $options }
-  return x:canonicalize-impl( $xml-string , $canonicalize-options )
+  x:canonicalize-impl( $xml-string , $options )
 };
 
 declare %private function x:canonicalize-impl(

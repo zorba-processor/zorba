@@ -1,4 +1,4 @@
-import module namespace map = "http://zorba.io/modules/unordered-maps";
+import module namespace map = "https://zorba-processor.github.io/zorba/modules/unordered-maps";
 
 (: XPath 3.0 / XQuery 3.0 B.2: "If an operator in the operator mapping tables
    expects an operand of type ET, that operator can be applied to an operand of

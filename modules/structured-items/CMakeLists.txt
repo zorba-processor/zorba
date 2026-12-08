@@ -13,8 +13,8 @@
 # limitations under the License.
 
 DECLARE_ZORBA_MODULE(FILE node-position.xq VERSION 2.0
-  URI "http://zorba.io/modules/node-position")
+  URI "https://zorba-processor.github.io/zorba/modules/node-position")
 DECLARE_ZORBA_MODULE(FILE reference.xq VERSION 1.0
-  URI "http://zorba.io/modules/reference")
+  URI "https://zorba-processor.github.io/zorba/modules/reference")
 DECLARE_ZORBA_MODULE(FILE node.xq VERSION 2.0
-  URI "http://zorba.io/modules/node")
+  URI "https://zorba-processor.github.io/zorba/modules/node")

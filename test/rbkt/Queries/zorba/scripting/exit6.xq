@@ -1,4 +1,4 @@
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare function local:searchFor($obj as xs:string) 
 {

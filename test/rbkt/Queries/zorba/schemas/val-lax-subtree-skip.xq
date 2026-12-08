@@ -1,4 +1,4 @@
-import schema namespace t = "http://zorba.io/test/val-lax-subtree"
+import schema namespace t = "https://zorba-processor.github.io/zorba/test/val-lax-subtree"
   at "val-lax-subtree.xsd";
 
 (: A declared element below an element matched by a skip wildcard is not assessed :)

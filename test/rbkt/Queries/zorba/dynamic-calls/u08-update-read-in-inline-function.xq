@@ -1,5 +1,5 @@
 (: The same with the loop in an inline function called through a function item. :)
-declare namespace an = "http://zorba.io/annotations";
+declare namespace an = "https://zorba-processor.github.io/zorba/annotations";
 declare variable $d := <a/>;
 declare %an:sequential function local:add() { insert node <b/> into $d; };
 declare variable $f := local:add#0;

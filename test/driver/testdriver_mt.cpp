@@ -580,7 +580,7 @@ void* thread_main(void* param)
       sctx->setXQueryVersion(zorba::xquery_version_1_0);
 
       zorba::Item lDisable = zorba->getItemFactory()->
-      createQName("http://zorba.io/options/features", "", "disable");
+      createQName("https://zorba-processor.github.io/zorba/options/features", "", "disable");
 
       sctx->declareOption(lDisable, "scripting");
       sctx->setTraceStream(queries->theOutput);

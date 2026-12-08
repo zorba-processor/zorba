@@ -1,1 +1,1 @@
-Error: http://zorba.io/errors:XSST0002
+Error: https://zorba-processor.github.io/zorba/errors:XSST0002

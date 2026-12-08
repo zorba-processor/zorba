@@ -1,6 +1,6 @@
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
-declare namespace random = "http://zorba.io/modules/random";
+declare namespace random = "https://zorba-processor.github.io/zorba/modules/random";
 
 declare %ann:deterministic %ann:deterministic function random:random() as xs:integer external;
 

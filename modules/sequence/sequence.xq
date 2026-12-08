@@ -25,9 +25,9 @@ xquery version "3.0";
  : @project Zorba/XML and JSON Data Model/Sequence/Sequence
  :)
 
-module namespace seq = "http://zorba.io/modules/sequence";
+module namespace seq = "https://zorba-processor.github.io/zorba/modules/sequence";
 
-declare namespace ver = "http://zorba.io/options/versioning";
+declare namespace ver = "https://zorba-processor.github.io/zorba/options/versioning";
 declare option ver:module-version "1.0";
 
 (:===========================================================================:)

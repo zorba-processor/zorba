@@ -1,4 +1,4 @@
-import module namespace csv = "http://zorba.io/modules/json-csv";
+import module namespace csv = "https://zorba-processor.github.io/zorba/modules/json-csv";
 
 let $values := (
   { "field" : "embedded ' quote" }

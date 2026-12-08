@@ -2,7 +2,7 @@ module namespace fct = "http://www.zorba-xquery.com/tests/file_copy_test";
 
 import module namespace file = "http://expath.org/ns/file";
 
-declare namespace ann = "http://zorba.io/annotations";
+declare namespace ann = "https://zorba-processor.github.io/zorba/annotations";
 
 declare %ann:nondeterministic %ann:sequential
 function fct:test-copy($rbktSrcPath as xs:string, $rbktBinPath as xs:string, $file as xs:string)

@@ -1,3 +1,3 @@
-import module namespace dt = "http://zorba.io/modules/datetime";
+import module namespace dt = "https://zorba-processor.github.io/zorba/modules/datetime";
 
 dt:parse-time( "12:34:56", "%I:%M:%S" )
