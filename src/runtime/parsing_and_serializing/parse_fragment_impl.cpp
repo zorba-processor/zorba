@@ -33,6 +33,7 @@
 
 #include "runtime/sequences/load_document.h"
 #include "system/globalenv.h"
+#include "util/uri_util.h"
 #include "util/xml_parser_security.h"
 
 #include "types/schema/schema.h"
@@ -63,13 +64,109 @@ store::Item_t getFirstAttribute(store::Item_t node)
 }
 
 
-void processOptions(store::Item_t item, store::LoadProperties& props, static_context* theSctx, const QueryLoc& loc)
+/*******************************************************************************
+  A copy of an element, its attributes and its text, with the names under a
+  former Zorba namespace moved to the current one (uri::zorba_ns).
+********************************************************************************/
+static store::Item_t copyInCurrentZorbaNs(store::Item* node, store::Item* parent)
+{
+  store::Item_t result;
+  switch (node->getNodeKind())
+  {
+  case store::StoreConsts::elementNode:
+  {
+    store::Item_t name = static_context::zorba_qname(node->getNodeName());
+    store::Item_t typeName = GENV_TYPESYSTEM.XS_UNTYPED_QNAME;
+    store::NsBindings bindings;
+    node->getNamespaceBindings(bindings, store::StoreConsts::ONLY_LOCAL_BINDINGS);
+    for (std::pair<zstring, zstring>& binding : bindings)
+      binding.second = uri::zorba_ns(binding.second);
+    zstring baseUri;
+    node->getBaseURI(baseUri);
+    GENV_ITEMFACTORY->createElementNode(result, parent, name, typeName,
+                                        false, false, bindings, baseUri);
+
+    store::Item_t child;
+    store::Iterator_t attributes = node->getAttributes();
+    attributes->open();
+    while (attributes->next(child))
+      copyInCurrentZorbaNs(child.getp(), result.getp());
+    attributes->close();
+
+    store::Iterator_t children = node->getChildren();
+    children->open();
+    while (children->next(child))
+      copyInCurrentZorbaNs(child.getp(), result.getp());
+    children->close();
+    break;
+  }
+  case store::StoreConsts::attributeNode:
+  {
+    store::Item_t name = static_context::zorba_qname(node->getNodeName());
+    store::Item_t typeName = GENV_TYPESYSTEM.XS_UNTYPED_ATOMIC_QNAME;
+    store::Item_t value;
+    zstring text = node->getStringValue();
+    GENV_ITEMFACTORY->createUntypedAtomic(value, text);
+    GENV_ITEMFACTORY->createAttributeNode(result, parent, name, typeName, value);
+    break;
+  }
+  case store::StoreConsts::textNode:
+  {
+    zstring text = node->getStringValue();
+    GENV_ITEMFACTORY->createTextNode(result, parent, text);
+    break;
+  }
+  default:
+    break;
+  }
+  return result;
+}
+
+
+/*******************************************************************************
+  The options element of a function of the xml module (the signature makes it
+  an element): opt:options, in the current or in a former namespace of the
+  module, moved to the current one. Raises err:XPTY0004 for another element,
+  as the parameter type element(opt:options) did.
+********************************************************************************/
+static store::Item_t optionsElement(
+    store::Item_t const& element,
+    char const* functionName,
+    const QueryLoc& loc)
+{
+  store::Item_t options = element;
+  zstring const& ns = options->getNodeName()->getNamespace();
+  if (uri::zorba_ns(ns) != ns)
+    options = copyInCurrentZorbaNs(options.getp(), nullptr);
+
+  if (options->getNodeName()->getNamespace() != static_context::ZORBA_XML_FN_OPTIONS_NS ||
+      options->getNodeName()->getLocalName() != "options")
+  {
+    throw XQUERY_EXCEPTION(err::XPTY0004,
+      ERROR_PARAMS(ZED(XPTY0004_NoParamTypePromote_234),
+                   "element(Q{" + element->getNodeName()->getNamespace() + "}" +
+                     element->getNodeName()->getLocalName() + ")",
+                   "element(opt:options)", functionName),
+      ERROR_LOC(loc));
+  }
+  return options;
+}
+
+
+void processOptions(
+    store::Item_t item,
+    store::LoadProperties& props,
+    static_context* theSctx,
+    char const* functionName,
+    const QueryLoc& loc)
 {
   URI lValidatedBaseUri;
   store::Item_t child, tempItem;
 
   if (item.getp() == NULL)
     return;
+
+  item = optionsElement(item, functionName, loc);
 
 #ifndef ZORBA_NO_XMLSCHEMA
   if (item->isValidated())
@@ -231,7 +328,7 @@ bool FnZorbaParseXmlFragmentIterator::nextImpl(
     state->theProperties.setBaseUri(theSctx->get_base_uri());
     state->theProperties.setStoreDocument(false);
     state->theProperties.setUseCachedDocument(false);
-    processOptions(tempItem, state->theProperties, theSctx, loc);
+    processOptions(tempItem, state->theProperties, theSctx, "x:parse", loc);
     state->theProperties.setCreateDocParentLink(false);
     // A string is already decoded: its encoding declaration does not apply.
     state->theProperties.setIgnoreDeclaredEncoding(true);
@@ -434,7 +531,7 @@ bool FnZorbaCanonicalizeIterator::nextImpl(store::Item_t& result, PlanState& pla
   if (theChildren.size() == 2)
   {
     consumeNext(tempItem, theChildren[1].getp(), planState);
-    zorba::processOptions(tempItem, state->theProperties, theSctx, loc);
+    zorba::processOptions(tempItem, state->theProperties, theSctx, "x:canonicalize", loc);
   }
 
   try

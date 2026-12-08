@@ -73,7 +73,6 @@ xquery version "3.0";
  :
  :)
 module namespace x = "https://zorba-processor.github.io/zorba/modules/xml";
-import module namespace schema = "https://zorba-processor.github.io/zorba/modules/schema";
 
 import schema namespace opt = "https://zorba-processor.github.io/zorba/modules/xml-options";
 
@@ -212,7 +211,9 @@ declare option ver:module-version "1.0";
  :
  : @param $xml-string The string that holds the XML to be parsed. If empty,
  :                    the function will return an empty sequence
- : @param $options The options for the parsing
+ : @param $options The options for the parsing: an opt:options element. The
+ :                 former namespace http://zorba.io/modules/xml-options is
+ :                 accepted too. Another element raises err:XPTY0004.
  : @return The parsed XML as a document node or a list of nodes, or an empty
  :         sequence.
  :
@@ -237,7 +238,7 @@ declare option ver:module-version "1.0";
  :)
 declare function x:parse(
   $xml-string as xs:string?,
-  $options as element(opt:options)?) as node()* external;
+  $options as element()?) as node()* external;
 
 
 (:~
@@ -373,7 +374,8 @@ declare function x:canonicalize(
  : option when parsing the XML input.</p>
 
  : @param $xml-string a string representation of a well formed XML to canonicalize. XML fragments are not allowed.
- : @param $options an XML containg options for the canonicalize function.
+ : @param $options an XML containg options for the canonicalize function: an
+ :                 opt:options element, as for x:parse#2().
  :
  : @return the canonicalized XML string.
  :
@@ -381,14 +383,10 @@ declare function x:canonicalize(
  :)
 declare function x:canonicalize(
   $xml-string as xs:string,
-  $options    as element(opt:options)
+  $options    as element()
   ) as xs:string
 {
-  let $canonicalize-options :=
-    if ( schema:is-validated( $options ) )
-      then $options
-      else validate { $options }
-  return x:canonicalize-impl( $xml-string , $canonicalize-options )
+  x:canonicalize-impl( $xml-string , $options )
 };
 
 declare %private function x:canonicalize-impl(

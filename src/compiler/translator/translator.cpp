@@ -1585,22 +1585,6 @@ expr* normalize_fo_arg(
 
   switch (func->getKind())
   {
-  case FunctionConsts::FN_ZORBA_XML_PARSE_2:
-  {
-    if (i == 1)
-    {
-      paramType = tm->
-      create_node_type(store::StoreConsts::elementNode,
-                       createQName(static_context::ZORBA_XML_FN_OPTIONS_NS,
-                                   "",
-                                   "options"),
-                       NULL,
-                       SequenceType::QUANT_QUESTION,
-                       false,
-                       false);
-    }
-    break;
-  }
   case FunctionConsts::FN_FOR_EACH_2:
   {
     if (i == 1)

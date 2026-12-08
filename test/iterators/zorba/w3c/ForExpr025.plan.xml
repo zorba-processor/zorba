@@ -61,27 +61,12 @@
   </FnZorbaCanonicalizeIterator>
 </iterator-tree>
 <iterator-tree description="x:canonicalize">
-  <FLWORIterator>
-    <ForVariable name="options">
+  <FnZorbaCanonicalizeIterator>
+    <LetVarIterator varname="xml-string"/>
+    <TreatIterator type="[NodeXQType elementNode content=[XQType ANY_TYPE_KIND*]]" quant="">
       <LetVarIterator varname="options"/>
-    </ForVariable>
-    <ReturnClause>
-      <FnZorbaCanonicalizeIterator>
-        <LetVarIterator varname="xml-string"/>
-        <TreatIterator type="[NodeXQType elementNode content=[XQType ANY_TYPE_KIND*]]" quant="">
-          <IfThenElseIterator>
-            <ZorbaIsValidatedIterator>
-              <ForVarIterator varname="options"/>
-            </ZorbaIsValidatedIterator>
-            <ForVarIterator varname="options"/>
-            <ValidateIterator>
-              <ForVarIterator varname="options"/>
-            </ValidateIterator>
-          </IfThenElseIterator>
-        </TreatIterator>
-      </FnZorbaCanonicalizeIterator>
-    </ReturnClause>
-  </FLWORIterator>
+    </TreatIterator>
+  </FnZorbaCanonicalizeIterator>
 </iterator-tree>
 <iterator-tree description="main query">
   <SequentialIterator>

@@ -9,15 +9,17 @@
   (`io/github/zorba-processor/zorba/...`). A catch clause that names the old
   errors namespace (`http://zorba.io/errors`) no longer matches Zorba's
   errors; neither does any other name written with an old namespace outside
-  the places listed below, such as an element of an options document whose
-  `xmlns` attribute gives the old namespace.
+  the places listed below, such as an element that a module returns, matched
+  through a prefix declared with the old namespace.
 
 ### Changed
 
 - The old namespaces under `http://zorba.io/` and `http://www.zorba.io/`
   remain accepted as aliases of the new ones in module imports and module
   declarations, schema imports, `declare option` and the options of the C++
-  API, annotations, feature and warning names in options, collation URIs
-  and `SecurityPolicy::addNativeModule()`, so existing queries keep working. Like `zorba.io`, modules and
-  schemas under `https://zorba-processor.github.io/zorba/` are never fetched
-  over the network.
+  API, annotations, feature and warning names in options, collation URIs,
+  `SecurityPolicy::addNativeModule()`, and the options elements of
+  `x:parse`, `x:canonicalize`, `xqd:xqdoc` and `xqd:xqdoc-content`, so
+  existing queries keep working. Like `zorba.io`, modules and schemas under
+  `https://zorba-processor.github.io/zorba/` are never fetched over the
+  network.
