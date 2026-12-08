@@ -71,6 +71,8 @@ class ZORBA_DLL_PUBLIC StaticContext : public SmartObject
    *
    * A StaticException is raised if the prolog could not be compiled or
    * if the prolog does not contain valid declarations (e.g. duplicate declarations).
+   * The static context is then left as it was before the call, as are its
+   * children, and a corrected prolog can be loaded into it.
    */
   virtual void
   loadProlog(const String&, const Zorba_CompilerHints_t &hints) = 0;
